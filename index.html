@@ -665,8 +665,8 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
     const points = new THREE.Points(geo, mat);
     points.position.x = mobile ? 0 : 2.45;
-    points.position.y = mobile ? -1.7 : 0.1;
-    if (mobile) { points.scale.setScalar(0.52); mat.opacity = 0.36; }
+    points.position.y = mobile ? -2.35 : 0.1;
+    if (mobile) { points.scale.setScalar(0.46); mat.opacity = 0.26; }
     scene.add(points);
 
     function resize() {
