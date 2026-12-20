@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنيان إنبوكس — صندوق رسايل موحّد + شات بوت</title>
+<meta name="description" content="بنيان إنبوكس: واتساب وفيسبوك وإنستجرام وشات الموقع في داشبورد واحد، مع بوت بيرد بالعربي المصري وبيحوّل لبني آدم لما يحتاج.">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Cpath d='M18 46V30a14 14 0 0 1 28 0v16' fill='none' stroke='%23D9B45A' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M26 46V32a6 6 0 0 1 12 0v14' fill='none' stroke='%23D9B45A' stroke-width='4' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>/* ============ tokens ============ */
+:root{
+  --bg:#080A0D; --bg2:#0C0F14; --panel:#10141A; --panel2:#151A21; --panel3:#1B222B;
+  --line:#232B36; --line2:#2E3845;
+  --text:#EDF1F6; --muted:#94A2B3; --dim:#6B7887;
+  --gold:#D9B45A; --gold2:#F2D995; --gold-d:#B8912F;
+  --grad-gold:linear-gradient(135deg,#F5E2AE 0%,#D9B45A 45%,#B8912F 100%);
+  --wa:#25D366; --fb:#1877F2; --ig:#E1306C; --web:#D9B45A;
+  --ok:#3ECF8E; --warn:#F2B33D; --bad:#F2555A;
+  --r-s:10px; --r-m:14px; --r-l:20px; --r-xl:28px;
+  --sh:0 18px 50px -22px rgba(0,0,0,.85);
+  --maxw:1180px;
+  --font:'Cairo','Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(217,180,90,.13),transparent 60%),
+             radial-gradient(760px 480px at 6% 4%,rgba(46,110,180,.10),transparent 62%);}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#26303B;border-radius:20px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.gold{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ============ buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 20px;border-radius:12px;
+  font-weight:700;font-size:15px;transition:.18s transform,.18s box-shadow,.18s background,.18s border-color;white-space:nowrap;border:1px solid transparent}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--grad-gold);color:#1A1305;box-shadow:0 12px 30px -14px rgba(217,180,90,.9)}
+.btn-gold:hover{box-shadow:0 18px 40px -14px rgba(217,180,90,1)}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-sm{height:36px;padding:0 14px;font-size:13px;border-radius:9px}
+.btn-block{width:100%}
+
+/* ============ landing ============ */
+.landing{position:relative;z-index:1}
+.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(8,10,13,.72);border-bottom:1px solid rgba(35,43,54,.7)}
+.nav-in{display:flex;align-items:center;gap:26px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px}
+.brand svg{flex:0 0 auto}
+.brand small{display:block;font-size:10.5px;font-weight:600;color:var(--dim);letter-spacing:.14em;margin-top:-3px}
+.nav-links{display:flex;gap:22px;margin-inline-start:auto;font-size:14.5px;color:var(--muted)}
+.nav-links a:hover{color:var(--gold2)}
+.nav-act{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.nav-links+.nav-act{margin-inline-start:22px}
+.lang-sw{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;height:36px}
+.lang-sw button{padding:0 11px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.lang-sw button.on{background:rgba(217,180,90,.16);color:var(--gold2)}
+.hero{padding:74px 0 30px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(217,180,90,.35);
+  background:rgba(217,180,90,.07);color:var(--gold2);font-size:12.5px;font-weight:700}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(62,207,142,.16)}
+h1.hero-t{font-size:clamp(38px,5.6vw,68px);line-height:1.08;font-weight:900;margin:20px 0 16px;letter-spacing:-.5px}
+.hero-p{font-size:clamp(15px,1.5vw,18.5px);color:var(--muted);max-width:560px;margin:0 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;color:var(--dim);font-size:13px}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta b{color:var(--text)}
+.mock{border:1px solid var(--line);border-radius:var(--r-xl);background:linear-gradient(180deg,#12161D,#0B0E12);box-shadow:var(--sh);overflow:hidden;position:relative}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:12px 15px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#2C3541}
+.mock-bar span{margin-inline-start:auto;font-size:11px;color:var(--dim);letter-spacing:.1em}
+.mock-body{padding:14px;display:grid;gap:9px}
+.mock-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
+.mock-row .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
+.mock-row .t{flex:1;min-width:0}
+.mock-row .t b{display:block;font-size:12.5px;font-weight:700}
+.mock-row .t s{display:block;text-decoration:none;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-row .tm{font-size:10.5px;color:var(--dim)}
+.badge-c{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#08120B;background:var(--wa)}
+.sec{padding:64px 0}
+.sec-h{font-size:clamp(26px,3.2vw,38px);font-weight:900;margin:0 0 10px;line-height:1.2}
+.sec-p{color:var(--muted);margin:0 0 32px;max-width:620px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--r-l);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.006));padding:22px}
+.card h3{margin:14px 0 7px;font-size:16.5px;font-weight:800}
+.card p{margin:0;color:var(--muted);font-size:13.6px;line-height:1.7}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(217,180,90,.11);border:1px solid rgba(217,180,90,.25);color:var(--gold2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--r-l);padding:22px;position:relative;background:rgba(255,255,255,.015)}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(217,180,90,.14);color:var(--gold2);font-size:13px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:13.5px}
+.chan{display:flex;gap:12px;flex-wrap:wrap}
+.chan div{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.cta-box{border:1px solid rgba(217,180,90,.28);border-radius:var(--r-xl);padding:38px;background:
+  radial-gradient(600px 240px at 80% 0%,rgba(217,180,90,.15),transparent 70%),linear-gradient(180deg,#12161D,#0B0E12);
+  display:flex;align-items:center;gap:26px;justify-content:space-between;flex-wrap:wrap}
+.cta-box h2{margin:0 0 8px;font-size:clamp(22px,2.6vw,30px)}
+.cta-box p{margin:0;color:var(--muted);max-width:520px}
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:12.8px}
+.foot-in{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.note-demo{border:1px dashed rgba(217,180,90,.4);background:rgba(217,180,90,.06);color:#E9D9AE;border-radius:12px;padding:11px 15px;font-size:12.8px;line-height:1.6}
+
+/* ============ app shell ============ */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:70px 322px minmax(0,1fr) 292px;height:100dvh;background:var(--bg)}
+.rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-inline-end:1px solid var(--line);background:#0A0D11}
+.rail-logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(217,180,90,.1);border:1px solid rgba(217,180,90,.28);margin-bottom:10px}
+.rail-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--dim);position:relative;transition:.16s}
+.rail-btn:hover{color:var(--gold2);background:rgba(255,255,255,.04)}
+.rail-btn.on{color:var(--gold2);background:rgba(217,180,90,.13)}
+.rail-btn.on::before{content:"";position:absolute;inset-inline-start:-14px;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--grad-gold)}
+.rail-sp{flex:1}
+.rail-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--grad-gold);color:#191203}
+
+/* list column */
+.col-list{border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--bg2)}
+.list-head{padding:16px 16px 10px}
+.list-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.list-title h2{margin:0;font-size:17px;font-weight:900}
+.list-title .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ok);font-weight:700;margin-inline-start:auto}
+.list-title .live i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.search{position:relative}
+.search input{width:100%;height:38px;border-radius:10px;border:1px solid var(--line);background:#0A0D11;padding-inline:34px 12px;font-size:13.5px;outline:none}
+.search input:focus{border-color:rgba(217,180,90,.5)}
+.search svg{position:absolute;inset-inline-start:11px;top:11px;color:var(--dim)}
+.tabs{display:flex;gap:6px;padding:12px 16px 8px;overflow-x:auto}
+.tabs button{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);border:1px solid transparent;white-space:nowrap}
+.tabs button.on{background:rgba(217,180,90,.14);color:var(--gold2);border-color:rgba(217,180,90,.3)}
+.convs{flex:1;overflow-y:auto;padding:0 10px 14px}
+.conv{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:11px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:.14s}
+.conv:hover{background:rgba(255,255,255,.03)}
+.conv.on{background:rgba(217,180,90,.09);border-color:rgba(217,180,90,.26)}
+.av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;position:relative;flex:0 0 auto;color:#0B0D10}
+.av .ch{position:absolute;inset-inline-end:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bg2)}
+.av .ch svg{width:8px;height:8px}
+.conv .mid{min-width:0}
+.conv .nm{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px}
+.conv .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv .sn{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.conv .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.conv .tm{font-size:10.5px;color:var(--dim)}
+.unread{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:#1A1305;font-size:10.5px;font-weight:900;display:grid;place-items:center}
+.chip{font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.02em}
+.chip.open{background:rgba(62,207,142,.14);color:#7BE3B4}
+.chip.closed{background:rgba(148,162,179,.12);color:var(--muted)}
+.chip.bot{background:rgba(217,180,90,.15);color:var(--gold2)}
+
+/* thread */
+.col-thread{display:flex;flex-direction:column;min-width:0;min-height:0;background:
+  radial-gradient(700px 400px at 50% -10%,rgba(217,180,90,.05),transparent 70%),var(--bg)}
+.th-head{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(10,13,17,.7);backdrop-filter:blur(8px)}
+.th-head .who{min-width:0}
+.th-head .who b{display:block;font-size:14.5px;font-weight:800}
+.th-head .who small{color:var(--dim);font-size:11.5px}
+.th-acts{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex-wrap:wrap}
+.sel{height:32px;border-radius:9px;border:1px solid var(--line2);background:#0C1015;padding:0 9px;font-size:12.5px;font-weight:700;color:var(--text);outline:none}
+.sel:focus{border-color:var(--gold)}
+.icon-btn{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--muted)}
+.icon-btn:hover{color:var(--gold2);border-color:var(--gold)}
+.banner{margin:10px 18px 0;display:flex;align-items:center;gap:9px;font-size:12px;color:#E9D9AE;background:rgba(217,180,90,.07);border:1px dashed rgba(217,180,90,.32);border-radius:10px;padding:8px 12px}
+.msgs{flex:1;overflow-y:auto;padding:18px 22px 8px;display:flex;flex-direction:column;gap:12px}
+.day-sep{align-self:center;font-size:11px;color:var(--dim);background:rgba(255,255,255,.04);padding:3px 12px;border-radius:999px;margin:6px 0}
+.msg{display:flex;gap:9px;max-width:76%}
+.msg.in{align-self:flex-start}
+.msg.out{align-self:flex-end;flex-direction:row-reverse}
+.msg .b{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.in .b{border-start-start-radius:5px}
+.msg.out .b{background:linear-gradient(180deg,rgba(217,180,90,.22),rgba(217,180,90,.13));border-color:rgba(217,180,90,.4);border-start-end-radius:5px;color:#F6EEDC}
+.msg .meta{font-size:10.5px;color:var(--dim);margin-top:5px;display:flex;gap:7px;align-items:center}
+.msg.out .meta{justify-content:flex-end}
+.msg .bot-tag{font-size:10px;font-weight:800;color:var(--gold2);background:rgba(217,180,90,.14);border-radius:5px;padding:1px 6px}
+.sys{align-self:center;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.035);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+.quick-wrap{position:relative;padding:0 18px}
+.quick-pop{position:absolute;bottom:8px;inset-inline-start:18px;inset-inline-end:18px;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--sh);padding:8px;z-index:20;max-height:250px;overflow:auto}
+.quick-pop b{display:block;font-size:11px;color:var(--dim);padding:6px 8px}
+.quick-pop button{display:block;width:100%;text-align:start;padding:9px 10px;border-radius:9px;font-size:13px;color:var(--text)}
+.quick-pop button:hover{background:rgba(217,180,90,.12)}
+.composer{display:flex;align-items:flex-end;gap:8px;padding:12px 18px 16px}
+.composer textarea{flex:1;min-height:44px;max-height:130px;resize:none;border-radius:12px;border:1px solid var(--line2);background:#0B0F14;padding:11px 13px;font-size:14px;outline:none;line-height:1.5}
+.composer textarea:focus{border-color:rgba(217,180,90,.55)}
+.send{width:44px;height:44px;border-radius:12px;background:var(--grad-gold);color:#191203;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 10px 24px -12px rgba(217,180,90,.9)}
+.send:disabled{opacity:.45;box-shadow:none}
+
+/* details */
+.col-det{border-inline-start:1px solid var(--line);background:var(--bg2);overflow-y:auto;padding:16px}
+.det-card{border:1px solid var(--line);border-radius:var(--r-m);padding:14px;background:rgba(255,255,255,.015);margin-bottom:12px}
+.det-card h4{margin:0 0 10px;font-size:11.5px;color:var(--dim);font-weight:800;letter-spacing:.08em}
+.det-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0;color:var(--muted)}
+.det-row b{color:var(--text);font-weight:700}
+.det-av{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.det-av .av{width:46px;height:46px;border-radius:13px;font-size:15px}
+.det-av b{display:block;font-size:14.5px}
+.det-av small{color:var(--dim);font-size:11.5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--line)}
+.det-note{width:100%;min-height:74px;resize:vertical;border-radius:10px;border:1px solid var(--line);background:#0A0D11;padding:9px 11px;font-size:12.5px;outline:none;color:var(--text)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:rgba(255,255,255,.015)}
+.kpi b{display:block;font-size:17px;font-weight:900;color:var(--gold2)}
+.kpi span{font-size:10.5px;color:var(--dim)}
+
+/* ============ bot page ============ */
+.botpage{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column}
+.sub-nav{display:flex;align-items:center;gap:16px;height:62px;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(8,10,13,.8);backdrop-filter:blur(10px);position:sticky;top:0;z-index:30}
+.sub-nav .back{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:13.5px;font-weight:700}
+.sub-nav .back:hover{color:var(--gold2)}
+.bot-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;max-width:1080px;margin:0 auto;padding:40px 22px 60px;align-items:start;width:100%}
+.phone{width:100%;max-width:392px;border-radius:38px;border:1px solid #2A333F;background:#0A0D11;padding:10px;box-shadow:0 40px 90px -40px #000,0 0 0 1px rgba(255,255,255,.03) inset;margin-inline:auto}
+.phone-in{border-radius:29px;overflow:hidden;background:#0B141A;display:flex;flex-direction:column;height:640px}
+.wa-top{background:#1F2C34;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#E9EDEF}
+.wa-top .av{width:36px;height:36px;border-radius:50%;font-size:12px;background:var(--grad-gold);color:#1A1305}
+.wa-top b{font-size:13.5px;display:block;line-height:1.2}
+.wa-top small{font-size:10.5px;color:#8FA3AE}
+.wa-body{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;
+  background-image:radial-gradient(rgba(255,255,255,.028) 1px,transparent 1px);background-size:18px 18px}
+.wamsg{max-width:82%;padding:7px 10px 6px;border-radius:10px;font-size:13px;line-height:1.6;background:#1F2C34;color:#E9EDEF;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.wamsg.me{align-self:flex-end;background:#005C4B}
+.wamsg .tm{display:block;font-size:9.5px;color:#8FA3AE;text-align:end;margin-top:2px}
+.wachips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#0B141A;border-top:1px solid rgba(255,255,255,.06)}
+.wachips button{font-size:11.5px;font-weight:700;color:#A9E5C8;border:1px solid rgba(37,211,102,.35);background:rgba(37,211,102,.08);border-radius:999px;padding:5px 11px}
+.wachips button:hover{background:rgba(37,211,102,.18)}
+.wa-in{display:flex;gap:8px;padding:10px 12px;background:#1F2C34;align-items:center}
+.wa-in input{flex:1;height:34px;border-radius:999px;border:0;background:#2A3942;padding:0 14px;font-size:12.5px;outline:none;color:#E9EDEF}
+.wa-in button{width:34px;height:34px;border-radius:50%;background:#00A884;display:grid;place-items:center;color:#04231B}
+.typing{align-self:flex-start;background:#1F2C34;border-radius:10px;padding:9px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8FA3AE;animation:tp 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.bot-info h2{font-size:clamp(24px,3vw,34px);margin:0 0 10px;font-weight:900;line-height:1.2}
+.bot-info p{color:var(--muted);margin:0 0 22px;font-size:14.5px}
+.cap{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
+.cap:last-child{border:0}
+.cap .ic{width:34px;height:34px;border-radius:10px;flex:0 0 auto}
+.cap b{display:block;font-size:14px;margin-bottom:2px}
+.cap span{font-size:12.8px;color:var(--muted);line-height:1.6}
+
+/* ============ widget page ============ */
+.site{position:relative;z-index:1;min-height:100dvh}
+.site-hero{min-height:74vh;display:grid;place-items:center;text-align:center;padding:60px 22px;position:relative;overflow:hidden;
+  background:radial-gradient(700px 380px at 50% 0%,rgba(217,180,90,.16),transparent 65%),#0A0D11}
+.site-hero h1{font-size:clamp(30px,4.6vw,54px);margin:14px 0 12px;font-weight:900}
+.site-hero p{color:var(--muted);max-width:520px;margin:0 auto 24px}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1040px;margin:-40px auto 0;padding:0 22px 60px;position:relative;z-index:2}
+.unit{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.unit .ph{height:132px;background:linear-gradient(135deg,#1B2530,#0E1318);position:relative}
+.unit .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(8,10,13,.85))}
+.unit .tx{padding:14px}
+.unit b{font-size:14.5px}
+.unit span{display:block;color:var(--dim);font-size:12px;margin-top:3px}
+.fab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:var(--grad-gold);display:grid;place-items:center;color:#1A1305;box-shadow:0 16px 40px -12px rgba(217,180,90,.85);z-index:60;transition:.2s transform}
+.fab:hover{transform:scale(1.06)}
+.fab .ping{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(217,180,90,.6);animation:ping 2.4s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.wpanel{position:fixed;right:22px;bottom:22px;width:376px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100dvh - 40px);
+  border-radius:20px;background:#0B0F14;border:1px solid var(--line2);box-shadow:0 40px 90px -30px #000;z-index:61;display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right}
+.wp-top{background:linear-gradient(135deg,#1A2129,#10151B);padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.wp-top b{font-size:13.5px;display:block;line-height:1.2}
+.wp-top small{font-size:10.5px;color:var(--ok);display:flex;align-items:center;gap:5px}
+.wp-top small i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.wp-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+.wp-msg{max-width:85%;padding:9px 12px;border-radius:13px;font-size:13px;line-height:1.65;background:var(--panel2);border:1px solid var(--line);align-self:flex-start;border-start-start-radius:5px}
+.wp-msg.me{align-self:flex-end;background:rgba(217,180,90,.18);border-color:rgba(217,180,90,.4);color:#F6EEDC;border-radius:13px;border-start-end-radius:5px}
+.wp-msg .tm{display:block;font-size:9.5px;color:var(--dim);margin-top:3px}
+.wp-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line)}
+.wp-chips button{font-size:11.5px;font-weight:700;color:var(--gold2);border:1px solid rgba(217,180,90,.35);background:rgba(217,180,90,.08);border-radius:999px;padding:5px 11px}
+.wp-chips button:hover{background:rgba(217,180,90,.18)}
+.wp-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#0A0D11}
+.wp-in input{flex:1;height:36px;border-radius:999px;border:1px solid var(--line2);background:#0D1218;padding:0 14px;font-size:12.5px;outline:none;color:var(--text)}
+.wp-in button{width:36px;height:36px;border-radius:50%;background:var(--grad-gold);display:grid;place-items:center;color:#1A1305}
+.wp-foot{font-size:10px;color:var(--dim);text-align:center;padding:0 12px 9px}
+.embed-mode .wpanel{position:static;width:100%;height:100dvh;max-height:none;border-radius:0;border:0;box-shadow:none}
+.embed-mode body{background:#0B0F14}
+
+/* toast */
+.toast{position:fixed;inset-inline:0;bottom:26px;display:flex;justify-content:center;z-index:90;pointer-events:none}
+.toast div{background:#151B22;border:1px solid rgba(217,180,90,.4);color:var(--text);padding:11px 18px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:var(--sh);display:flex;align-items:center;gap:9px;animation:tin .25s ease}
+.toast div i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.empty{display:grid;place-items:center;height:100%;color:var(--dim);font-size:13.5px;text-align:center;padding:30px}
+
+/* ============ responsive ============ */
+@media (max-width:1180px){
+  .app{grid-template-columns:66px 300px minmax(0,1fr)}
+  .col-det{display:none}
+}
+@media (max-width:940px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .feat,.steps{grid-template-columns:1fr 1fr}
+  .bot-grid{grid-template-columns:1fr;gap:26px}
+  .bot-info{order:-1}
+  .units{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;height:100dvh;padding-bottom:58px}
+  .rail{position:fixed;bottom:0;inset-inline:0;height:58px;flex-direction:row;justify-content:space-around;border:0;border-top:1px solid var(--line);z-index:50;padding:0 6px}
+  .rail-logo,.rail-sp,.rail-av,.rail-btn.on::before{display:none}
+  .rail-btn{width:auto;flex:1;height:52px}
+  .col-list{grid-area:1/1;height:100%}
+  .col-thread{display:none;grid-area:1/1;height:100%}
+  .app.thread-open .col-list{display:none}
+  .app.thread-open .col-thread{display:flex}
+  .th-head{padding:10px 12px}
+  .th-acts .sel{font-size:11.5px;height:30px;padding:0 6px}
+  .msgs{padding:14px 12px 6px}
+  .msg{max-width:88%}
+  .composer{padding:10px 12px 12px}
+  .quick-wrap{padding:0 12px}
+  .banner{margin:8px 12px 0;font-size:11px}
+  .feat,.steps{grid-template-columns:1fr}
+  .cta-box{padding:24px}
+  .wpanel{left:8px;right:8px;bottom:8px;width:auto;height:70dvh}
+  .fab{right:14px;bottom:14px}
+  .phone-in{height:560px}
+  h1.hero-t{letter-spacing:0}
+}
+@media (max-width:420px){
+  .th-acts .sel{max-width:96px}
+}
+
+@media (max-width:820px){ #backBtn{display:grid!important} }
+.unit .ph::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(217,180,90,.10) 0 1px,transparent 1px 14px),
+  repeating-linear-gradient(0deg,rgba(217,180,90,.08) 0 1px,transparent 1px 14px)}
+
+/* chat pinned to bottom */
+.msgs::before{content:"";margin-top:auto}
+@media (max-width:820px){
+  .th-head{flex-wrap:wrap;row-gap:8px}
+  .th-head .who{flex:1;min-width:0}
+  .th-head .who b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .th-head .who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .th-acts{width:100%;margin-inline-start:0;justify-content:space-between}
+  .th-acts .sel{flex:1;max-width:none}
+  .icon-btn{flex:0 0 auto}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript>محتاج تفعّل الجافاسكريبت عشان تشوف الديمو.</noscript>
+<script>/* ================= bunyan inbox — core ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => 'x' + Math.random().toString(36).slice(2, 9);
+
+const ICON = {
+ home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/>',
+ inbox: '<path d="M3 12h5l2 3h4l2-3h5"/><path d="M5 5h14l2 7v7H3v-7l2-7Z"/>',
+ bot: '<rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M9.5 17h5"/>',
+ widget: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M9 20v-6"/>',
+ search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ send: '<path d="m4 12 16-8-6 16-2.5-6.5L4 12Z"/>',
+ close: '<path d="M6 6l12 12M18 6 6 18"/>',
+ check: '<path d="m4 12.5 5 5L20 6.5"/>',
+ users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M18 20c0-2.4-.8-4-2-5"/>',
+ arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+ back: '<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
+ refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>',
+ globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 2.5 15.4 0 18-2.5-2.6-2.5-15.4 0-18Z"/>',
+ copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/>',
+ spark: '<path d="M12 3v5M12 16v5M4.5 12h5M14.5 12h5"/><path d="m6.7 6.7 3 3M14.3 14.3l3 3M17.3 6.7l-3 3M9.7 14.3l-3 3"/>',
+ shield: '<path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/>',
+ chart: '<path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/>',
+ plug: '<path d="M9 3v6M15 3v6"/><path d="M6 9h12v3a6 6 0 0 1-12 0V9Z"/><path d="M12 18v3"/>',
+ phone: '<path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"/>',
+ tag: '<path d="M3 12V4h8l9 9-8 8-9-9Z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+ clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ wa: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4A8 8 0 1 1 20 11.5Z"/><path d="M9.2 9.3c.3-.6.7-.6 1-.6l.6.1.6 1.3c0 .2 0 .4-.2.6l-.4.4c.5 1 1.2 1.7 2.2 2.2l.4-.5c.2-.2.4-.2.6-.1l1.3.6c.1.2.1.4.1.6 0 .4-.2 1-.7 1.2-.5.3-1.4.4-2.4 0-1-.4-2-1-2.8-1.9-.9-.9-1.5-1.9-1.8-2.9-.3-1-.1-1.8.2-2.3Z"/>',
+ fb: '<path d="M14.5 8.5H17V5h-2.5C12 5 11 6.6 11 8.8V10H8.5v3.5H11V21h3.5v-7.5H17L17.5 10H14.5V8.5Z"/>',
+ ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/>',
+ web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18-2.5-2.6-2.5-15.4 0-18Z"/>'
+};
+const svg = (n, sz) => '<svg width="' + (sz || 18) + '" height="' + (sz || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (ICON[n] || '') + '</svg>';
+
+const BRAND = {
+ wa: { name: { ar: 'واتساب', en: 'WhatsApp' }, color: '#25D366', ic: 'wa', bg: 'rgba(37,211,102,.16)' },
+ fb: { name: { ar: 'فيسبوك', en: 'Facebook' }, color: '#4C8DFF', ic: 'fb', bg: 'rgba(24,119,242,.16)' },
+ ig: { name: { ar: 'إنستجرام', en: 'Instagram' }, color: '#E1306C', ic: 'ig', bg: 'rgba(225,48,108,.16)' },
+ web: { name: { ar: 'شات الموقع', en: 'Website chat' }, color: '#D9B45A', ic: 'web', bg: 'rgba(217,180,90,.16)' }
+};
+const AGENTS = {
+ bot: { ar: 'بنيان بوت', en: 'Bunyan Bot' },
+ sara: { ar: 'سارة', en: 'Sara' },
+ mohamed: { ar: 'محمد', en: 'Mohamed' },
+ islam: { ar: 'إسلام', en: 'Islam' }
+};
+
+/* ---------------- i18n ---------------- */
+const T = {
+ ar: {
+ dir: 'rtl', brandSub: 'BUNYAN SOFTWARE',
+ navProduct: 'المنتج', navFeatures: 'المميزات', navDemo: 'الديمو', navOpen: 'افتح الداشبورد',
+ heroPill: 'منتج من بنيان سوفتوير — ديمو شغال',
+ heroT1: 'كل رسايل شركتك', heroT2: 'في صندوق واحد',
+ heroP: 'واتساب، فيسبوك، إنستجرام، وشات الموقع — كله في داشبورد واحد. وبوت بيرد بالعربي المصري بيرد على العملاء ويحوّل لبني آدم لما الموضوع يحتاج.',
+ ctaDash: 'افتح الداشبورد', ctaBot: 'جرّب البوت', ctaWidget: 'شوف الويدجت على موقع',
+ m1: 'صندوق موحّد', m2: 'بوت عربي', m3: 'تحويل لبني آدم',
+ mockTitle: 'صندوق الشركة',
+ featTitle: 'اللي بتاخده في المنتج', featP: 'نفس اللي بيدفع فيه Chatwoot وغيره — بس بالعربي وبعلامتك.',
+ f1t: 'صندوق رسايل موحّد', f1p: 'واتساب، فيسبوك، إنستجرام، وشات الموقع في قايمة واحدة. تفلتر بالمفتوح والمغلق والمسند لك.',
+ f2t: 'بوت بيرد بالعربي المصري', f2p: 'بيرد على الأسعار والمواعيد والأسئلة المتكررة، وبيحوّل للفريق أول ما يحس إن العميل محتاج بني آدم.',
+ f3t: 'تخصيص وتحويل', f3p: 'كل محادثة بتتسند لموظف، وبتتحول بين الفريق، وبتتقفل لما تخلص. سجل كامل لكل خطوة.',
+ f4t: 'ردود سريعة', f4p: 'ردود جاهزة بضغطة، بالعربي والإنجليزي، وكل موظف بيوصل للرد المناسب في ثانية.',
+ f5t: 'ويدجت لأي موقع', f5p: 'سطر كود واحد وبيبقى عندك شات على موقعك، بيوصل رسايله على نفس الصندوق.',
+ f6t: 'عربي وإنجليزي + موبايل', f6p: 'الواجهة كلها RTL/LTR بضغطة، والداشبورد شغال على الموبايل زي الديسكتوب.',
+ stepsTitle: 'بيشتغل إزاي', s1t: 'اربط القنوات', s1p: 'واتساب بزنس، صفحة فيسبوك، حساب إنستجرام — الربط بيتم من ميتا مرة واحدة.',
+ s2t: 'درّب البوت', s2p: 'بتحدد الأسعار والمواعيد والأسئلة الشائعة، والبوت بيرد لوحده بالعربي.',
+ s3t: 'الفريق بيكمّل', s3p: 'أي محادثة محتاجة بني آدم بتتحول لموظف مع كل السياق، من غير ما العميل يعيد كلامه.',
+ chanTitle: 'القنوات المدعومة',
+ ctaTitle: 'جاهز تجربه على شركتك؟', ctaP: 'الديمو شغال دلوقتي على نفس البيانات. الربط الحقيقي مع ميتا بياخد موافقة الحساب، وبنعمله في يومين.',
+ ctaBtn: 'افتح الديمو', ctaBtn2: 'كلّمنا',
+ footNote: 'ديمو تجريبي — الرسايل والمحادثات محاكاة، مفيش ربط حقيقي مع ميتا في النسخة دي.',
+ demoShort: 'ديمو — الرسايل محاكاة، مفيش ربط حقيقي مع ميتا.',
+ demoNote: 'ديمو: كل المحادثات والرسايل محاكاة بالكامل. ربط واتساب/فيسبوك/إنستجرام الحقيقي بيتم من ميتا وبياخد موافقة الحساب — خطوة تانية بعد الموافقة.',
+ /* app */
+ inboxTitle: 'الصندوق', live: 'مباشر', searchPh: 'دوّر باسم أو برسالة…',
+ tabAll: 'الكل', tabOpen: 'مفتوح', tabClosed: 'مغلق', tabMine: 'المسند ليّا', tabBot: 'البوت',
+ emptyList: 'مفيش محادثات في الفلتر ده', simulate: 'رسالة جديدة', reset: 'إعادة ضبط الديمو',
+ assign: 'مسند إلى', status: 'الحالة', stOpen: 'مفتوح', stClosed: 'مغلق', quick: 'ردود سريعة', quickTitle: 'اختار رد',
+ composePh: 'اكتب رد… (Enter للإرسال)', send: 'إرسال',
+ details: 'بيانات العميل', contact: 'العميل', channel: 'القناة', tags: 'التاجات', note: 'ملاحظة داخلية', notePh: 'ملاحظة للفريق مش بتوصل للعميل…',
+ kOpen: 'محادثات مفتوحة', kBot: 'حلها البوت', kReply: 'متوسط الرد', kClosed: 'مقفولة',
+ botTag: 'بوت', you: 'إنت', back: 'رجوع', noSel: 'اختار محادثة من القايمة',
+ transfer: 'تحويل', assignedTo: 'مسندة لـ', unassigned: 'مش مسندة', sysAssigned: 'اتسندت لـ', sysStatus: 'الحالة اتغيرت لـ',
+ autoReply: 'رد تلقائي من البوت', newMsg: 'رسالة جديدة من',
+ /* bot */
+ botTitle: 'بنيان بوت', botSub: 'بوت بيرد لوحده بالعربي المصري، وبيحوّل للفريق لما يحتاج.',
+ botTry: 'جرّبه من الشات اللي جنبك — أو اكتب أي حاجة.',
+ b1t: 'بيعرف الأسعار والمواعيد', b1p: 'بيجاوب من بيانات شركتك اللي إنت حاططها، مش من كلام عام.',
+ b2t: 'بيحوّل لبني آدم', b2p: 'أول ما العميل يطلب حد من الفريق، البوت بيسلّم المحادثة لموظف بكل السياق.',
+ b3t: 'شغال على كل القنوات', b3p: 'نفس البوت على واتساب وفيسبوك وإنستجرام وشات الموقع.',
+ b4t: 'بيتعلم من ردودك', b4p: 'كل ردود الفريق بتتحوّل لردود سريعة تقدر تستخدمها في البوت.',
+ botOnline: 'متصل — بيرد فورًا', botDemo: 'بوت الديمو',
+ /* widget */
+ siteBrand: 'النيل للتطوير العقاري', siteHeroT: 'بيتك الجديد في قلب القاهرة الجديدة', siteHeroP: 'وحدات سكنية من ١٠٠ لـ٢٢٠ متر، تسليم ١٨ شهر، وتقسيط لحد ٧ سنين.',
+ siteCta: 'اعرف الوحدات', unit1: '١٠٠ متر — ٢ غرف', unit2: '١٢٠ متر — ٣ غرف', unit3: '٢٢٠ متر — دوبلكس',
+ wTitle: 'النيل للتطوير العقاري', wSub: 'بيرد فورًا', wFoot: 'مدعوم بـ بنيان إنبوكس',
+ installTitle: 'حط الويدجت على أي موقع', installP: 'انسخ الكود وحطه قبل </body> في موقعك. الويدجت بيفتح شات والبوت بيرد، والمحادثة بتوصل على الصندوق.',
+ copy: 'انسخ', copied: 'اتنسخ', demoBanner: 'صفحة عميل تجريبية — الويدجت تحت على اليمين',
+ askPrice: 'الأسعار إيه؟', askVisit: 'عايز أحجز معاينة', askHuman: 'عايز أكلم حد', askPay: 'في تقسيط؟',
+ botEscalated: 'المحادثة اتحولت للفريق — شوفها في الداشبورد', openInbox: 'افتحها في الداشبورد'
+ },
+ en: {
+ dir: 'ltr', brandSub: 'BUNYAN SOFTWARE',
+ navProduct: 'Product', navFeatures: 'Features', navDemo: 'Demo', navOpen: 'Open dashboard',
+ heroPill: 'A Bunyan Software product — live demo',
+ heroT1: 'Every message your company gets', heroT2: 'in one inbox',
+ heroP: 'WhatsApp, Facebook, Instagram and your website chat — all in one dashboard. An Egyptian-Arabic bot answers customers and hands off to a human when it matters.',
+ ctaDash: 'Open the dashboard', ctaBot: 'Try the bot', ctaWidget: 'See the website widget',
+ m1: 'Unified inbox', m2: 'Arabic bot', m3: 'Human handoff',
+ mockTitle: 'Company inbox',
+ featTitle: 'What you get', featP: 'The same thing you would pay Chatwoot for — in Arabic, under your brand.',
+ f1t: 'Unified inbox', f1p: 'WhatsApp, Facebook, Instagram and website chat in one list. Filter by open, closed or assigned to you.',
+ f2t: 'Egyptian-Arabic bot', f2p: 'Answers prices, hours and repeat questions, and hands off to the team the moment a customer needs a human.',
+ f3t: 'Assign and transfer', f3p: 'Every conversation goes to an agent, moves between teammates, and closes when done. Full history of every step.',
+ f4t: 'Quick replies', f4p: 'Canned answers in one click, Arabic and English, so every agent finds the right reply in a second.',
+ f5t: 'Widget for any site', f5p: 'One line of code puts chat on your website, and every message lands in the same inbox.',
+ f6t: 'Arabic, English, mobile', f6p: 'The whole UI flips RTL/LTR in one click, and the dashboard works on mobile like it does on desktop.',
+ stepsTitle: 'How it works', s1t: 'Connect channels', s1p: 'WhatsApp Business, your Facebook page, your Instagram account — connected once through Meta.',
+ s2t: 'Train the bot', s2p: 'You set prices, hours and FAQs, and the bot answers on its own in Arabic.',
+ s3t: 'The team finishes', s3p: 'Any conversation that needs a human moves to an agent with full context, so the customer never repeats themselves.',
+ chanTitle: 'Supported channels',
+ ctaTitle: 'Ready to run it on your company?', ctaP: 'The demo is live on sample data. The real Meta connection needs account approval, and we do it in two days.',
+ ctaBtn: 'Open the demo', ctaBtn2: 'Talk to us',
+ footNote: 'Demo only — messages and conversations are simulated. No live Meta connection in this build.',
+ demoShort: 'Demo — messages are simulated, no live Meta connection.',
+ demoNote: 'Demo: every conversation and message is simulated. Real WhatsApp/Facebook/Instagram connections are approved through Meta — that is the next step.',
+ inboxTitle: 'Inbox', live: 'Live', searchPh: 'Search a name or message…',
+ tabAll: 'All', tabOpen: 'Open', tabClosed: 'Closed', tabMine: 'Mine', tabBot: 'Bot',
+ emptyList: 'No conversations in this filter', simulate: 'New message', reset: 'Reset demo',
+ assign: 'Assigned to', status: 'Status', stOpen: 'Open', stClosed: 'Closed', quick: 'Quick replies', quickTitle: 'Pick a reply',
+ composePh: 'Write a reply… (Enter to send)', send: 'Send',
+ details: 'Contact', contact: 'Customer', channel: 'Channel', tags: 'Tags', note: 'Internal note', notePh: 'A note for the team, never sent to the customer…',
+ kOpen: 'Open chats', kBot: 'Bot resolved', kReply: 'Avg. reply', kClosed: 'Closed',
+ botTag: 'bot', you: 'You', back: 'Back', noSel: 'Pick a conversation',
+ transfer: 'Transfer', assignedTo: 'Assigned to', unassigned: 'Unassigned', sysAssigned: 'assigned to', sysStatus: 'status changed to',
+ autoReply: 'Auto-reply from the bot', newMsg: 'New message from',
+ botTitle: 'Bunyan Bot', botSub: 'A bot that answers on its own in Egyptian Arabic, and hands off to the team when needed.',
+ botTry: 'Try it in the chat next to you — or type anything.',
+ b1t: 'Knows prices and hours', b1p: 'It answers from the data you give it about your company, not generic talk.',
+ b2t: 'Hands off to a human', b2p: 'The moment a customer asks for the team, the bot passes the conversation to an agent with full context.',
+ b3t: 'Works on every channel', b3p: 'The same bot on WhatsApp, Facebook, Instagram and website chat.',
+ b4t: 'Learns from your replies', b4p: 'Every team reply becomes a quick reply you can reuse in the bot.',
+ botOnline: 'Online — replies instantly', botDemo: 'Demo bot',
+ siteBrand: 'Nile Developments', siteHeroT: 'Your new home in the heart of New Cairo', siteHeroP: 'Units from 100 to 220 sqm, delivery in 18 months, installments up to 7 years.',
+ siteCta: 'See units', unit1: '100 sqm — 2 beds', unit2: '120 sqm — 3 beds', unit3: '220 sqm — duplex',
+ wTitle: 'Nile Developments', wSub: 'Replies instantly', wFoot: 'Powered by Bunyan Inbox',
+ installTitle: 'Drop the widget on any site', installP: 'Copy the snippet before </body> on your site. The widget opens a chat, the bot answers, and the conversation lands in the inbox.',
+ copy: 'Copy', copied: 'Copied', demoBanner: 'Demo client page — the widget is bottom right',
+ askPrice: 'What are the prices?', askVisit: 'Book a viewing', askHuman: 'Talk to a human', askPay: 'Installments?',
+ botEscalated: 'Conversation handed to the team — see it in the dashboard', openInbox: 'Open it in the dashboard'
+ }
+};
+let LANG = (function(){ try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'ar') return q; } catch(e){} return localStorage.getItem('bi_lang') || 'ar'; })();
+const t = k => (T[LANG] && T[LANG][k]) || T.ar[k] || k;
+const L = o => (o && (o[LANG] || o.ar)) || '';
+
+/* ---------------- seed data ---------------- */
+const SEED = [
+ { id: 'c1', ch: 'wa', who: 'sara', status: 'open', unread: 2, name: { ar: 'منى عبد الرحمن', en: 'Mona Abdelrahman' }, handle: '+20 100 442 19 87', city: { ar: 'القاهرة الجديدة', en: 'New Cairo' }, tags: { ar: ['عميل محتمل', 'المرحلة ٢'], en: ['Lead', 'Phase 2'] }, mins: 8, msgs: [
+ ['in', 'مساء الخير، عايزة أعرف سعر الشقة ١٢٠ متر في المرحلة التانية', 'Good evening, I want the price of the 120 sqm unit in phase 2', 52],
+ ['out', 'أهلاً بيكي منى الشقة ١٢٠ متر في المرحلة التانية بتبدأ من ٣٫٢ مليون، والتسليم بعد ١٨ شهر.', 'Hi Mona The 120 sqm unit in phase 2 starts at 3.2M EGP, delivery in 18 months.', 47],
+ ['in', 'وفي تقسيط؟', 'And installments?', 9],
+ ['in', 'وكام المقدم؟', 'And what is the down payment?', 8]
+ ] },
+ { id: 'c2', ch: 'fb', who: 'bot', status: 'open', unread: 1, name: { ar: 'أحمد صبري', en: 'Ahmed Sabry' }, handle: 'facebook.com/ahmed.sabry', city: { ar: 'المعادي', en: 'Maadi' }, tags: { ar: ['بوت', 'سؤال متكرر'], en: ['Bot', 'FAQ'] }, mins: 14, msgs: [
+ ['in', 'الوحدة ١٢٠ متر لسه متاحة؟', 'Is the 120 sqm unit still available?', 15],
+ ['bot', 'أهلاً بيك أحمد الوحدة متاحة فعلاً. تحب أبعتلك البروشور والأسعار؟', 'Hi Ahmed Yes, it is available. Want me to send the brochure and prices?', 15],
+ ['in', 'أيوه ابعت', 'Yes please', 14],
+ ['bot', 'تم بعتلك البروشور على نفس المحادثة. لو حابب معاينة، أقرب ميعاد بكرة ٥ مساءً.', 'Done Brochure sent here. If you want a viewing, the nearest slot is tomorrow 5 PM.', 14]
+ ] },
+ { id: 'c3', ch: 'ig', who: 'islam', status: 'open', unread: 0, name: { ar: 'نور حسن', en: 'Nour Hassan' }, handle: '@nour.hassan', city: { ar: 'مدينة نصر', en: 'Nasr City' }, tags: { ar: ['شكوى'], en: ['Complaint'] }, mins: 26, msgs: [
+ ['in', 'بعتلكم رسالة على الواتس من امبارح ومحدش رد', 'I messaged you on WhatsApp yesterday and nobody replied', 40],
+ ['out', 'أعتذر جداً يا نور المحادثة كانت عند موظف مشغول. أنا معاك دلوقتي — أقدر أساعدك في إيه؟', 'Really sorry Nour The chat was with a busy agent. I am here now — how can I help?', 32],
+ ['in', 'عايزة أعرف ميعاد التسليم بالظبط', 'I want the exact delivery date', 26]
+ ] },
+ { id: 'c4', ch: 'wa', who: 'sara', status: 'open', unread: 0, name: { ar: 'محمود فتحي', en: 'Mahmoud Fathy' }, handle: '+20 111 903 55 20', city: { ar: 'الشيخ زايد', en: 'Sheikh Zayed' }, tags: { ar: ['معاينة', 'موعد'], en: ['Viewing', 'Appointment'] }, mins: 41, msgs: [
+ ['in', 'ميعاد المعاينة بكرة الساعة ٥ متأكد؟', 'Is tomorrow 5 PM viewing confirmed?', 60],
+ ['out', 'أيوه يا أستاذ محمود، بكرة ٥ مساءً في مكتب البيع بالمرحلة التانية. هبعتلك اللوكيشن.', 'Yes Mr. Mahmoud, tomorrow 5 PM at the phase 2 sales office. Sending the location now.', 52],
+ ['in', 'تمام، شكراً', 'Great, thanks', 41]
+ ] },
+ { id: 'c5', ch: 'web', who: 'mohamed', status: 'open', unread: 1, name: { ar: 'هبة سمير', en: 'Heba Samir' }, handle: 'widget · nile-developments.com', city: { ar: 'طنطا', en: 'Tanta' }, tags: { ar: ['من الويدجت', 'اتحولت'], en: ['From widget', 'Escalated'] }, mins: 33, msgs: [
+ ['bot', 'أهلاً بيكي في النيل للتطوير العقاري أقدر أساعدك في الأسعار، المعاينة، أو التقسيط.', 'Welcome to Nile Developments I can help with prices, viewings or installments.', 44],
+ ['in', 'عايزة أكلم حد من الفريق', 'I want to talk to someone from the team', 34],
+ ['bot', 'تمام، بوصلك لواحد من الفريق دلوقتي ', 'Sure, connecting you to the team now ', 34],
+ ['sys', 'المحادثة اتحولت لـ محمد', 'Conversation assigned to Mohamed', 33],
+ ['out', 'أهلاً هبة، أنا محمد من فريق النيل. تحت أمرك في أي سؤال ', 'Hi Heba, Mohamed from the Nile team. Ask me anything ', 33]
+ ] },
+ { id: 'c6', ch: 'fb', who: 'mohamed', status: 'closed', unread: 0, name: { ar: 'كريم الديب', en: 'Karim ElDeeb' }, handle: 'facebook.com/karim.eldeeb', city: { ar: 'العبور', en: 'Obour' }, tags: { ar: ['عميل'], en: ['Customer'] }, mins: 180, msgs: [
+ ['in', 'البروشور وصل، شكراً', 'Brochure received, thanks', 190],
+ ['out', 'العفو يا كريم لو حبيت معاينة أنا موجود.', 'You are welcome Karim I am here if you want a viewing.', 185],
+ ['sys', 'المحادثة اتقفلت', 'Conversation closed', 180]
+ ] },
+ { id: 'c7', ch: 'wa', who: null, status: 'open', unread: 2, name: { ar: 'سلمى يوسف', en: 'Salma Youssef' }, handle: '+20 128 771 44 06', city: { ar: 'الجيزة', en: 'Giza' }, tags: { ar: ['جديد'], en: ['New'] }, mins: 4, msgs: [
+ ['in', 'لو سمحت في تقسيط على ٧ سنين؟', 'Is there 7-year installment?', 5],
+ ['in', 'وكام الفايدة؟', 'And what is the interest?', 4]
+ ] }
+];
+
+/* ---------------- state ---------------- */
+const DEFAULT_STATE = () => ({
+ convs: SEED.map(c => ({ ...c, msgs: c.msgs.map(m => ({ id: uid(), d: m[0], ar: m[1], en: m[2], m: m[3] })) })),
+ activeId: 'c1', filter: 'all', search: '', draft: '', notes: {}, lang: LANG,
+ bot: [], widgetOpen: true, botOpen: false, quickOpen: false, toast: null, threadOpen: false
+});
+let S;
+function loadState() {
+ try {
+ const raw = localStorage.getItem('bi_state');
+ if (raw) { const p = JSON.parse(raw); if (p && p.convs && p.convs.length) return { ...DEFAULT_STATE(), ...p, toast: null, quickOpen: false }; }
+ } catch (e) { }
+ return DEFAULT_STATE();
+}
+function save() { try { localStorage.setItem('bi_state', JSON.stringify({ convs: S.convs, activeId: S.activeId, notes: S.notes, bot: S.bot })); } catch (e) { } }
+
+const conv = id => S.convs.find(c => c.id === id);
+const activeConv = () => conv(S.activeId) || S.convs[0];
+const fmtMins = m => {
+ if (m < 1) return LANG === 'ar' ? 'دلوقتي' : 'now';
+ if (m < 60) return LANG === 'ar' ? `من ${m} د` : `${m}m`;
+ if (m < 1440) return LANG === 'ar' ? `من ${Math.floor(m / 60)} س` : `${Math.floor(m / 60)}h`;
+ return LANG === 'ar' ? `من ${Math.floor(m / 1440)} يوم` : `${Math.floor(m / 1440)}d`;
+};
+const clock = m => {
+ const d = new Date(Date.now() - m * 60000);
+ return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+};
+const initials = n => (n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('');
+const AVCOL = ['#D9B45A', '#7CC6FE', '#F2A6C0', '#9BE7C4', '#C6B3FF', '#F7C59F'];
+const avColor = id => AVCOL[(id || 'x').charCodeAt(1) % AVCOL.length];
+const chDot = ch => `<span class="ch" style="background:${BRAND[ch].color}">${svg(BRAND[ch].ic, 8)}</span>`;
+
+function toast(msg) {
+ S.toast = msg; render();
+ clearTimeout(window.__tt);
+ window.__tt = setTimeout(() => { S.toast = null; render(); }, 2600);
+}
+function setLang(l) {
+ LANG = l; S.lang = l; localStorage.setItem('bi_lang', l);
+ document.documentElement.lang = l;
+ document.documentElement.dir = T[l].dir;
+ render();
+}
+function go(route) { location.hash = route; }
+
+/* ---------------- router ---------------- */
+function route() { return (location.hash || '#/').replace(/^#/, '') || '/'; }
+function render() {
+ const r = route();
+ if (r.indexOf('/inbox/') === 0) { const id = r.split('/')[2]; if (id && conv(id)) { S.activeId = id; S.threadOpen = true; const c = conv(id); c.unread = 0; } }
+ const root = $('#root');
+ const active = document.activeElement;
+ const fid = active && active.id, sel = active && active.selectionStart;
+ document.documentElement.lang = LANG; document.documentElement.dir = T[LANG].dir;
+ if (r.startsWith('/inbox')) root.innerHTML = viewInbox();
+ else if (r.startsWith('/bot')) root.innerHTML = viewBot();
+ else if (r.startsWith('/widget')) root.innerHTML = viewWidget();
+ else if (r.startsWith('/embed')) { root.innerHTML = viewEmbed(); document.body.classList.add('embed-mode'); }
+ else root.innerHTML = viewLanding();
+ if (!r.startsWith('/embed')) document.body.classList.remove('embed-mode');
+ if (fid) { const el = document.getElementById(fid); if (el) { el.focus(); try { el.setSelectionRange(sel, sel); } catch (e) { } } }
+ if (r.startsWith('/inbox')) { const m = $('.msgs'); if (m) m.scrollTop = m.scrollHeight; }
+ const bp = $('.bot-phone .wa-body'); if (bp) bp.scrollTop = bp.scrollHeight;
+ const wp = $('.wp-body'); if (wp) wp.scrollTop = wp.scrollHeight;
+}
+window.addEventListener('hashchange', () => { render(); });
+
+/* ---------------- shared bits ---------------- */
+const logo = (sz) => `<svg width="${sz || 34}" height="${sz || 34}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+ <rect width="64" height="64" rx="15" fill="rgba(217,180,90,.10)" stroke="rgba(217,180,90,.35)"/>
+ <path d="M17 47V31a15 15 0 0 1 30 0v16" stroke="#D9B45A" stroke-width="5" stroke-linecap="round"/>
+ <path d="M26 47V33a6 6 0 0 1 12 0v14" stroke="#D9B45A" stroke-width="4" stroke-linecap="round" opacity=".5"/></svg>`;
+
+const langSwitch = () => `<div class="lang-sw">
+ <button class="${LANG === 'ar' ? 'on' : ''}" onclick="setLang('ar')">ع</button>
+ <button class="${LANG === 'en' ? 'on' : ''}" onclick="setLang('en')">EN</button></div>`;
+
+const demoNote = (cls) => `<div class="note-demo ${cls || ''}">${esc(t('demoNote'))}</div>`;
+
+/* ---------------- landing ---------------- */
+function viewLanding() {
+ const rows = S.convs.slice(0, 5).map(c => {
+ const last = c.msgs[c.msgs.length - 1];
+ return `<div class="mock-row">
+ <div class="dot" style="background:${BRAND[c.ch].bg};color:${BRAND[c.ch].color}">${svg(BRAND[c.ch].ic, 14)}</div>
+ <div class="t"><b>${esc(L(c.name))}</b><s>${esc(LANG === 'ar' ? last.ar : last.en)}</s></div>
+ <div class="tm">${fmtMins(c.mins)}</div>
+ ${c.unread ? `<div class="badge-c" style="background:${BRAND[c.ch].color}">${c.unread}</div>` : ''}
+ </div>`;
+ }).join('');
+ const feats = [['inbox', 'f1'], ['bot', 'f2'], ['users', 'f3'], ['spark', 'f4'], ['widget', 'f5'], ['globe', 'f6']]
+ .map(([ic, k]) => `<div class="card"><div class="ic">${svg(ic, 20)}</div><h3>${t(k + 't')}</h3><p>${t(k + 'p')}</p></div>`).join('');
+ const steps = [['s1', 1], ['s2', 2], ['s3', 3]].map(([k, n]) => `<div class="step"><b>${n}</b><h3>${t(k + 't')}</h3><p>${t(k + 'p')}</p></div>`).join('');
+ const chans = Object.keys(BRAND).map(k => `<div style="color:${BRAND[k].color}">${svg(BRAND[k].ic, 17)} <span style="color:var(--muted)">${L(BRAND[k].name)}</span></div>`).join('');
+
+ return `<div class="landing">
+ <nav class="nav"><div class="wrap nav-in">
+ <a class="brand" href="#/">${logo(38)}<span>بنيان إنبوكس<small>${t('brandSub')}</small></span></a>
+ <div class="nav-links"><a href="#features">${t('navFeatures')}</a><a href="#/inbox">${t('navDemo')}</a><a href="#/widget">${L({ ar: 'الويدجت', en: 'Widget' })}</a></div>
+ <div class="nav-act">${langSwitch()}<a class="btn btn-gold btn-sm" href="#/inbox">${t('navOpen')}</a></div>
+ </div></nav>
+
+ <header class="hero"><div class="wrap hero-grid">
+ <div>
+ <span class="pill"><i></i>${t('heroPill')}</span>
+ <h1 class="hero-t">${t('heroT1')}<br><span class="gold">${t('heroT2')}</span></h1>
+ <p class="hero-p">${t('heroP')}</p>
+ <div class="hero-cta">
+ <a class="btn btn-gold" href="#/inbox">${t('ctaDash')} ${svg('arrow', 17)}</a>
+ <a class="btn btn-ghost" href="#/bot">${t('ctaBot')}</a>
+ </div>
+ <div class="hero-meta">
+ <span>${svg('check', 15)} <b>${t('m1')}</b></span>
+ <span>${svg('check', 15)} <b>${t('m2')}</b></span>
+ <span>${svg('check', 15)} <b>${t('m3')}</b></span>
+ </div>
+ </div>
+ <div class="mock">
+ <div class="mock-bar"><i></i><i></i><i></i><span>${t('mockTitle')}</span></div>
+ <div class="mock-body">${rows}</div>
+ <div style="padding:0 14px 16px"><a class="btn btn-ghost btn-sm btn-block" href="#/inbox">${t('navOpen')}</a></div>
+ </div>
+ </div></header>
+
+ <section class="sec" id="features"><div class="wrap">
+ <h2 class="sec-h">${t('featTitle')}</h2><p class="sec-p">${t('featP')}</p>
+ <div class="feat">${feats}</div>
+ </div></section>
+
+ <section class="sec" style="padding-top:0"><div class="wrap">
+ <h2 class="sec-h">${t('stepsTitle')}</h2><p class="sec-p">${t('stepsTitle') === 'How it works' ? 'From channel to agent in three steps.' : 'من القناة للموظف في ٣ خطوات.'}</p>
+ <div class="steps">${steps}</div>
+ </div></section>
+
+ <section class="sec" style="padding-top:0"><div class="wrap">
+ <h2 class="sec-h">${t('chanTitle')}</h2><div class="chan" style="margin-bottom:30px">${chans}</div>
+ <div class="cta-box">
+ <div><h2>${t('ctaTitle')}</h2><p>${t('ctaP')}</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap">
+ <a class="btn btn-gold" href="#/inbox">${t('ctaBtn')}</a>
+ <a class="btn btn-ghost" href="https://wa.me/201225933893" target="_blank" rel="noopener">${t('ctaBtn2')}</a>
+ </div>
+ </div>
+ <div style="margin-top:20px">${demoNote()}</div>
+ </div></section>
+
+ <footer class="foot"><div class="wrap foot-in">
+ <div style="display:flex;align-items:center;gap:10px">${logo(28)}<span>بنيان إنبوكس · ${t('brandSub')}</span></div>
+ <div>${t('footNote')}</div>
+ </div></footer>
+ </div>`;
+}
+
+
+/* ================= dashboard ================= */
+const QUICK = [
+ { ar: 'أهلاً بيك تحت أمرك في أي وقت.', en: 'Welcome I am here whenever you need.' },
+ { ar: 'الوحدة متاحة، تحب أبعتلك البروشور والأسعار؟', en: 'The unit is available — want the brochure and prices?' },
+ { ar: 'أقرب ميعاد معاينة بكرة الساعة ٥ مساءً — يناسبك؟', en: 'Nearest viewing is tomorrow 5 PM — does that work?' },
+ { ar: 'التقسيط متاح لحد ٧ سنين، والمقدم بيبدأ من ١٠٪.', en: 'Installments up to 7 years, down payment from 10%.' },
+ { ar: 'هحوّلك للمهندس المسؤول وهيرد عليك في خلال ١٠ دقايق.', en: 'I will transfer you to the engineer — a reply within 10 minutes.' },
+ { ar: 'شكراً لتواصلك يومك سعيد.', en: 'Thanks for reaching out Have a good day.' }
+];
+
+function rail(active) {
+ const item = (r, ic, label) => `<button class="rail-btn ${active === r ? 'on' : ''}" onclick="go('#/${r}')" title="${esc(label)}">${svg(ic, 21)}</button>`;
+ return `<aside class="rail">
+ <a class="rail-logo" href="#/" title="بنيان">${logo(26)}</a>
+ ${item('', 'home', 'Home')}
+ ${item('inbox', 'inbox', 'Inbox')}
+ ${item('bot', 'bot', 'Bot')}
+ ${item('widget', 'widget', 'Widget')}
+ <div class="rail-sp"></div>
+ <button class="rail-btn" onclick="resetDemo()" title="${esc(t('reset'))}">${svg('refresh', 20)}</button>
+ <div class="rail-av">إ</div>
+ </aside>`;
+}
+
+function filtered() {
+ let list = S.convs.slice();
+ const f = S.filter;
+ if (f === 'open') list = list.filter(c => c.status === 'open');
+ if (f === 'closed') list = list.filter(c => c.status === 'closed');
+ if (f === 'mine') list = list.filter(c => c.who === 'islam');
+ if (f === 'bot') list = list.filter(c => c.who === 'bot');
+ if (S.search.trim()) {
+ const q = S.search.trim().toLowerCase();
+ list = list.filter(c => (L(c.name) + ' ' + c.msgs.map(m => m.ar + ' ' + m.en).join(' ')).toLowerCase().includes(q));
+ }
+ return list.sort((a, b) => a.mins - b.mins);
+}
+
+function viewInbox() {
+ const a = activeConv();
+ const list = filtered();
+ const rows = list.map(c => {
+ const last = c.msgs[c.msgs.length - 1];
+ const on = a && c.id === a.id;
+ return `<div class="conv ${on ? 'on' : ''}" onclick="openConv('${c.id}')">
+ <div class="av" style="background:${avColor(c.id)};color:#0B0D10">${esc(initials(L(c.name)))}${chDot(c.ch)}</div>
+ <div class="mid">
+ <div class="nm"><span>${esc(L(c.name))}</span>${c.who === 'bot' ? `<span class="chip bot">${t('botTag')}</span>` : ''}</div>
+ <div class="sn">${last.d === 'out' ? '<span style="color:var(--gold)">› </span>' : ''}${esc(last.d === 'sys' ? L({ ar: 'تحديث على المحادثة', en: 'Conversation updated' }) : LANG === 'ar' ? last.ar : last.en)}</div>
+ </div>
+ <div class="rt"><span class="tm">${fmtMins(c.mins)}</span>
+ ${c.unread ? `<span class="unread">${c.unread}</span>` : `<span class="chip ${c.status}">${c.status === 'open' ? t('stOpen') : t('stClosed')}</span>`}
+ </div>
+ </div>`;
+ }).join('') || `<div class="empty">${t('emptyList')}</div>`;
+
+ const tabs = [['all', 'tabAll'], ['open', 'tabOpen'], ['closed', 'tabClosed'], ['mine', 'tabMine'], ['bot', 'tabBot']]
+ .map(([k, l]) => `<button class="${S.filter === k ? 'on' : ''}" onclick="setFilter('${k}')">${t(l)}</button>`).join('');
+
+ return `<div class="app ${S.threadOpen ? 'thread-open' : ''}">
+ ${rail('inbox')}
+ <aside class="col-list">
+ <div class="list-head">
+ <div class="list-title"><h2>${t('inboxTitle')}</h2>
+ <span class="live"><i></i>${t('live')}</span>
+ </div>
+ <div class="search">${svg('search', 16)}<input id="q" value="${esc(S.search)}" placeholder="${esc(t('searchPh'))}" oninput="setSearch(this.value)"></div>
+ </div>
+ <div class="tabs">${tabs}</div>
+ <div class="convs">${rows}</div>
+ <div style="padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px">
+ <button class="btn btn-ghost btn-sm btn-block" onclick="simulateIncoming()">${svg('spark', 15)} ${t('simulate')}</button>
+ </div>
+ </aside>
+ <main class="col-thread">${threadHTML(a)}</main>
+ <aside class="col-det">${detailsHTML(a)}</aside>
+ ${S.toast ? `<div class="toast"><div><i></i>${esc(S.toast)}</div></div>` : ''}
+ </div>`;
+}
+
+function threadHTML(c) {
+ if (!c) return `<div class="empty">${t('noSel')}</div>`;
+ const msgs = c.msgs.map(m => {
+ if (m.d === 'sys') return `<div class="sys">${esc(L({ ar: m.ar, en: m.en }))}</div>`;
+ const isOut = m.d === 'out' || m.d === 'bot';
+ const isBot = m.d === 'bot';
+ return `<div class="msg ${isOut ? 'out' : 'in'}">
+ <div class="b">${esc(LANG === 'ar' ? m.ar : m.en)}
+ <div class="meta">${isBot ? `<span class="bot-tag">${esc(AGENTS.bot[LANG] || AGENTS.bot.ar)}</span>` : ''}<span>${clock(m.m)}</span>${isOut && !isBot ? `<span>${svg('check', 11)}</span>` : ''}</div>
+ </div></div>`;
+ }).join('');
+
+ const quick = S.quickOpen ? `<div class="quick-pop"><b>${esc(t('quickTitle'))}</b>${QUICK.map((q, i) => `<button onclick="pickQuick(${i})">${esc(L(q))}</button>`).join('')}</div>` : '';
+ const assignOpts = ['bot', 'sara', 'mohamed', 'islam'].map(k => `<option value="${k}" ${c.who === k ? 'selected' : ''}>${esc(AGENTS[k][LANG] || AGENTS[k].ar)}</option>`).join('') +
+ `<option value="" ${!c.who ? 'selected' : ''}>${esc(t('unassigned'))}</option>`;
+
+ return `<div class="th-head">
+ <button class="icon-btn" onclick="backToList()" style="display:none" id="backBtn">${svg('back', 17)}</button>
+ <div class="av" style="background:${avColor(c.id)};color:#0B0D10">${esc(initials(L(c.name)))}${chDot(c.ch)}</div>
+ <div class="who"><b>${esc(L(c.name))}</b><small>${esc(L(BRAND[c.ch].name))} · ${esc(c.handle)}</small></div>
+ <div class="th-acts">
+ <select class="sel" onchange="setAssign(this.value)" title="${esc(t('assign'))}">${assignOpts}</select>
+ <select class="sel" onchange="setStatus(this.value)" title="${esc(t('status'))}">
+ <option value="open" ${c.status === 'open' ? 'selected' : ''}>${esc(t('stOpen'))}</option>
+ <option value="closed" ${c.status === 'closed' ? 'selected' : ''}>${esc(t('stClosed'))}</option>
+ </select>
+ <button class="icon-btn" onclick="toggleQuick()" title="${esc(t('quick'))}">${svg('spark', 16)}</button>
+ <button class="icon-btn" onclick="go('#/bot')" title="${esc(t('ctaBot'))}">${svg('bot', 16)}</button>
+ </div>
+ </div>
+ <div class="banner">${svg('shield', 14)} ${esc(t('demoShort'))}</div>
+ <div class="msgs">${msgs}</div>
+ <div class="quick-wrap">${quick}</div>
+ <div class="composer">
+ <textarea id="draft" placeholder="${esc(t('composePh'))}" oninput="onDraft(this.value)" onkeydown="draftKey(event)">${esc(S.draft)}</textarea>
+ <button class="send" onclick="sendMsg()" ${S.draft.trim() ? '' : 'disabled'} title="${esc(t('send'))}">${svg('send', 19)}</button>
+ </div>`;
+}
+
+function detailsHTML(c) {
+ if (!c) return '';
+ const open = S.convs.filter(x => x.status === 'open').length;
+ const closed = S.convs.filter(x => x.status === 'closed').length;
+ const tags = (c.tags[LANG] || c.tags.ar).map(x => `<span class="tag">${esc(x)}</span>`).join('');
+ const note = S.notes[c.id] || '';
+ return `<div class="det-card">
+ <div class="det-av"><div class="av" style="background:${avColor(c.id)};color:#0B0D10">${esc(initials(L(c.name)))}</div>
+ <div><b>${esc(L(c.name))}</b><small>${esc(c.handle)}</small></div></div>
+ <div class="det-row"><span>${t('channel')}</span><b style="color:${BRAND[c.ch].color}">${esc(L(BRAND[c.ch].name))}</b></div>
+ <div class="det-row"><span>${L({ ar: 'المدينة', en: 'City' })}</span><b>${esc(L(c.city))}</b></div>
+ <div class="det-row"><span>${t('status')}</span><b>${c.status === 'open' ? t('stOpen') : t('stClosed')}</b></div>
+ <div class="det-row"><span>${t('assign')}</span><b>${c.who ? esc(AGENTS[c.who][LANG] || AGENTS[c.who].ar) : t('unassigned')}</b></div>
+ </div>
+ <div class="det-card"><h4>${esc(t('tags'))}</h4><div class="tags">${tags}</div></div>
+ <div class="det-card"><h4>${esc(t('note'))}</h4><textarea class="det-note" id="note" placeholder="${esc(t('notePh'))}" oninput="saveNote(this.value)">${esc(note)}</textarea></div>
+ <div class="det-card"><h4>${esc(L({ ar: 'اليوم', en: 'Today' }))}</h4>
+ <div class="kpis">
+ <div class="kpi"><b>${open}</b><span>${esc(t('kOpen'))}</span></div>
+ <div class="kpi"><b>68%</b><span>${esc(t('kBot'))}</span></div>
+ <div class="kpi"><b>1.8${LANG === 'ar' ? ' د' : 'm'}</b><span>${esc(t('kReply'))}</span></div>
+ <div class="kpi"><b>${closed}</b><span>${esc(t('kClosed'))}</span></div>
+ </div></div>`;
+}
+
+/* ---------------- handlers ---------------- */
+function openConv(id) { S.activeId = id; S.threadOpen = true; S.quickOpen = false; const c = conv(id); if (c) c.unread = 0; save(); render(); }
+function backToList() { S.threadOpen = false; render(); }
+function setFilter(f) { S.filter = f; render(); }
+function setSearch(v) { S.search = v; render(); }
+function onDraft(v) { S.draft = v; const b = $('.send'); if (b) b.disabled = !v.trim(); }
+function draftKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }
+function saveNote(v) { S.notes[S.activeId] = v; save(); }
+function toggleQuick() { S.quickOpen = !S.quickOpen; render(); }
+function pickQuick(i) { S.draft = L(QUICK[i]); S.quickOpen = false; render(); $('#draft') && $('#draft').focus(); }
+
+function setStatus(v) {
+ const c = activeConv(); if (!c) return;
+ c.status = v;
+ c.msgs.push({ id: uid(), d: 'sys', ar: 'المحادثة ' + (v === 'open' ? 'اتفتحت' : 'اتقفلت'), en: 'Conversation ' + (v === 'open' ? 'reopened' : 'closed'), m: 0 });
+ save(); render(); toast(L({ ar: 'تم تحديث الحالة', en: 'Status updated' }));
+}
+function setAssign(v) {
+ const c = activeConv(); if (!c) return;
+ c.who = v || null;
+ c.msgs.push({ id: uid(), d: 'sys', ar: v ? 'المحادثة اتحولت لـ ' + (AGENTS[v].ar) : 'المحادثة رجعت مش مسندة', en: v ? 'Conversation assigned to ' + AGENTS[v].en : 'Conversation unassigned', m: 0 });
+ save(); render(); toast(L({ ar: 'تم التحويل', en: 'Transferred' }));
+}
+function sendMsg() {
+ const c = activeConv(); const txt = S.draft.trim(); if (!c || !txt) return;
+ c.msgs.push({ id: uid(), d: 'out', ar: txt, en: txt, m: 0 });
+ c.mins = 0; S.draft = ''; save(); render();
+}
+
+const SIM = [
+ { ch: 'wa', name: { ar: 'إيمان رأفت', en: 'Eman Raafat' }, msg: { ar: 'فيه وحدات ١٥٠ متر؟', en: 'Any 150 sqm units?' } },
+ { ch: 'ig', name: { ar: 'يوسف عادل', en: 'Youssef Adel' }, msg: { ar: 'الموقع فين بالظبط؟', en: 'Where exactly is the location?' } },
+ { ch: 'fb', name: { ar: 'داليا منصور', en: 'Dalia Mansour' }, msg: { ar: 'الاستلام متأخر؟ سمعت إن فيه تأخير', en: 'Is delivery delayed? I heard there is a delay' } },
+ { ch: 'web', name: { ar: 'عمر خالد', en: 'Omar Khaled' }, msg: { ar: 'عايز أعرف نظام التقسيط', en: 'I want to know the installment plan' } }
+];
+function simulateIncoming() {
+ const s = SIM[Math.floor(Math.random() * SIM.length)];
+ let c = S.convs.find(x => L(x.name) === L(s.name));
+ if (!c) {
+ c = { id: uid(), ch: s.ch, who: null, status: 'open', unread: 0, name: s.name, handle: s.ch === 'web' ? 'widget · nile-developments.com' : (s.ch === 'wa' ? '+20 122 000 00 00' : 'social handle'), city: { ar: 'القاهرة', en: 'Cairo' }, tags: { ar: ['جديد'], en: ['New'] }, mins: 0, msgs: [] };
+ S.convs.unshift(c);
+ }
+ c.msgs.push({ id: uid(), d: 'in', ar: s.msg.ar, en: s.msg.en, m: 0 });
+ c.unread = (c.unread || 0) + 1; c.mins = 0; c.status = 'open';
+ save(); render(); toast(t('newMsg') + ' ' + L(s.name));
+}
+function resetDemo() {
+ localStorage.removeItem('bi_state');
+ S = DEFAULT_STATE(); S.activeId = 'c1';
+ render(); toast(L({ ar: 'الديمو رجع زي الأول', en: 'Demo reset' }));
+}
+
+
+/* ================= bunyan bot engine ================= */
+const BOT_KB = [
+ { k: ['سعر', 'بكام', 'كام', 'price', 'cost', 'how much'], a: {
+ ar: 'أسعارنا بتبدأ من ٣٫٢ مليون للوحدة ١٢٠ متر في المرحلة التانية، والوحدة ١٠٠ متر من ٢٫٧ مليون. التسليم بعد ١٨ شهر من التعاقد.',
+ en: 'Prices start at 3.2M EGP for the 120 sqm unit in phase 2, and 2.7M for 100 sqm. Delivery is 18 months from contract.' } },
+ { k: ['تقسيط', 'مقدم', 'فايدة', 'install', 'down payment', 'payment'], a: {
+ ar: 'التقسيط متاح لحد ٧ سنين، والمقدم بيبدأ من ١٠٪، وفايدة ٠٪ على أول ٣ سنين. تحب أحسبلك القسط على وحدة معينة؟',
+ en: 'Installments up to 7 years, down payment from 10%, 0% interest for the first 3 years. Want me to calculate it for a specific unit?' } },
+ { k: ['معاينة', 'ميعاد', 'موعد', 'زيارة', 'visit', 'viewing', 'book', 'appointment'], a: {
+ ar: 'أقرب ميعاد معاينة متاح بكرة الساعة ٥ مساءً، أو الخميس ١١ الصبح. تحب أحجزلك أنهي واحد؟',
+ en: 'The nearest viewing is tomorrow 5 PM, or Thursday 11 AM. Which one should I book?' } },
+ { k: ['مواعيد العمل', 'مواعيد', 'ساعات', 'امتى', 'hours', 'open', 'time'], a: {
+ ar: 'المكتب مفتوح من السبت للخميس، من ١٠ الصبح لـ٧ بالليل. الجمعة إجازة.',
+ en: 'The office is open Saturday to Thursday, 10 AM to 7 PM. Closed on Friday.' } },
+ { k: ['فين', 'مكان', 'لوكيشن', 'عنوان', 'location', 'address', 'where'], a: {
+ ar: 'مكتب البيع في التجمع الخامس، شارع التسعين الشمالي، مول النخيل — الدور الأول. هبعتلك اللوكيشن على الخريطة.',
+ en: 'The sales office is in Fifth Settlement, North 90th Street, Palm Mall — first floor. I can send the map pin.' } },
+ { k: ['تسليم', 'استلام', 'delivery', 'handover'], a: {
+ ar: 'التسليم ١٨ شهر من التعاقد، وبنبعت تقرير تقدم كل ٣ شهور على نفس المحادثة.',
+ en: 'Delivery is 18 months from contract, with a progress report every 3 months on this same chat.' } },
+ { k: ['متاح', 'متاحة', 'available', 'موجود'], a: {
+ ar: 'أيوه، فيه وحدات متاحة في المرحلة التانية (١٠٠ و١٢٠ و٢٢٠ متر). تحب أبعتلك البروشور؟',
+ en: 'Yes, units are available in phase 2 (100, 120 and 220 sqm). Want the brochure?' } },
+ { k: ['شكرا', 'شكراً', 'thanks', 'thank'], a: {
+ ar: 'العفو أنا موجود لو احتجت أي حاجة تانية.',
+ en: 'You are welcome I am here if you need anything else.' } }
+];
+const BOT_HUMAN = ['حد', 'موظف', 'بني آدم', 'فريق', 'human', 'agent', 'person', 'someone', 'team'];
+const BOT_GREET = ['السلام', 'اهلا', 'أهلا', 'هاي', 'hello', 'hi', 'hey', 'صباح', 'مساء'];
+
+function botAnswer(text) {
+ const s = (text || '').toLowerCase();
+ if (BOT_HUMAN.some(k => s.includes(k))) return { intent: 'human', a: { ar: 'تمام، بوصلك لواحد من الفريق دلوقتي استنى ثانية.', en: 'Sure, connecting you to the team now one second.' } };
+ for (const kb of BOT_KB) if (kb.k.some(k => s.includes(k))) return { intent: 'kb', a: kb.a };
+ if (BOT_GREET.some(k => s.includes(k))) return { intent: 'greet', a: { ar: 'أهلاً بيك في النيل للتطوير العقاري أقدر أساعدك في الأسعار، التقسيط، المواعيد، أو أحوّلك لواحد من الفريق.', en: 'Welcome to Nile Developments I can help with prices, installments, viewings, or connect you to the team.' } };
+ return { intent: 'fallback', a: { ar: 'معلش مفهمتش قصدك تحب أساعدك في الأسعار، التقسيط، حجز معاينة، ولا أكلمك لواحد من الفريق؟', en: 'Sorry, I did not get that Prices, installments, a viewing, or shall I connect you to the team?' } };
+}
+const CHIPS = ['askPrice', 'askPay', 'askVisit', 'askHuman'];
+const chipText = k => L({ ar: { askPrice: 'الأسعار إيه؟', askPay: 'في تقسيط؟', askVisit: 'عايز أحجز معاينة', askHuman: 'عايز أكلم حد' }[k], en: { askPrice: 'What are the prices?', askPay: 'Installments?', askVisit: 'Book a viewing', askHuman: 'Talk to a human' }[k] });
+
+/* ---------------- bot page ---------------- */
+function viewBot() {
+ if (!S.bot.length) S.bot = [{ d: 'bot', ar: 'أهلاً بيك أنا بنيان بوت، مساعد النيل للتطوير العقاري. أقدر أساعدك في الأسعار، التقسيط، المواعيد، أو أحوّلك لواحد من الفريق.', en: 'Hi I am Bunyan Bot, the Nile Developments assistant. I can help with prices, installments, viewings, or connect you to the team.', m: 1 }];
+ const msgs = S.bot.map(m => `<div class="wamsg ${m.d === 'in' ? 'me' : ''}">${esc(LANG === 'ar' ? m.ar : m.en)}<span class="tm">${clock(m.m)} ${m.d === 'in' ? '' : ''}</span></div>`).join('');
+ return `<div class="botpage">
+ <div class="sub-nav">
+ <a class="back" href="#/">${svg('back', 16)} ${t('back')}</a>
+ <div style="display:flex;align-items:center;gap:9px;margin-inline:auto">${logo(26)}<b style="font-size:14.5px">${esc(t('botTitle'))}</b></div>
+ ${langSwitch()}
+ <a class="btn btn-gold btn-sm" href="#/inbox">${t('navOpen')}</a>
+ </div>
+ <div class="bot-grid">
+ <div class="bot-info">
+ <h2>${esc(t('botTitle'))} <span class="gold">· ${esc(t('botDemo'))}</span></h2>
+ <p>${esc(t('botSub'))}</p>
+ <div class="cap"><div class="ic">${svg('bot', 17)}</div><div><b>${esc(t('b1t'))}</b><span>${esc(t('b1p'))}</span></div></div>
+ <div class="cap"><div class="ic">${svg('users', 17)}</div><div><b>${esc(t('b2t'))}</b><span>${esc(t('b2p'))}</span></div></div>
+ <div class="cap"><div class="ic">${svg('inbox', 17)}</div><div><b>${esc(t('b3t'))}</b><span>${esc(t('b3p'))}</span></div></div>
+ <div class="cap"><div class="ic">${svg('spark', 17)}</div><div><b>${esc(t('b4t'))}</b><span>${esc(t('b4p'))}</span></div></div>
+ <p style="margin-top:18px;font-size:12.5px;color:var(--dim)">${esc(t('botTry'))}</p>
+ <div style="margin-top:16px">${demoNote()}</div>
+ </div>
+ <div class="phone bot-phone">
+ <div class="phone-in">
+ <div class="wa-top"><div class="av">${initials(L({ ar: 'بنيان بوت', en: 'Bunyan Bot' }))}</div>
+ <div style="flex:1"><b>${esc(t('botTitle'))}</b><small>${esc(t('botOnline'))}</small></div>
+ <span style="color:#8FA3AE">${svg('phone', 17)}</span></div>
+ <div class="wa-body">${msgs}${S.typing ? '<div class="typing"><i></i><i></i><i></i></div>' : ''}</div>
+ <div class="wachips">${CHIPS.map(k => `<button onclick="botChip('${k}')">${esc(chipText(k))}</button>`).join('')}</div>
+ <div class="wa-in">
+ <input id="botIn" placeholder="${esc(L({ ar: 'اكتب رسالة…', en: 'Type a message…' }))}" onkeydown="botKey(event)">
+ <button onclick="botSend()" title="${esc(t('send'))}">${svg('send', 16)}</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>`;
+}
+
+function botKey(e) { if (e.key === 'Enter') { e.preventDefault(); botSend(); } }
+function botChip(k) { botSend(chipText(k)); }
+function botSend(text) {
+ const inp = $('#botIn');
+ const txt = (text || (inp && inp.value) || '').trim();
+ if (!txt) return;
+ S.bot.push({ d: 'in', ar: txt, en: txt, m: 0 });
+ if (inp) inp.value = '';
+ S.typing = true; render();
+ setTimeout(() => {
+ const r = botAnswer(txt);
+ S.typing = false;
+ S.bot.push({ d: 'bot', ar: r.a.ar, en: r.a.en, m: 0 });
+ render();
+ if (r.intent === 'human') setTimeout(() => escalate(txt), 700);
+ }, 750);
+}
+
+/* ---------------- widget page ---------------- */
+function viewWidget() {
+ if (!S.wChat || !S.wChat.length) S.wChat = [{ d: 'bot', ar: 'أهلاً بيك أنا مساعد النيل للتطوير العقاري. أساعدك في الأسعار، التقسيط، أو حجز معاينة.', en: 'Hi I am the Nile Developments assistant. I can help with prices, installments or a viewing.', m: 0 }];
+ const w = S.wChat || [];
+ const body = w.map(m => `<div class="wp-msg ${m.d === 'in' ? 'me' : ''}">${esc(LANG === 'ar' ? m.ar : m.en)}<span class="tm">${clock(m.m)}</span></div>`).join('');
+ const panel = `<div class="wpanel">
+ <div class="wp-top">
+ <div class="av" style="width:34px;height:34px;border-radius:10px;background:var(--grad-gold);color:#1A1305">${initials(L({ ar: 'النيل', en: 'Nile' }))}</div>
+ <div style="flex:1"><b>${esc(t('wTitle'))}</b><small><i></i>${esc(t('wSub'))}</small></div>
+ <button class="icon-btn" onclick="toggleWidget(false)" style="border:0">${svg('close', 16)}</button>
+ </div>
+ <div class="wp-body">${body}</div>
+ ${S.wEscalated ? `<div style="padding:0 12px 8px"><a class="btn btn-ghost btn-sm btn-block" href="#/inbox" onclick="openEscalated()">${esc(t('openInbox'))} ${svg('arrow', 14)}</a></div>` : ''}
+ <div class="wp-chips">${CHIPS.map(k => `<button onclick="wChip('${k}')">${esc(chipText(k))}</button>`).join('')}</div>
+ <div class="wp-in"><input id="wIn" placeholder="${esc(L({ ar: 'اكتب رسالتك…', en: 'Write your message…' }))}" onkeydown="wKey(event)"><button onclick="wSend()">${svg('send', 15)}</button></div>
+ <div class="wp-foot">${esc(t('wFoot'))}</div>
+ </div>`;
+
+ return `<div class="site">
+ <div class="sub-nav"><a class="back" href="#/">${svg('back', 16)} ${t('back')}</a>
+ <div style="margin-inline:auto;font-weight:800;font-size:14px">${esc(t('siteBrand'))}</div>${langSwitch()}</div>
+ <div class="site-hero">
+ <div>
+ <span class="pill"><i></i>${esc(t('demoBanner'))}</span>
+ <h1>${esc(t('siteHeroT'))}</h1>
+ <p>${esc(t('siteHeroP'))}</p>
+ <button class="btn btn-gold" onclick="toggleWidget(true)">${esc(t('siteCta'))} ${svg('arrow', 16)}</button>
+ </div>
+ </div>
+ <div class="units">
+ <div class="unit"><div class="ph"></div><div class="tx"><b>${esc(t('unit1'))}</b><span>100 m²</span></div></div>
+ <div class="unit"><div class="ph"></div><div class="tx"><b>${esc(t('unit2'))}</b><span>120 m²</span></div></div>
+ <div class="unit"><div class="ph"></div><div class="tx"><b>${esc(t('unit3'))}</b><span>220 m²</span></div></div>
+ </div>
+ <div class="wrap" style="padding-bottom:60px">
+ <div class="card" style="max-width:640px;margin:0 auto">
+ <div class="ic">${svg('plug', 18)}</div>
+ <h3>${esc(t('installTitle'))}</h3><p>${esc(t('installP'))}</p>
+ <pre id="snip" style="background:#080B0F;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:11.5px;overflow:auto;direction:ltr;text-align:left;color:#9FE8C0;margin:12px 0 10px">&lt;script src="https://islamnasf.github.io/inbox/widget.js" async&gt;&lt;/script&gt;</pre>
+ <button class="btn btn-ghost btn-sm" onclick="copySnip()">${svg('copy', 14)} ${esc(t('copy'))}</button>
+ </div>
+ </div>
+ ${S.widgetOpen ? panel : ''}
+ <button class="fab" onclick="toggleWidget(true)" aria-label="chat"><span class="ping"></span>${svg('inbox', 22)}</button>
+ ${S.toast ? `<div class="toast"><div><i></i>${esc(S.toast)}</div></div>` : ''}
+ </div>`;
+}
+
+function viewEmbed() {
+ if (!S.wChat || !S.wChat.length) S.wChat = [{ d: 'bot', ar: 'أهلاً بيك أنا مساعد النيل للتطوير العقاري. أساعدك في الأسعار، التقسيط، أو حجز معاينة.', en: 'Hi I am the Nile Developments assistant. I can help with prices, installments or a viewing.', m: 0 }];
+ S.widgetOpen = true;
+ const body = S.wChat.map(m => `<div class="wp-msg ${m.d === 'in' ? 'me' : ''}">${esc(LANG === 'ar' ? m.ar : m.en)}<span class="tm">${clock(m.m)}</span></div>`).join('');
+ return `<div class="wpanel">
+ <div class="wp-top">
+ <div class="av" style="width:34px;height:34px;border-radius:10px;background:var(--grad-gold);color:#1A1305">${initials(L({ ar: 'النيل', en: 'Nile' }))}</div>
+ <div style="flex:1"><b>${esc(t('wTitle'))}</b><small><i></i>${esc(t('wSub'))}</small></div>
+ <a class="icon-btn" href="https://islamnasf.github.io/inbox/" target="_blank" rel="noopener">${svg('inbox', 15)}</a>
+ </div>
+ <div class="wp-body">${body}</div>
+ <div class="wp-chips">${CHIPS.map(k => `<button onclick="wChip('${k}')">${esc(chipText(k))}</button>`).join('')}</div>
+ <div class="wp-in"><input id="wIn" placeholder="${esc(L({ ar: 'اكتب رسالتك…', en: 'Write your message…' }))}" onkeydown="wKey(event)"><button onclick="wSend()">${svg('send', 15)}</button></div>
+ <div class="wp-foot">${esc(t('wFoot'))}</div>
+ </div>`;
+}
+
+function toggleWidget(open) {
+ S.widgetOpen = open;
+ if (open && (!S.wChat || !S.wChat.length)) S.wChat = [{ d: 'bot', ar: 'أهلاً بيك أنا مساعد النيل للتطوير العقاري. أساعدك في الأسعار، التقسيط، أو حجز معاينة.', en: 'Hi I am the Nile Developments assistant. I can help with prices, installments or a viewing.', m: 0 }];
+ render();
+}
+function wKey(e) { if (e.key === 'Enter') { e.preventDefault(); wSend(); } }
+function wChip(k) { wSend(chipText(k)); }
+function wSend(text) {
+ const inp = $('#wIn');
+ const txt = (text || (inp && inp.value) || '').trim();
+ if (!txt) return;
+ S.wChat.push({ d: 'in', ar: txt, en: txt, m: 0 });
+ if (inp) inp.value = '';
+ render();
+ setTimeout(() => {
+ const r = botAnswer(txt);
+ S.wChat.push({ d: 'bot', ar: r.a.ar, en: r.a.en, m: 0 });
+ render();
+ if (r.intent === 'human') setTimeout(() => escalate(txt, true), 600);
+ }, 700);
+}
+function copySnip() {
+ const txt = '<script src="https://islamnasf.github.io/inbox/widget.js" async><\/script>';
+ if (navigator.clipboard) navigator.clipboard.writeText(txt);
+ toast(t('copied'));
+}
+
+/* bot → human handoff: creates a real conversation in the inbox */
+function escalate(customerText, fromWidget) {
+ const already = S.convs.find(c => c.tags && (c.tags.ar || []).includes('اتحولت') && c.ch === 'web' && c.who && c.status === 'open' && Date.now() - (c.__t || 0) < 120000);
+ const id = uid();
+ const msgs = (fromWidget ? S.wChat : S.bot).map(m => ({ id: uid(), d: m.d, ar: m.ar, en: m.en, m: m.m }));
+ msgs.push({ id: uid(), d: 'sys', ar: 'المحادثة اتحولت من البوت لـ سارة', en: 'Bot handed the conversation to Sara', m: 0 });
+ msgs.push({ id: uid(), d: 'out', ar: 'أهلاً بيك، أنا سارة من فريق النيل. معاك دلوقتي — أقدر أساعدك في إيه؟', en: 'Hi, Sara from the Nile team here. I am with you now — how can I help?', m: 0 });
+ const c = { id, ch: fromWidget ? 'web' : 'wa', who: 'sara', status: 'open', unread: 1, __t: Date.now(),
+ name: { ar: 'عميل من ' + (fromWidget ? 'الموقع' : 'واتساب') + ' — ' + (customerText || '').slice(0, 18), en: 'Web lead — ' + (customerText || '').slice(0, 18) },
+ handle: fromWidget ? 'widget · nile-developments.com' : '+20 100 000 00 00',
+ city: { ar: 'القاهرة', en: 'Cairo' }, tags: { ar: ['اتحولت', 'من البوت'], en: ['Escalated', 'From bot'] }, mins: 0, msgs };
+ S.convs.unshift(c);
+ S.wEscalated = true;
+ S.lastEscalated = id;
+ save(); render();
+ toast(t('botEscalated'));
+}
+function openEscalated() {
+ if (S.lastEscalated) { S.activeId = S.lastEscalated; S.threadOpen = true; }
+ setTimeout(render, 30);
+}
+
+/* ---------------- boot ---------------- */
+S = loadState();
+if (!S.bot) S.bot = [];
+document.documentElement.lang = LANG; document.documentElement.dir = T[LANG].dir;
+if (!location.hash) location.hash = '#/';
+render();
+</script>
+</body>
+</html>
