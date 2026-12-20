@@ -390,6 +390,42 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
   .card .shot img,.card:hover .shot img{transform:none}
 }
 
+/* ---------- v5: horizontal project rail ---------- */
+.projects{
+  display:flex; gap:clamp(16px,2vw,22px);
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+  padding:4px 4px 18px; margin-inline:-4px;
+  scrollbar-width:none; cursor:grab;
+}
+.projects::-webkit-scrollbar{display:none}
+.projects.dragging{cursor:grabbing; scroll-snap-type:none}
+.projects > .card{flex:0 0 min(560px,62%); scroll-snap-align:start}
+.rail-end{
+  flex:0 0 min(300px,58%); scroll-snap-align:start;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  padding:clamp(24px,4vw,36px); text-align:center; text-decoration:none;
+  border:1px dashed var(--line-2); border-radius:var(--radius); background:var(--surface);
+  color:var(--text); transition:border-color .4s var(--ease), background .4s var(--ease), transform .4s var(--ease);
+}
+.rail-end:hover{border-color:rgba(94,234,212,.5); background:rgba(94,234,212,.06); transform:translateY(-4px)}
+.rail-end-k{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13px}
+.rail-end strong{font-family:'Sora',sans-serif; font-size:clamp(20px,2.4vw,26px); background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.rail-end-a{font-size:22px; color:var(--accent)}
+@media (max-width:900px){ .projects > .card{flex:0 0 86%} .rail-end{flex:0 0 78%} }
+@media (prefers-reduced-motion:reduce){ .projects{scroll-snap-type:none} }
+
+/* hero spotlight (desktop) */
+.hero{position:relative}
+.hero-copy,.hero-card{position:relative; z-index:1}
+.hero::after{
+  content:""; position:absolute; inset:-40px -10px; z-index:0; pointer-events:none;
+  background:radial-gradient(360px circle at var(--hx,72%) var(--hy,28%), rgba(94,234,212,.11), transparent 68%);
+  opacity:0; transition:opacity .6s var(--ease);
+}
+@media (hover:hover) and (pointer:fine){ .hero:hover::after{opacity:1} }
+
 </style>
 </head>
 <body>
@@ -528,7 +564,7 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
     <p class="section-lead" data-en="Every screenshot is the live product, captured from the real site." data-ar="كل صورة دي من الموقع الشغال نفسه.">Every screenshot is the live product, captured from the real site.</p>
   </div>
 
-  <div class="projects">
+  <div class="projects" id="projectsRail">
 
     <article class="card reveal" data-tilt>
       <div class="shot"><img src="shot-huops.jpg" alt="HUOPS" loading="lazy" width="1200" height="739"><span class="shot-badge" data-en="Live" data-ar="شغال">Live</span></div>
@@ -652,7 +688,12 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
         <ul class="tech"><li>Laravel</li><li>MySQL</li><li>Back office</li></ul>
       </div>
     </article>
-  </div>
+      <a class="rail-end reveal" href="https://github.com/islamnasf?tab=repositories" target="_blank" rel="noopener">
+      <span class="rail-end-k" data-en="There is more" data-ar="فيه أكتر">There is more</span>
+      <strong data-en="See all projects" data-ar="شوف كل المشاريع">See all projects</strong>
+      <span class="rail-end-a" aria-hidden="true">→</span>
+    </a>
+</div>
 
   <div class="more">
     <h3 class="reveal" data-en="More from the GitHub archive" data-ar="أكتر من أرشيف جيت هاب">More from the GitHub archive</h3>
@@ -883,6 +924,41 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
       var p = (r.top + r.height / 2 - vh / 2) / vh;
       shots[i].style.setProperty('--iy', (p * -28).toFixed(1) + 'px');
     }
+  }
+
+
+  /* v5: draggable project rail */
+  var rail = document.querySelector('.projects');
+  if (rail) {
+    var railDown = false, railStartX = 0, railStartL = 0, railMoved = false;
+    rail.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      railDown = true; railMoved = false; railStartX = e.clientX; railStartL = rail.scrollLeft;
+      rail.classList.add('dragging');
+      try { rail.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    rail.addEventListener('pointermove', function (e) {
+      if (!railDown) return;
+      var dx = e.clientX - railStartX;
+      if (Math.abs(dx) > 6) railMoved = true;
+      rail.scrollLeft = railStartL - dx;
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      rail.addEventListener(ev, function () { railDown = false; rail.classList.remove('dragging'); });
+    });
+    rail.addEventListener('click', function (e) {
+      if (railMoved) { e.preventDefault(); e.stopPropagation(); railMoved = false; }
+    }, true);
+  }
+
+  /* v5: hero spotlight follows the pointer (desktop only) */
+  var hero = document.querySelector('.hero');
+  if (hero && !reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--hx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      hero.style.setProperty('--hy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
   }
 
   /* smooth anchor offset */
