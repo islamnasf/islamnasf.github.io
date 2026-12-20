@@ -7,7 +7,7 @@
 <meta name="description" content="Islam Nasef — full-stack developer in Cairo. Laravel, PHP, Vue.js, MySQL. Multi-vendor marketplaces, booking engines, payment flows and the API layer apps run on.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F2F0EA;
@@ -196,6 +196,21 @@ footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; just
   .rv{opacity:1; transform:none}
   .ticker-track{animation:none}
 }
+
+/* ---------- arabic / rtl ---------- */
+.langbtn{font:inherit; font-size:12px; letter-spacing:.06em; background:none; color:inherit; border:1px solid currentColor;
+  border-radius:999px; padding:6px 13px; cursor:pointer; opacity:.75; margin-inline-start:14px}
+.langbtn:hover{opacity:1}
+html[dir='rtl'] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,-apple-system,sans-serif}
+html[lang='ar'] h1,html[lang='ar'] h2,html[lang='ar'] h3,html[lang='ar'] h4{font-family:'IBM Plex Sans Arabic','Inter',sans-serif;
+  letter-spacing:0!important; line-height:1.32; font-style:normal}
+html[lang='ar'] em,html[lang='ar'] .mono,html[lang='ar'] .eyebrow,html[lang='ar'] .tag,html[lang='ar'] .chapter-note{letter-spacing:0}
+html[lang='ar'] .mono{font-family:'IBM Plex Sans Arabic',ui-monospace,monospace}
+html[dir='rtl'] .chapter-note,html[dir='rtl'] .work-tags,html[dir='rtl'] .exp-where{text-align:left}
+html[dir='rtl'] .work-row:hover .work-go{transform:translateX(-6px)}
+html[dir='rtl'] .ticker-track{animation-name:slideRTL}
+@keyframes slideRTL{from{transform:translateX(0)}to{transform:translateX(50%)}}
+html[lang='ar'] .hero-title .plate{font-family:'IBM Plex Sans Arabic',sans-serif}
 </style>
 </head>
 <body>
@@ -203,36 +218,37 @@ footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; just
 <div class="topbar">
   <div class="brand">ISLAM NASEF</div>
   <nav class="mono">
-    <a href="#profile">Profile</a>
-    <a href="#stack">Stack</a>
-    <a href="#work">Work</a>
-    <a href="#exp">Experience</a>
-    <a href="#contact">Contact</a>
+    <a href="#profile" data-ar="الملف">Profile</a>
+    <a href="#stack" data-ar="التقنيات">Stack</a>
+    <a href="#work" data-ar="الشغل">Work</a>
+    <a href="#exp" data-ar="الخبرة">Experience</a>
+    <a href="#contact" data-ar="تواصل">Contact</a>
   </nav>
   <div class="clock mono"><span class="live"></span><span id="clock">CAIRO 00:00</span></div>
+  <button id="lang" class="langbtn" type="button">العربية</button>
 </div>
 
 <header class="hero">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-inner wrap">
     <div class="hero-kicker mono">
-      <span>Full-stack developer — Cairo, Egypt</span>
-      <span>Portfolio / 2026 — index 001</span>
+      <span data-ar="مطور ويب متكامل — القاهرة، مصر">Full-stack developer — Cairo, Egypt</span>
+      <span data-ar="بورتفوليو / 2026 — إصدار 001">Portfolio / 2026 — index 001</span>
     </div>
     <h1 class="hero-title">
-      <span><span class="plate" data-split>Islam</span></span>
-      <span class="line2"><span class="plate" data-split>Nasef</span></span>
+      <span><span class="plate" data-split data-ar="إسلام">Islam</span></span>
+      <span class="line2"><span class="plate" data-split data-ar="ناصف">Nasef</span></span>
     </h1>
     <div class="hero-meta">
-      <p class="hero-lede">I build the part of the product that has to hold: <b>the data, the money, the API every app depends on.</b> Laravel, PHP, Vue.js, MySQL — seven years, seven shipped products.</p>
+      <p class="hero-lede" data-ar="ببني الجزء من المنتج اللي لازم يصمد: <b>البيانات، الفلوس، والـAPI اللي كل تطبيق متعتمد عليه.</b> Laravel، PHP، Vue.js، MySQL — سبع سنوات وسبعة منتجات شغالة.">I build the part of the product that has to hold: <b>the data, the money, the API every app depends on.</b> Laravel, PHP, Vue.js, MySQL — seven years, seven shipped products.</p>
       <div class="hero-pills mono">
-        <a class="pill solid" href="#work">See the work</a>
-        <a class="pill" href="#contact">Hire me</a>
+        <a class="pill solid" href="#work" data-ar="شوف الشغل">See the work</a>
+        <a class="pill" href="#contact" data-ar="كلمني">Hire me</a>
         <a class="pill" href="https://github.com/islamnasf" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </div>
-  <div class="scrollcue mono"><span>Scroll</span><i></i></div>
+  <div class="scrollcue mono"><span data-ar="انزل">Scroll</span><i></i></div>
 </header>
 
 <div class="ticker" aria-hidden="true">
@@ -245,24 +261,24 @@ footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; just
 <section class="chapter" id="profile">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="chapter-num">01 / Profile</div>
-      <h2 class="chapter-title rv">Who's building it</h2>
-      <div class="chapter-note">Backend-first, product-minded</div>
+      <div class="chapter-num" data-ar="01 / الملف">01 / Profile</div>
+      <h2 class="chapter-title rv" data-ar="مين اللي بيبنيه">Who's building it</h2>
+      <div class="chapter-note" data-ar="باك إند أولًا، وتفكير منتج">Backend-first, product-minded</div>
     </div>
     <div class="profile">
       <div>
-        <p class="big rv">Seven years writing the layer nobody sees until it breaks. Multi-vendor marketplaces, booking engines, payment flows and the <em>single API layer</em> three mobile apps run on — from database design to a dashboard the team opens every morning.</p>
-        <p class="big rv" style="margin-top:clamp(16px,2.6vw,28px); font-size:clamp(16px,1.7vw,23px); color:#2b2a27">I led six developers on a course platform, ran a transport product end to end, and I still prefer reading a slow query plan to reading a slide about one.</p>
+        <p class="big rv" data-ar="سبع سنوات في كتابة الطبقة اللي محدش بيشوفها غير لما تبوظ. متاجر متعددة البائعين، محركات حجز، مسارات دفع، و<em>طبقة API واحدة</em> ثلاثة تطبيقات موبايل شغالة عليها — من تصميم قاعدة البيانات لحد لوحة التحكم اللي الفريق بيفتحها كل صباح.">Seven years writing the layer nobody sees until it breaks. Multi-vendor marketplaces, booking engines, payment flows and the <em>single API layer</em> three mobile apps run on — from database design to a dashboard the team opens every morning.</p>
+        <p class="big rv" style="margin-top:clamp(16px,2.6vw,28px); font-size:clamp(16px,1.7vw,23px); color:#2b2a27" data-ar="قدت ستة مطورين في منصة كورسات، وأدرت منتج نقل من أوله لآخره، ولسه بفضّل أقرأ خطة استعلام بطيء على إني أقرأ سلايد عنها.">I led six developers on a course platform, ran a transport product end to end, and I still prefer reading a slow query plan to reading a slide about one.</p>
         <dl class="small rv">
-          <div><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
-          <div><dt>Experience</dt><dd>7+ years</dd></div>
-          <div><dt>Core stack</dt><dd>Laravel · PHP · Vue.js · MySQL</dd></div>
-          <div><dt>Now</dt><dd>Full-Stack Developer at JMSKEF</dd></div>
+          <div><dt data-ar="مقيم في">Based in</dt><dd data-ar="القاهرة، مصر">Cairo, Egypt</dd></div>
+          <div><dt data-ar="الخبرة">Experience</dt><dd data-ar="أكثر من 7 سنوات">7+ years</dd></div>
+          <div><dt data-ar="التقنيات الأساسية">Core stack</dt><dd>Laravel · PHP · Vue.js · MySQL</dd></div>
+          <div><dt data-ar="حاليًا">Now</dt><dd data-ar="مطور متكامل في JMSKEF">Full-Stack Developer at JMSKEF</dd></div>
         </dl>
       </div>
       <figure class="portrait rv">
         <img src="photo.jpg" alt="Islam Nasef" width="760" height="950">
-        <figcaption class="mono"><span>Islam Nasef</span><span>Cairo / 2026</span></figcaption>
+        <figcaption class="mono"><span>Islam Nasef</span><span data-ar="القاهرة / 2026">Cairo / 2026</span></figcaption>
       </figure>
     </div>
   </div>
@@ -271,18 +287,18 @@ footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; just
 <section class="chapter" id="stack">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="chapter-num">02 / Stack</div>
-      <h2 class="chapter-title rv">What I ship with</h2>
-      <div class="chapter-note">Daily drivers, not a logo wall</div>
+      <div class="chapter-num" data-ar="02 / التقنيات">02 / Stack</div>
+      <h2 class="chapter-title rv" data-ar="اللي بشتغل بيه">What I ship with</h2>
+      <div class="chapter-note" data-ar="أدوات بشتغل بيها فعلًا، مش حيطة لوجوهات">Daily drivers, not a logo wall</div>
     </div>
     <div class="stack-list rv">
-      <div class="stack-row"><div class="stack-idx">01</div><div class="stack-name">Laravel</div><div class="stack-note">Queues · Policies · Sanctum</div></div>
-      <div class="stack-row"><div class="stack-idx">02</div><div class="stack-name">PHP 8</div><div class="stack-note">Domain logic · Payments</div></div>
-      <div class="stack-row"><div class="stack-idx">03</div><div class="stack-name">Vue.js</div><div class="stack-note">Dashboards · SPA admin</div></div>
-      <div class="stack-row"><div class="stack-idx">04</div><div class="stack-name">MySQL</div><div class="stack-note">Schema design · Query tuning</div></div>
-      <div class="stack-row"><div class="stack-idx">05</div><div class="stack-name">REST APIs</div><div class="stack-note">Versioned · Documented · Mobile-first</div></div>
-      <div class="stack-row"><div class="stack-idx">06</div><div class="stack-name">Redis</div><div class="stack-note">Cache · Sessions · Rate limits</div></div>
-      <div class="stack-row"><div class="stack-idx">07</div><div class="stack-name">Integrations</div><div class="stack-note">My Fatoorah · Payments · SMS · Maps</div></div>
+      <div class="stack-row"><div class="stack-idx">01</div><div class="stack-name">Laravel</div><div class="stack-note" data-ar="طوابير · صلاحيات · Sanctum">Queues · Policies · Sanctum</div></div>
+      <div class="stack-row"><div class="stack-idx">02</div><div class="stack-name">PHP 8</div><div class="stack-note" data-ar="منطق العمل · مدفوعات">Domain logic · Payments</div></div>
+      <div class="stack-row"><div class="stack-idx">03</div><div class="stack-name">Vue.js</div><div class="stack-note" data-ar="لوحات تحكم · إدارة SPA">Dashboards · SPA admin</div></div>
+      <div class="stack-row"><div class="stack-idx">04</div><div class="stack-name">MySQL</div><div class="stack-note" data-ar="تصميم قواعد البيانات · تحسين الاستعلامات">Schema design · Query tuning</div></div>
+      <div class="stack-row"><div class="stack-idx">05</div><div class="stack-name">REST APIs</div><div class="stack-note" data-ar="بإصدارات · موثّق · موبايل أولًا">Versioned · Documented · Mobile-first</div></div>
+      <div class="stack-row"><div class="stack-idx">06</div><div class="stack-name">Redis</div><div class="stack-note" data-ar="كاش · جلسات · حدود الطلبات">Cache · Sessions · Rate limits</div></div>
+      <div class="stack-row"><div class="stack-idx">07</div><div class="stack-name" data-ar="تكاملات">Integrations</div><div class="stack-note" data-ar="My Fatoorah · مدفوعات · رسائل · خرائط">My Fatoorah · Payments · SMS · Maps</div></div>
     </div>
   </div>
 </section>
@@ -290,50 +306,50 @@ footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; just
 <section class="chapter" id="work">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="chapter-num">03 / Work</div>
-      <h2 class="chapter-title rv">Seven products, real users</h2>
+      <div class="chapter-num" data-ar="03 / الشغل">03 / Work</div>
+      <h2 class="chapter-title rv" data-ar="سبعة منتجات بمستخدمين حقيقيين">Seven products, real users</h2>
       <div class="chapter-note">2023 — 2026</div>
     </div>
     <div class="work-list">
       <a class="work-row rv" href="https://huopsapp.it" target="_blank" rel="noopener" data-img="shot-huops.jpg">
         <div class="work-idx">01</div>
-        <div class="work-name">HUOPS<small>Multi-vendor marketplace: a dashboard per vendor, one API layer serving three mobile apps, payments and order flows that survive real traffic.</small></div>
+        <div class="work-name">HUOPS<small data-ar="متجر متعدد البائعين: لوحة لكل بائع، طبقة API واحدة تخدم ثلاثة تطبيقات، ومدفوعات ومسارات طلبات بتستحمل الترافيك الحقيقي.">Multi-vendor marketplace: a dashboard per vendor, one API layer serving three mobile apps, payments and order flows that survive real traffic.</small></div>
         <div class="work-tags">Laravel · REST · Payments</div>
         <div class="work-go">↗</div>
       </a>
       <a class="work-row rv" href="https://smartstudent.live" target="_blank" rel="noopener" data-img="shot-smart.jpg">
         <div class="work-idx">02</div>
-        <div class="work-name">SMART-STUDENT<small>Recorded courses, notes commerce with delegate delivery, per-teacher accounting and My Fatoorah payments. I built the entire backend and led six developers.</small></div>
+        <div class="work-name">SMART-STUDENT<small data-ar="كورسات مسجلة، بيع ملازم بتوصيل مندوب، حساب لكل مدرس ومدفوعات My Fatoorah. بنيت الباك إند بالكامل وقدت ستة مطورين.">Recorded courses, notes commerce with delegate delivery, per-teacher accounting and My Fatoorah payments. I built the entire backend and led six developers.</small></div>
         <div class="work-tags">Laravel · Livewire · My Fatoorah</div>
         <div class="work-go">↗</div>
       </a>
       <a class="work-row rv" href="https://multiurun.com" target="_blank" rel="noopener" data-img="shot-multiurun.jpg">
         <div class="work-idx">03</div>
-        <div class="work-name">MULTIURUN<small>Company platform and the ALAMIR NEWS portal with its publishing back office: models, REST APIs, site and dashboard.</small></div>
+        <div class="work-name">MULTIURUN<small data-ar="منصة الشركة وبوابة ALAMIR NEWS مع لوحة النشر: الموديلات، REST APIs، الموقع واللوحة.">Company platform and the ALAMIR NEWS portal with its publishing back office: models, REST APIs, site and dashboard.</small></div>
         <div class="work-tags">Laravel · REST · Admin</div>
         <div class="work-go">↗</div>
       </a>
       <a class="work-row rv" href="https://manara-hotel.onrender.com" target="_blank" rel="noopener" data-img="shot-manara.jpg">
         <div class="work-idx">04</div>
-        <div class="work-name">MANARA<small>Hotel booking platform: rooms, availability, reservations and the admin side that runs the property day to day.</small></div>
+        <div class="work-name">MANARA<small data-ar="منصة حجز فندقي: الغرف، الإتاحة، الحجوزات، والجانب الإداري اللي بيدير الفندق يوم بيوم.">Hotel booking platform: rooms, availability, reservations and the admin side that runs the property day to day.</small></div>
         <div class="work-tags">Laravel · Booking · MySQL</div>
         <div class="work-go">↗</div>
       </a>
       <a class="work-row rv" href="https://bunyan-platform.onrender.com" target="_blank" rel="noopener" data-img="shot-bunyan.jpg">
         <div class="work-idx">05</div>
-        <div class="work-name">BUNYAN<small>Multi-tenant services platform: many providers, many regions, one codebase — tenant isolation from the database up.</small></div>
+        <div class="work-name">BUNYAN<small data-ar="منصة خدمات متعددة المستأجرين: مزودون كتير ومناطق كتير بكود واحد — عزل كامل من قاعدة البيانات لفوق.">Multi-tenant services platform: many providers, many regions, one codebase — tenant isolation from the database up.</small></div>
         <div class="work-tags">Laravel · Multi-tenant · REST</div>
         <div class="work-go">↗</div>
       </a>
       <a class="work-row rv" href="https://cadence-booking.onrender.com" target="_blank" rel="noopener" data-img="shot-cadence.jpg">
         <div class="work-idx">06</div>
-        <div class="work-name">CADENCE<small>Appointment booking with real-time availability, reminders and a calendar that never double-books.</small></div>
+        <div class="work-name">CADENCE<small data-ar="حجز مواعيد بإتاحة لحظية وتنبيهات وتقويم مابيحجزش نفس الميعاد مرتين.">Appointment booking with real-time availability, reminders and a calendar that never double-books.</small></div>
         <div class="work-tags">Laravel · Booking · Queues</div>
         <div class="work-go">↗</div>
       </a>
       <div class="work-row rv" style="cursor:default">
         <div class="work-idx">07</div>
-        <div class="work-name">GADO STORE<small>E-commerce back office: catalog, stock, orders and the reporting a shop owner actually checks.</small></div>
+        <div class="work-name">GADO STORE<small data-ar="لوحة إدارة متجر: الكتالوج، المخزون، الطلبات، والتقارير اللي صاحب المتجر بيتابعها فعلًا.">E-commerce back office: catalog, stock, orders and the reporting a shop owner actually checks.</small></div>
         <div class="work-tags">Laravel · MySQL · Admin</div>
         <div class="work-go" style="color:var(--muted)">—</div>
       </div>
@@ -344,15 +360,15 @@ footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; just
 <section class="chapter">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="chapter-num">04 / Numbers</div>
-      <h2 class="chapter-title rv">The short version</h2>
-      <div class="chapter-note">Counted, not claimed</div>
+      <div class="chapter-num" data-ar="04 / الأرقام">04 / Numbers</div>
+      <h2 class="chapter-title rv" data-ar="النسخة المختصرة">The short version</h2>
+      <div class="chapter-note" data-ar="محسوبة، مش مكتوبة">Counted, not claimed</div>
     </div>
     <div class="numbers">
-      <div class="num rv"><b data-count="7">0</b><span>Years shipping</span></div>
-      <div class="num rv"><b data-count="7">0</b><span>Products live</span></div>
-      <div class="num rv"><b data-count="3">0</b><span>Apps on my APIs</span></div>
-      <div class="num rv"><b data-count="6">0</b><span>Developers led</span></div>
+      <div class="num rv"><b data-count="7">0</b><span data-ar="سنين شغل">Years shipping</span></div>
+      <div class="num rv"><b data-count="7">0</b><span data-ar="منتج شغال">Products live</span></div>
+      <div class="num rv"><b data-count="3">0</b><span data-ar="تطبيق على الـAPIs">Apps on my APIs</span></div>
+      <div class="num rv"><b data-count="6">0</b><span data-ar="مطور قدتهم">Developers led</span></div>
     </div>
   </div>
 </section>
@@ -360,50 +376,50 @@ footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; just
 <section class="chapter" id="exp">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="chapter-num">05 / Experience</div>
-      <h2 class="chapter-title rv">Where I built it</h2>
+      <div class="chapter-num" data-ar="05 / الخبرة">05 / Experience</div>
+      <h2 class="chapter-title rv" data-ar="فين بنيت ده">Where I built it</h2>
       <div class="chapter-note">2020 — 2026</div>
     </div>
     <div class="exp-row rv">
       <div class="exp-when">2024 — 2026</div>
-      <div class="exp-role">Full-Stack Developer<small>JMSKEF — backend and APIs for HUOPS and a multi-region services platform.</small></div>
-      <div class="exp-where">Egypt</div>
+      <div class="exp-role" data-ar="مطور متكامل<small>JMSKEF — الباك إند والـAPIs لمشروع HUOPS ومنصة خدمات متعددة المناطق.</small>">Full-Stack Developer<small>JMSKEF — backend and APIs for HUOPS and a multi-region services platform.</small></div>
+      <div class="exp-where" data-ar="مصر">Egypt</div>
     </div>
     <div class="exp-row rv">
       <div class="exp-when">2023 — 2024</div>
-      <div class="exp-role">Team Leader<small>Coding-Site — led six developers; built the whole SMART-STUDENT backend, plus GADO-EG and a cold-storage app.</small></div>
-      <div class="exp-where">Egypt</div>
+      <div class="exp-role" data-ar="قائد فريق<small>Coding-Site — قدت ستة مطورين؛ بنيت باك إند SMART-STUDENT بالكامل، وكمان GADO-EG وتطبيق تخزين مبرد.</small>">Team Leader<small>Coding-Site — led six developers; built the whole SMART-STUDENT backend, plus GADO-EG and a cold-storage app.</small></div>
+      <div class="exp-where" data-ar="مصر">Egypt</div>
     </div>
     <div class="exp-row rv">
       <div class="exp-when">2023 — 2026</div>
-      <div class="exp-role">Full-Stack Developer<small>Multiurun — company platform and the ALAMIR NEWS portal with its publishing back office.</small></div>
-      <div class="exp-where">Egypt</div>
+      <div class="exp-role" data-ar="مطور متكامل<small>Multiurun — منصة الشركة وبوابة ALAMIR NEWS مع لوحة النشر.</small>">Full-Stack Developer<small>Multiurun — company platform and the ALAMIR NEWS portal with its publishing back office.</small></div>
+      <div class="exp-where" data-ar="مصر">Egypt</div>
     </div>
     <div class="exp-row rv">
       <div class="exp-when">2023 — 2026</div>
-      <div class="exp-role">Technical Manager<small>Taxi Aljawab — intercity transport app with a passenger manifest per trip, dashboard and driver/client apps.</small></div>
-      <div class="exp-where">Madinah, Saudi Arabia</div>
+      <div class="exp-role" data-ar="مدير تقني<small>Taxi Aljawab — تطبيق نقل بين المدن بكشف ركاب لكل رحلة ولوحة تحكم وتطبيقات سائق وعميل.</small>">Technical Manager<small>Taxi Aljawab — intercity transport app with a passenger manifest per trip, dashboard and driver/client apps.</small></div>
+      <div class="exp-where" data-ar="المدينة المنورة، السعودية">Madinah, Saudi Arabia</div>
     </div>
     <div class="exp-row rv">
       <div class="exp-when">2020 — 2023</div>
-      <div class="exp-role">Full-Stack Developer<small>Alalmiy-Alhura — client projects: REST APIs, dashboards, a two-app ordering system with JWT auth.</small></div>
-      <div class="exp-where">Egypt</div>
+      <div class="exp-role" data-ar="مطور متكامل<small>Alalmiy-Alhura — مشاريع عملاء: REST APIs ولوحات تحكم ونظام طلبات بتطبيقين مع توثيق JWT.</small>">Full-Stack Developer<small>Alalmiy-Alhura — client projects: REST APIs, dashboards, a two-app ordering system with JWT auth.</small></div>
+      <div class="exp-where" data-ar="مصر">Egypt</div>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2 class="rv">Let's build<br>something <em>that holds.</em></h2>
+    <h2 class="rv" data-ar="نبني معًا<br>شيئًا <em>يصمد.</em>">Let's build<br>something <em>that holds.</em></h2>
     <div class="links rv">
-      <dl class="link-col"><dt>WhatsApp</dt><dd><a href="https://wa.me/201225933893" target="_blank" rel="noopener">+20 122 593 3893</a></dd></dl>
-      <dl class="link-col"><dt>Email</dt><dd><a href="mailto:Islamnasf19@gmail.com">Islamnasf19@gmail.com</a></dd></dl>
+      <dl class="link-col"><dt data-ar="واتساب">WhatsApp</dt><dd><a href="https://wa.me/201225933893" target="_blank" rel="noopener">+20 122 593 3893</a></dd></dl>
+      <dl class="link-col"><dt data-ar="إيميل">Email</dt><dd><a href="mailto:Islamnasf19@gmail.com">Islamnasf19@gmail.com</a></dd></dl>
       <dl class="link-col"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/islam-nasf-a65536272" target="_blank" rel="noopener">in/islam-nasf</a></dd></dl>
       <dl class="link-col"><dt>GitHub</dt><dd><a href="https://github.com/islamnasf" target="_blank" rel="noopener">github.com/islamnasf</a></dd></dl>
     </div>
     <footer>
-      <span>© 2026 Islam Nasef — built in Cairo</span>
-      <span>One rule: if it doesn't hold, it doesn't ship.</span>
+      <span data-ar="© 2026 إسلام ناصف — اتبنى في القاهرة">© 2026 Islam Nasef — built in Cairo</span>
+      <span data-ar="قاعدة واحدة: اللي مايصمدش، ماينزلش.">One rule: if it doesn't hold, it doesn't ship.</span>
     </footer>
   </div>
 </section>
@@ -575,6 +591,28 @@ footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; just
     running = !document.hidden;
     if(running && !reduce) requestAnimationFrame(loop);
   });
+})();
+</script>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  nodes.forEach(function(el){ el.setAttribute('data-en', el.classList.contains('plate') ? el.textContent : el.innerHTML); });
+  function applyLang(lang){
+    var ar = lang === 'ar';
+    doc.setAttribute('lang', ar ? 'ar' : 'en');
+    doc.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    nodes.forEach(function(el){ el.innerHTML = ar ? el.getAttribute('data-ar') : el.getAttribute('data-en'); });
+    var b = document.getElementById('lang');
+    if (b) b.textContent = ar ? 'EN' : '\u0627\u0644\u0639\u0631\u0628\u064a\u0629';
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var saved = 'en';
+  try { saved = localStorage.getItem('lang') || 'en'; } catch(e) {}
+  applyLang(saved);
+  var btn = document.getElementById('lang');
+  if (btn) btn.addEventListener('click', function(){ applyLang(doc.getAttribute('lang') === 'ar' ? 'en' : 'ar'); });
 })();
 </script>
 </body>
