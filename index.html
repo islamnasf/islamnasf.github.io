@@ -1159,14 +1159,14 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
 
     var crystal = new THREE.Mesh(
       new THREE.IcosahedronGeometry(2.15, 0),
-      new THREE.MeshStandardMaterial({ color: 0x1b4a5c, emissive: 0x0f5f74, emissiveIntensity: 2.0, metalness: 0.98, roughness: 0.1, flatShading: true })
+      new THREE.MeshBasicMaterial({ color: 0x0b2f3a, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
     );
     crystal.position.set(3.15, 0.15, -7.2);
     crystal.castShadow = true;
     world.add(crystal);
     crystal.add(new THREE.LineSegments(
       new THREE.EdgesGeometry(crystal.geometry),
-      new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 1 })
+      new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })
     ));
 
     var shadowPlane = new THREE.Mesh(
