@@ -1094,15 +1094,18 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
 /* ---------- v8: real WebGL 3D scene in the hero (three.js, lazy, desktop only) ---------- */
 (function () {
   var canvas = document.getElementById('hero3d');
-  if (!canvas) return;
+  document.documentElement.dataset.gl = 'init';
+  if (!canvas) { document.documentElement.dataset.gl = 'nocanvas'; return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || window.innerWidth < 900) { return; }
 
   var hero = canvas.parentElement;
+  document.documentElement.dataset.gl = 'pass';
 
   function start3d(THREE) {
     if (canvas.dataset.started) return;
     canvas.dataset.started = '1';
+    document.documentElement.dataset.gl = 'started';
     var renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -1267,6 +1270,7 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
   }
 
   function boot3d() {
+    document.documentElement.dataset.gl = 'boot';
     import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.min.js')
       .then(start3d)
       .catch(function () {
