@@ -118,13 +118,13 @@ section{position:relative; z-index:2}
 .rule.in{transform:scaleX(1)}
 
 /* ---------- projects ---------- */
-.work-head{padding:0 0 min(10vh,90px)}
+.work-head{padding-bottom:min(10vh,90px)}
 .work-head h2{font-size:clamp(34px,7vw,110px); letter-spacing:-.045em}
 .proj{position:relative; min-height:100svh; display:grid; align-items:end; overflow:hidden; isolation:isolate}
 .proj-img{position:absolute; inset:-14% 0; background-size:cover; background-position:center; will-change:transform; z-index:-2;
-  filter:saturate(.8) contrast(1.06) brightness(.42)}
+  filter:saturate(.85) contrast(1.05) brightness(.55)}
 .proj::after{content:''; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(180deg,rgba(4,5,10,.94),rgba(4,5,10,.6) 42%,rgba(4,5,10,.97))}
+  background:linear-gradient(180deg,rgba(4,5,10,.9),rgba(4,5,10,.48) 45%,rgba(4,5,10,.95))}
 .proj-inner{width:100%; padding:0 clamp(18px,4vw,52px) clamp(40px,7vh,80px); max-width:1320px; margin:0 auto}
 .proj-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:auto; padding-top:clamp(80px,12vh,140px)}
 .proj-num{font-family:'Sora'; font-size:13px; letter-spacing:.2em; color:var(--teal)}
@@ -640,13 +640,13 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       size: mobile ? 0.03 : 0.023,
       vertexColors: true,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.62,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true
     });
     const points = new THREE.Points(geo, mat);
-    points.position.x = mobile ? 0 : 2.05;
+    points.position.x = mobile ? 0 : 2.45;
     points.position.y = 0.1;
     scene.add(points);
 
