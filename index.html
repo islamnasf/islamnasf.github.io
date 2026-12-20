@@ -740,8 +740,8 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
     const points = new THREE.Points(geo, mat);
     points.position.x = mobile ? 0 : 2.45;
-    points.position.y = mobile ? -2.35 : 0.1;
-    if (mobile) { points.scale.setScalar(0.46); mat.opacity = 0.26; }
+    points.position.y = mobile ? -2.22 : 0.1;
+    if (mobile) { points.scale.setScalar(0.42); mat.opacity = 0.26; }
     scene.add(points);
 
     function resize() {
@@ -791,7 +791,7 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
       const rt = document.documentElement.dir === 'rtl';
       points.position.x = mobile ? 0 : (rt ? -2.35 : 2.35);
-      points.position.y = (mobile ? -2.35 : 0.1) + Math.sin(t * 0.7) * 0.14;
+      points.position.y = (mobile ? -2.22 : 0.1) + Math.sin(t * 0.7) * 0.12;
       points.rotation.y = t * 1.05 + mx * 0.35;
       points.rotation.x = my * 0.22 + Math.sin(t * 0.55) * 0.16;
       points.rotation.z = Math.sin(t * 0.33) * 0.14;
