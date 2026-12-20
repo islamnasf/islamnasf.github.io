@@ -506,6 +506,13 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
 @keyframes bootBar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 @keyframes bootOut{to{opacity:0; visibility:hidden}}
 
+/* ---------- v10: autonomous motion ---------- */
+.svc{transition:border-color .6s var(--ease), transform .6s var(--ease), background .6s var(--ease)}
+.svc.svc-live{border-color:rgba(94,234,212,.45); transform:translateY(-4px); background:linear-gradient(160deg,rgba(94,234,212,.07),rgba(255,255,255,.02))}
+.svc.svc-live::after{opacity:1; transform:scaleX(1)}
+
+.projects.rail-auto{scroll-snap-type:none}
+
 </style>
 </head>
 <body>
@@ -1096,7 +1103,9 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
 
   var hero = canvas.parentElement;
 
-  import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.min.js').then(function (THREE) {
+  function start3d(THREE) {
+    if (canvas.dataset.started) return;
+    canvas.dataset.started = '1';
     var renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -1224,7 +1233,7 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
       cur.x += (tgt.x - cur.x) * 0.05;
       cur.y += (tgt.y - cur.y) * 0.05;
 
-      world.rotation.y = cur.x * 0.17 + scrollP * 0.3;
+      world.rotation.y = cur.x * 0.17 + scrollP * 0.3 + Math.sin(t * 0.18) * 0.13;
       world.rotation.x = -cur.y * 0.11;
       camera.position.z = 9 - scrollP * 3.8;
       camera.position.x = cur.x * 0.4;
@@ -1244,7 +1253,7 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
       crystal.rotation.x = t * 0.11;
       keyLight.position.set(Math.cos(t * 0.7) * 6, 3 + Math.sin(t * 0.5) * 2, 3);
       fillLight.position.set(Math.cos(t * 0.5 + 2.2) * 7, -2 + Math.cos(t * 0.6) * 2, 2);
-      dust.rotation.y = t * 0.02;
+      dust.rotation.y = t * 0.06;
       renderer.render(scene, camera);
     }
 
@@ -1258,7 +1267,66 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
     } else { start(); }
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
     start();
-  }).catch(function () { canvas.style.display = 'none'; });
+  }
+
+  function boot3d() {
+    import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.min.js')
+      .then(start3d)
+      .catch(function () {
+        setTimeout(function () {
+          if (!canvas.dataset.started) {
+            import('https://unpkg.com/three@0.161.0/build/three.module.min.js')
+              .then(start3d)
+              .catch(function () { canvas.style.display = 'none'; });
+          }
+        }, 400);
+      });
+  }
+  boot3d();
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (!canvas.dataset.started) boot3d(); }, 1500);
+  });
+})();
+
+
+/* ---------- v10: everything moves on its own ---------- */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* project rail auto-scroll loop, pauses on hover / touch / drag */
+  var rail = document.querySelector('.projects');
+  if (rail && !reduce) {
+    rail.classList.add('rail-auto');
+    var paused = false, dir = 1;
+    ['pointerenter', 'pointerdown', 'touchstart', 'focusin'].forEach(function (ev) {
+      rail.addEventListener(ev, function () { paused = true; }, { passive: true });
+    });
+    ['pointerleave', 'touchend', 'focusout'].forEach(function (ev) {
+      rail.addEventListener(ev, function () { setTimeout(function () { paused = false; }, 1800); }, { passive: true });
+    });
+    var last = performance.now();
+    (function tick(now) {
+      var dt = Math.min(48, now - last); last = now;
+      if (!paused && rail.scrollWidth > rail.clientWidth + 4) {
+        rail.scrollLeft += dir * dt * 0.035;
+        if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2) dir = -1;
+        if (rail.scrollLeft <= 1) dir = 1;
+      }
+      requestAnimationFrame(tick);
+    })(last);
+  }
+
+  /* services auto-cycle highlight */
+  var svcs = [].slice.call(document.querySelectorAll('.svc'));
+  if (svcs.length && !reduce) {
+    var i = 0;
+    svcs[0].classList.add('svc-live');
+    setInterval(function () {
+      svcs[i].classList.remove('svc-live');
+      i = (i + 1) % svcs.length;
+      svcs[i].classList.add('svc-live');
+    }, 2600);
+  }
 })();
 
 </script>
