@@ -447,8 +447,8 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
 .hero-card.in .chip-a{transition-delay:.5s}
 .hero-card.in .chip-b{transition-delay:.66s}
 .hero-card.in .chip-c{transition-delay:.82s}
-.aurora{opacity:0; transition:opacity 1.6s var(--ease)}
-body.ready .aurora{opacity:.55}
+.aurora{animation:auroraIn 1.7s var(--ease) both}
+@keyframes auroraIn{from{opacity:0}to{opacity:.55}}
 @media (prefers-reduced-motion:reduce){
   .hero-title .line{clip-path:none; transform:none; opacity:1; filter:none}
   .portrait::before{animation:none; display:none}
@@ -993,8 +993,7 @@ body.ready .aurora{opacity:.55}
 
 
   /* v6: hero portrait tilt + staged entrance */
-  (function () {
-    document.body.classList.add('ready');
+  try { (function () {
     var hc = document.querySelector('.hero-card');
     var pc = hc && hc.querySelector('.portrait');
     if (!hc || !pc || reduce) return;
@@ -1006,7 +1005,7 @@ body.ready .aurora{opacity:.55}
       pc.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotate(-1.4deg) scale(1.02)';
     });
     hc.addEventListener('mouseleave', function () { pc.style.transform = ''; });
-  })();
+  })(); } catch (e) {}
 
   /* smooth anchor offset */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
