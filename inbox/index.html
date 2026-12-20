@@ -26,6 +26,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{overflow-anchor:none}
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(900px 520px at 78% -8%,rgba(217,180,90,.13),transparent 60%),
@@ -218,7 +219,7 @@ h1.hero-t{font-size:clamp(38px,5.6vw,68px);line-height:1.08;font-weight:900;marg
 .sub-nav .back:hover{color:var(--gold2)}
 .bot-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;max-width:1080px;margin:0 auto;padding:40px 22px 60px;align-items:start;width:100%}
 .phone{width:100%;max-width:392px;border-radius:38px;border:1px solid #2A333F;background:#0A0D11;padding:10px;box-shadow:0 40px 90px -40px #000,0 0 0 1px rgba(255,255,255,.03) inset;margin-inline:auto}
-.phone-in{border-radius:29px;overflow:hidden;background:#0B141A;display:flex;flex-direction:column;height:640px}
+.phone-in{border-radius:29px;overflow:hidden;background:#0B141A;display:flex;flex-direction:column;height:clamp(440px,calc(100dvh - 150px),640px)}
 .wa-top{background:#1F2C34;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#E9EDEF}
 .wa-top .av{width:36px;height:36px;border-radius:50%;font-size:12px;background:var(--grad-gold);color:#1A1305}
 .wa-top b{font-size:13.5px;display:block;line-height:1.2}
@@ -1100,7 +1101,7 @@ function escalate(customerText, fromWidget) {
  msgs.push({ id: uid(), d: 'sys', ar: 'المحادثة اتحولت من البوت لـ سارة', en: 'Bot handed the conversation to Sara', m: 0 });
  msgs.push({ id: uid(), d: 'out', ar: 'أهلاً بيك، أنا سارة من فريق النيل. معاك دلوقتي — أقدر أساعدك في إيه؟', en: 'Hi, Sara from the Nile team here. I am with you now — how can I help?', m: 0 });
  const c = { id, ch: fromWidget ? 'web' : 'wa', who: 'sara', status: 'open', unread: 1, __t: Date.now(),
- name: { ar: 'عميل من ' + (fromWidget ? 'الموقع' : 'واتساب') + ' — ' + (customerText || '').slice(0, 18), en: 'Web lead — ' + (customerText || '').slice(0, 18) },
+ name: { ar: fromWidget ? 'عميل جديد من الموقع' : 'عميل جديد من واتساب', en: fromWidget ? 'New lead from the website' : 'New lead from WhatsApp' },
  handle: fromWidget ? 'widget · nile-developments.com' : '+20 100 000 00 00',
  city: { ar: 'القاهرة', en: 'Cairo' }, tags: { ar: ['اتحولت', 'من البوت'], en: ['Escalated', 'From bot'] }, mins: 0, msgs };
  S.convs.unshift(c);
