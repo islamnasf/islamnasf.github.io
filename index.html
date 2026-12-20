@@ -371,6 +371,25 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
 }
 @media (max-width:760px){.hero-title .line{animation-duration:16s}}
 
+/* ---------- v4: scroll-linked work motion + desktop grid ---------- */
+.card .shot img{transform:translate3d(0,var(--iy,0px),0) scale(1.12);transition:transform .22s linear, filter .6s}
+.card:hover .shot img{transform:translate3d(0,var(--iy,0px),0) scale(1.17)}
+.grid-bg{display:none}
+@media (min-width:900px){
+  .grid-bg{display:block; position:fixed; inset:-25%; z-index:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(circle at 50% 32%,#000 0%,rgba(0,0,0,.55) 42%,transparent 72%);
+    mask-image:radial-gradient(circle at 50% 32%,#000 0%,rgba(0,0,0,.55) 42%,transparent 72%);
+    animation:gridDrift 26s linear infinite}
+}
+@keyframes gridDrift{to{transform:translate3d(64px,64px,0)}}
+@media (prefers-reduced-motion:reduce){
+  .grid-bg{animation:none}
+  .card .shot img,.card:hover .shot img{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -379,6 +398,8 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="grain"></div>
 <div class="aurora"><span></span><span></span><span></span><span></span></div>
+<div class="grid-bg" aria-hidden="true"></div>
+
 
 <header class="nav" id="nav">
   <a class="brand" href="#top"><span class="brand-mark">IN</span><span class="brand-name" data-en="Islam Nasef" data-ar="إسلام ناصف">Islam Nasef</span></a>
@@ -738,6 +759,7 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
       bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
     }
     parallax(y);
+    shotParallax();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -797,6 +819,7 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
     });
   }
   onScroll();
+  shotParallax();
 
   /* tilt + spotlight on cards */
   if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
@@ -842,6 +865,24 @@ html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM 
       el.addEventListener('mouseenter', function () { if (cur) cur.classList.add('hot'); });
       el.addEventListener('mouseleave', function () { if (cur) cur.classList.remove('hot'); });
     });
+  }
+
+
+  /* v4: project screenshot parallax (desktop only, cheap) */
+  var shots = [].slice.call(document.querySelectorAll('.card .shot img'));
+  var lastShot = 0;
+  function shotParallax() {
+    if (reduce || window.innerWidth < 900 || !shots.length) return;
+    var now = Date.now();
+    if (now - lastShot < 16) return;
+    lastShot = now;
+    var vh = window.innerHeight;
+    for (var i = 0; i < shots.length; i++) {
+      var r = shots[i].getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      var p = (r.top + r.height / 2 - vh / 2) / vh;
+      shots[i].style.setProperty('--iy', (p * -28).toFixed(1) + 'px');
+    }
   }
 
   /* smooth anchor offset */
