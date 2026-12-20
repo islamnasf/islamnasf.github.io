@@ -1161,7 +1161,7 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
       new THREE.IcosahedronGeometry(2.15, 0),
       new THREE.MeshBasicMaterial({ color: 0x0b2f3a, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
     );
-    crystal.position.set(3.15, 0.15, -7.2);
+    crystal.position.set(3.55, 3.05, -6.9);
     crystal.castShadow = true;
     world.add(crystal);
     crystal.add(new THREE.LineSegments(
@@ -1181,7 +1181,7 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
     var keyLight = new THREE.PointLight(0x5eead4, 140, 70, 2);
     var fillLight = new THREE.PointLight(0xa78bfa, 110, 70, 2);
     var innerGlow = new THREE.PointLight(0x5eead4, 160, 22, 2);
-    innerGlow.position.set(3.15, 0.15, -6.6);
+    innerGlow.position.set(3.55, 3.05, -6.3);
     scene.add(innerGlow);
 
     var rimLight = new THREE.DirectionalLight(0xa5f3ff, 3.2);
