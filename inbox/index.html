@@ -139,7 +139,7 @@ h1.hero-t{font-size:clamp(38px,5.6vw,68px);line-height:1.08;font-weight:900;marg
 .tabs button{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);border:1px solid transparent;white-space:nowrap}
 .tabs button.on{background:rgba(217,180,90,.14);color:var(--gold2);border-color:rgba(217,180,90,.3)}
 .convs{flex:1;overflow-y:auto;padding:0 10px 14px}
-.conv{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:11px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:.14s}
+.conv{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:11px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:.14s;width:100%;text-align:start;background:transparent;font-family:inherit;font-size:inherit;color:inherit}
 .conv:hover{background:rgba(255,255,255,.03)}
 .conv.on{background:rgba(217,180,90,.09);border-color:rgba(217,180,90,.26)}
 .av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;position:relative;flex:0 0 auto;color:#0B0D10}
@@ -553,7 +553,7 @@ const SEED = [
 
 /* ---------------- state ---------------- */
 const DEFAULT_STATE = () => ({
- convs: SEED.map(c => ({ ...c, msgs: c.msgs.map(m => ({ id: uid(), d: m[0], ar: m[1], en: m[2], m: m[3] })) })),
+ convs: SEED.map(c => ({ ...c, msgs: c.msgs.map(m => ({ id: uid(), d: m[0], ar: m[1], en: m[2], m: m[3] })) })).map((c, i) => (i === 0 ? { ...c, unread: 0 } : c)),
  activeId: 'c1', filter: 'all', search: '', draft: '', notes: {}, lang: LANG,
  bot: [], widgetOpen: true, botOpen: false, quickOpen: false, toast: null, threadOpen: false
 });
@@ -750,7 +750,7 @@ function viewInbox() {
  const rows = list.map(c => {
  const last = c.msgs[c.msgs.length - 1];
  const on = a && c.id === a.id;
- return `<div class="conv ${on ? 'on' : ''}" onclick="openConv('${c.id}')">
+ return `<button class="conv ${on ? 'on' : ''}" onclick="openConv('${c.id}')" aria-label="${esc(L(c.name))}">
  <div class="av" style="background:${avColor(c.id)};color:#0B0D10">${esc(initials(L(c.name)))}${chDot(c.ch)}</div>
  <div class="mid">
  <div class="nm"><span>${esc(L(c.name))}</span>${c.who === 'bot' ? `<span class="chip bot">${t('botTag')}</span>` : ''}</div>
@@ -759,7 +759,7 @@ function viewInbox() {
  <div class="rt"><span class="tm">${fmtMins(c.mins)}</span>
  ${c.unread ? `<span class="unread">${c.unread}</span>` : `<span class="chip ${c.status}">${c.status === 'open' ? t('stOpen') : t('stClosed')}</span>`}
  </div>
- </div>`;
+ </button>`;
  }).join('') || `<div class="empty">${t('emptyList')}</div>`;
 
  const tabs = [['all', 'tabAll'], ['open', 'tabOpen'], ['closed', 'tabClosed'], ['mine', 'tabMine'], ['bot', 'tabBot']]
