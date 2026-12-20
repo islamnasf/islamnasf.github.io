@@ -24,12 +24,12 @@ header.top{position:sticky; top:0; z-index:20; background:rgba(244,241,234,.9); 
 .top nav{display:flex; gap:26px}
 .top nav a:hover{color:var(--ink)}
 .hero{padding:clamp(50px,9vh,110px) 0 clamp(40px,7vh,90px)}
-.hero-grid{display:grid; grid-template-columns:1.35fr .65fr; gap:clamp(28px,5vw,72px); align-items:end}
+.hero-grid{display:grid; grid-template-columns:1.35fr .65fr; gap:clamp(28px,5vw,72px); align-items:center}
 .hero h1{font-size:clamp(52px,9.5vw,132px); line-height:.92; letter-spacing:-.035em}
 .hero h1 em{font-style:italic; font-weight:400}
 .hero .lede{margin-top:28px; max-width:44ch; font-size:clamp(15px,1.4vw,18px); color:#3a362e}
 .portrait{margin:0}
-.portrait img{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 18%; filter:grayscale(1) contrast(1.05); transition:filter 1.2s ease, transform 1.6s ease}
+.portrait img{width:100%; aspect-ratio:4/5; max-height:66vh; object-fit:cover; object-position:50% 18%; filter:grayscale(1) contrast(1.05); transition:filter 1.2s ease, transform 1.6s ease}
 .portrait:hover img{filter:grayscale(0) contrast(1.02); transform:scale(1.02)}
 .portrait figcaption{margin-top:12px; font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--soft)}
 .meta-strip{display:flex; gap:clamp(24px,5vw,64px); flex-wrap:wrap; padding:26px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); margin-top:clamp(34px,6vh,70px)}
