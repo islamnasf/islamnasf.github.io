@@ -77,6 +77,21 @@ html[lang='ar'] .nav-right{letter-spacing:0; text-transform:none; font-size:13.5
 .nav-right a:hover{opacity:1}
 .lang{background:none; border:1px solid rgba(255,255,255,.35); color:inherit; border-radius:999px; padding:7px 14px;
   font:inherit; font-size:11px; letter-spacing:.16em; cursor:pointer}
+
+/* ---------- polish ---------- */
+.hero-role{max-width:46ch; line-height:1.62}
+.proj-desc{line-height:1.6}
+.statement{padding:min(26vh,210px) 0 min(16vh,130px)}
+.work-head{padding-bottom:clamp(40px,7vh,80px)}
+.numbers{padding:min(24vh,190px) 0}
+.stack-sec{padding:min(18vh,150px) 0}
+.exp{padding:min(18vh,150px) 0}
+.contact{padding:min(26vh,220px) 0 min(10vh,90px)}
+.proj-img{transition:filter .8s var(--ease)}
+.proj:hover .proj-img{filter:saturate(.95) contrast(1.06) brightness(.6)}
+.contact-row a{letter-spacing:.01em}
+footer{letter-spacing:.02em}
+
 @media (max-width:719px){.nav-links{display:none}}
 
 /* ---------- shared ---------- */
@@ -206,6 +221,33 @@ footer{border-top:1px solid var(--line); padding:28px 0 40px; font-size:12px; co
   .nav{padding:16px 18px}
 }
 
+
+/* ---------- about / portrait ---------- */
+.hero-badge{gap:11px}
+.avatar{width:26px; height:26px; border-radius:50%; object-fit:cover; object-position:50% 22%;
+  border:1px solid rgba(255,255,255,.28); box-shadow:0 0 0 3px rgba(94,234,212,.12)}
+.about-grid{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1fr); gap:clamp(26px,5vw,74px);
+  align-items:end; margin-top:clamp(42px,8vh,96px)}
+.about-photo{position:relative; margin:0; border-radius:26px; overflow:hidden; aspect-ratio:4/5; max-height:78vh;
+  box-shadow:0 50px 130px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.07);
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,rgba(0,0,0,.4) 90%,transparent);
+  mask-image:linear-gradient(180deg,#000 70%,rgba(0,0,0,.4) 90%,transparent)}
+.about-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 16%; will-change:transform;
+  filter:saturate(.9) contrast(1.05); transform:scale(1.06)}
+.about-photo::after{content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
+  background:linear-gradient(158deg,rgba(94,234,212,.18),transparent 42%,rgba(167,139,250,.2))}
+.about-facts{display:grid; gap:16px; padding-bottom:6px}
+.fact{display:flex; justify-content:space-between; align-items:baseline; gap:18px;
+  border-top:1px solid var(--line); padding-top:14px}
+.fact span{font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--dim); white-space:nowrap}
+html[lang='ar'] .fact span{letter-spacing:0; text-transform:none; font-size:12.5px}
+.fact b{font-weight:500; font-size:15px; text-align:right; color:#e8eef7}
+@media (max-width:719px){
+  .about-grid{grid-template-columns:1fr; gap:28px}
+  .about-photo{aspect-ratio:3/4; max-height:none}
+  .fact b{font-size:14px}
+}
+
 @media (prefers-reduced-motion:reduce){
   .reveal,.exp-row{opacity:1!important; transform:none!important; filter:none!important}
   .mask > *{transform:none!important}
@@ -239,7 +281,7 @@ footer{border-top:1px solid var(--line); padding:28px 0 40px; font-size:12px; co
   <section class="hero" id="top">
     <div class="wrap">
       <div class="hero-top">
-        <p class="label"><span class="dot-live"></span><span data-en="Cairo, Egypt — open to work" data-ar="القاهرة، مصر — متاح للشغل">Cairo, Egypt — open to work</span></p>
+        <p class="label hero-badge"><img class="avatar" src="photo.jpg" alt=""><span class="dot-live"></span><span data-en="Cairo, Egypt — open to work" data-ar="القاهرة، مصر — متاح للشغل">Cairo, Egypt — open to work</span></p>
         <p class="label" data-en="Portfolio / 2026" data-ar="بورتفوليو / ٢٠٢٦">Portfolio / 2026</p>
       </div>
       <h1 class="hero-name" data-split>
@@ -261,6 +303,16 @@ footer{border-top:1px solid var(--line); padding:28px 0 40px; font-size:12px; co
       <p class="sub reveal" data-en="Multi-vendor marketplaces, booking engines, payment flows and the single API layer three mobile apps run on. From database design to a dashboard the team opens every morning."
          data-ar="منصات متعددة البائعين، أنظمة حجز، بوابات دفع، وطبقة API واحدة بيشتغل عليها تلات تطبيقات. من تصميم قاعدة البيانات لحد داشبورد الفريق بيفتحه كل صباح.">Multi-vendor marketplaces, booking engines, payment flows and the single API layer three mobile apps run on. From database design to a dashboard the team opens every morning.</p>
       <div class="rule reveal" style="margin-top:48px"></div>
+      <div class="about-grid">
+        <figure class="about-photo reveal"><img src="photo.jpg" alt="Islam Nasef" width="760" height="950"></figure>
+        <div class="about-facts reveal">
+          <div class="fact"><span data-en="Based in" data-ar="مقيم في">Based in</span><b data-en="Cairo, Egypt" data-ar="القاهرة، مصر">Cairo, Egypt</b></div>
+          <div class="fact"><span data-en="Experience" data-ar="الخبرة">Experience</span><b data-en="7+ years" data-ar="+٧ سنين">7+ years</b></div>
+          <div class="fact"><span data-en="Core stack" data-ar="الستاك الأساسي">Core stack</span><b>Laravel · PHP · Vue.js · MySQL</b></div>
+          <div class="fact"><span data-en="Now" data-ar="حاليًا">Now</span><b data-en="Full-Stack Developer at JMSKEF" data-ar="مطوّر شامل في JMSKEF">Full-Stack Developer at JMSKEF</b></div>
+          <div class="fact"><span data-en="Focus" data-ar="التركيز">Focus</span><b data-en="Marketplaces · bookings · payments · APIs" data-ar="منصات · حجوزات · مدفوعات · APIs">Marketplaces · bookings · payments · APIs</b></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -537,6 +589,7 @@ footer{border-top:1px solid var(--line); padding:28px 0 40px; font-size:12px; co
 
   var prog = document.querySelector('.prog');
   var imgs = [].slice.call(document.querySelectorAll('.proj-img'));
+  var aboutImg = document.querySelector('.about-photo img');
   function frame() {
     if (ring) { rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)'; }
     var h = document.documentElement.scrollHeight - innerHeight;
@@ -547,6 +600,13 @@ footer{border-top:1px solid var(--line); padding:28px 0 40px; font-size:12px; co
         if (r.bottom < -200 || r.top > innerHeight + 200) continue;
         var p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
         imgs[i].style.transform = 'translate3d(0,' + (p * -60).toFixed(1) + 'px,0)';
+      }
+    }
+    if (aboutImg && !reduce) {
+      var fr = aboutImg.parentElement.getBoundingClientRect();
+      if (fr.bottom > -100 && fr.top < innerHeight + 100) {
+        var ap = (fr.top + fr.height / 2 - innerHeight / 2) / innerHeight;
+        aboutImg.style.transform = 'translate3d(0,' + (ap * -44).toFixed(1) + 'px,0) scale(1.08)';
       }
     }
     requestAnimationFrame(frame);
