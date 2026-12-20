@@ -7,7 +7,7 @@
 <meta name="description" content="Islam Nasef — full-stack developer. Laravel, PHP, Vue.js, MySQL. Marketplaces, bookings, payments, APIs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0a; --ink:#f4f4f4; --acid:#c8ff00; --orange:#ff4d00; --line:rgba(255,255,255,.16)}
 *{box-sizing:border-box}
@@ -93,25 +93,41 @@ footer{padding:18px 0; font-size:10.5px; letter-spacing:.16em; text-transform:up
   .top nav{display:none}
 }
 @media (prefers-reduced-motion:reduce){.marquee div{animation:none}.in{animation:none}}
+
+/* ---------- arabic / rtl ---------- */
+.langbtn{font:inherit; font-size:12px; letter-spacing:.06em; background:none; color:inherit; border:1px solid currentColor;
+  border-radius:999px; padding:6px 13px; cursor:pointer; opacity:.75; margin-inline-start:14px}
+.langbtn:hover{opacity:1}
+html[dir='rtl'] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,-apple-system,sans-serif}
+html[lang='ar'] h1,html[lang='ar'] h2,html[lang='ar'] h3,html[lang='ar'] h4{font-family:'IBM Plex Sans Arabic','Inter',sans-serif;
+  letter-spacing:0!important; line-height:1.32; font-style:normal}
+html[lang='ar'] em,html[lang='ar'] .mono,html[lang='ar'] .eyebrow,html[lang='ar'] .tag,html[lang='ar'] .chapter-note{letter-spacing:0}
+html[lang='ar'] .mono{font-family:'IBM Plex Sans Arabic',ui-monospace,monospace}
+html[dir='rtl'] .hero-left{border-right:0; border-left:2px solid var(--ink)}
+html[dir='rtl'] .grid2 > div:first-child{border-right:0; border-left:2px solid var(--ink)}
+html[dir='rtl'] .nums > div{border-right:0; border-left:2px solid var(--ink)}
+html[dir='rtl'] .nums > div:last-child{border-left:0}
+html[dir='rtl'] .exp-row .when{text-align:left}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <b>ISLAM NASEF</b>
-  <nav><a href="#work">WORK</a><a href="#stack">STACK</a><a href="#exp">EXP</a><a href="#contact">CONTACT</a><a href="./">CINEMATIC</a><a href="editorial.html">EDITORIAL</a></nav>
+  <nav><a href="#work" data-ar="العمل">WORK</a><a href="#stack" data-ar="التقنيات">STACK</a><a href="#exp" data-ar="الخبرة">EXP</a><a href="#contact" data-ar="تواصل">CONTACT</a><a href="./" data-ar="السينمائي">CINEMATIC</a><a href="editorial.html" data-ar="الإديتوريال">EDITORIAL</a></nav>
+  <button id="lang" class="langbtn" type="button">العربية</button>
 </div></header>
 
 <div class="hero">
   <div class="hero-grid">
     <div class="hero-left">
-      <span class="tag acid">OPEN TO WORK — CAIRO, EG</span>
-      <h1 style="margin-top:18px">ISLAM<br><span class="l2">NASEF</span></h1>
-      <p class="sub">FULL-STACK DEVELOPER. LARAVEL / PHP / VUE.JS / MYSQL. I BUILD THE PART OF THE PRODUCT THAT CANNOT BREAK: THE DATA, THE MONEY, THE API EVERY APP DEPENDS ON.</p>
-      <div class="cta"><a class="btn solid" href="#work">SEE THE WORK</a><a class="btn" href="mailto:Islamnasf19@gmail.com">HIRE ME</a></div>
+      <span class="tag acid" data-ar="متاح للعمل — القاهرة، مصر">OPEN TO WORK — CAIRO, EG</span>
+      <h1 style="margin-top:18px" data-ar="إسلام<br><span class="l2">ناصف</span>">ISLAM<br><span class="l2">NASEF</span></h1>
+      <p class="sub" data-ar="مطور ويب متكامل. Laravel / PHP / Vue.js / MySQL. ببني الجزء اللي مينفعش يغلط: البيانات، الفلوس، والـAPI اللي كل تطبيق متعتمد عليه.">FULL-STACK DEVELOPER. LARAVEL / PHP / VUE.JS / MYSQL. I BUILD THE PART OF THE PRODUCT THAT CANNOT BREAK: THE DATA, THE MONEY, THE API EVERY APP DEPENDS ON.</p>
+      <div class="cta"><a class="btn solid" href="#work" data-ar="شوف الشغل">SEE THE WORK</a><a class="btn" href="mailto:Islamnasf19@gmail.com" data-ar="كلمني">HIRE ME</a></div>
     </div>
     <div class="hero-photo">
       <img src="photo.jpg" alt="Islam Nasef">
-      <div class="stamp">07 YEARS / 20+ PROJECTS / 4 LIVE PLATFORMS</div>
+      <div class="stamp" data-ar="7 سنوات / أكثر من 20 مشروع / 4 منصات شغالة">07 YEARS / 20+ PROJECTS / 4 LIVE PLATFORMS</div>
     </div>
   </div>
 </div>
@@ -122,49 +138,49 @@ footer{padding:18px 0; font-size:10.5px; letter-spacing:.16em; text-transform:up
 </div></div>
 
 <section id="work"><div class="wrap">
-  <div class="sec-head"><h2>SELECTED WORK</h2><span class="tag">07 PRODUCTS</span></div>
-  <a class="proj" href="https://huopsapp.it" target="_blank" rel="noopener"><span class="n">01</span><h3>HUOPS</h3><span class="tags">MULTI-VENDOR MARKETPLACE · LARAVEL · 3 APPS</span><span class="go">LIVE SITE</span></a>
-  <a class="proj" href="https://smartstudent.live" target="_blank" rel="noopener"><span class="n">02</span><h3>SMART-STUDENT</h3><span class="tags">COURSES · NOTES COMMERCE · PAYMENTS</span><span class="go">LIVE SITE</span></a>
-  <a class="proj" href="https://multiurun.com" target="_blank" rel="noopener"><span class="n">03</span><h3>MULTIURUN</h3><span class="tags">COMPANY PLATFORM · ALAMIR NEWS PORTAL</span><span class="go">LIVE SITE</span></a>
-  <a class="proj" href="https://manara-hotel.onrender.com" target="_blank" rel="noopener"><span class="n">04</span><h3>MANARA</h3><span class="tags">HOTEL BOOKING · ADMIN</span><span class="go">LIVE DEMO</span></a>
-  <a class="proj" href="https://bunyan-platform.onrender.com" target="_blank" rel="noopener"><span class="n">05</span><h3>BUNYAN</h3><span class="tags">MULTI-TENANT SERVICES PLATFORM</span><span class="go">LIVE DEMO</span></a>
-  <a class="proj" href="https://cadence-booking.onrender.com" target="_blank" rel="noopener"><span class="n">06</span><h3>CADENCE</h3><span class="tags">APPOINTMENT BOOKING · QUEUES</span><span class="go">LIVE DEMO</span></a>
-  <div class="proj"><span class="n">07</span><h3>GADO STORE</h3><span class="tags">E-COMMERCE BACK OFFICE</span><span class="go off">INTERNAL</span></div>
+  <div class="sec-head"><h2 data-ar="أعمال مختارة">SELECTED WORK</h2><span class="tag" data-ar="7 منتجات">07 PRODUCTS</span></div>
+  <a class="proj" href="https://huopsapp.it" target="_blank" rel="noopener"><span class="n">01</span><h3>HUOPS</h3><span class="tags" data-ar="متجر متعدد البائعين · Laravel · 3 تطبيقات">MULTI-VENDOR MARKETPLACE · LARAVEL · 3 APPS</span><span class="go" data-ar="الموقع المباشر">LIVE SITE</span></a>
+  <a class="proj" href="https://smartstudent.live" target="_blank" rel="noopener"><span class="n">02</span><h3>SMART-STUDENT</h3><span class="tags" data-ar="كورسات · بيع ملازم · مدفوعات">COURSES · NOTES COMMERCE · PAYMENTS</span><span class="go" data-ar="الموقع المباشر">LIVE SITE</span></a>
+  <a class="proj" href="https://multiurun.com" target="_blank" rel="noopener"><span class="n">03</span><h3>MULTIURUN</h3><span class="tags" data-ar="منصة الشركة · بوابة ALAMIR NEWS">COMPANY PLATFORM · ALAMIR NEWS PORTAL</span><span class="go" data-ar="الموقع المباشر">LIVE SITE</span></a>
+  <a class="proj" href="https://manara-hotel.onrender.com" target="_blank" rel="noopener"><span class="n">04</span><h3>MANARA</h3><span class="tags" data-ar="حجز فندقي · إدارة">HOTEL BOOKING · ADMIN</span><span class="go" data-ar="نسخة تجريبية">LIVE DEMO</span></a>
+  <a class="proj" href="https://bunyan-platform.onrender.com" target="_blank" rel="noopener"><span class="n">05</span><h3>BUNYAN</h3><span class="tags" data-ar="منصة خدمات متعددة المستأجرين">MULTI-TENANT SERVICES PLATFORM</span><span class="go" data-ar="نسخة تجريبية">LIVE DEMO</span></a>
+  <a class="proj" href="https://cadence-booking.onrender.com" target="_blank" rel="noopener"><span class="n">06</span><h3>CADENCE</h3><span class="tags" data-ar="حجز مواعيد · طوابير">APPOINTMENT BOOKING · QUEUES</span><span class="go" data-ar="نسخة تجريبية">LIVE DEMO</span></a>
+  <div class="proj"><span class="n">07</span><h3>GADO STORE</h3><span class="tags" data-ar="لوحة إدارة متجر إلكتروني">E-COMMERCE BACK OFFICE</span><span class="go off" data-ar="داخلي">INTERNAL</span></div>
 </div></section>
 
 <section><div class="nums">
-  <div><b data-count="7">0</b><span>YEARS BUILDING</span></div>
-  <div><b data-count="20">0</b><span>PROJECTS DELIVERED</span></div>
-  <div><b data-count="4">0</b><span>PLATFORMS LIVE</span></div>
-  <div><b data-count="6">0</b><span>APPS IN STORES</span></div>
+  <div><b data-count="7">0</b><span data-ar="سنين خبرة">YEARS BUILDING</span></div>
+  <div><b data-count="20">0</b><span data-ar="مشروع مسلَّم">PROJECTS DELIVERED</span></div>
+  <div><b data-count="4">0</b><span data-ar="منصات شغالة">PLATFORMS LIVE</span></div>
+  <div><b data-count="6">0</b><span data-ar="تطبيق في المتاجر">APPS IN STORES</span></div>
 </div></section>
 
 <section id="stack"><div class="grid2">
-  <div class="list"><h3>BACKEND</h3><ul><li>PHP</li><li>Laravel</li><li>Livewire</li><li>REST APIs</li><li>JWT</li><li>Queues</li></ul></div>
-  <div class="list"><h3>FRONT-END</h3><ul><li>Vue.js</li><li>JavaScript</li><li>Tailwind</li><li>Alpine</li><li>Vite</li></ul></div>
+  <div class="list"><h3 data-ar="الباك إند">BACKEND</h3><ul><li>PHP</li><li>Laravel</li><li>Livewire</li><li>REST APIs</li><li>JWT</li><li>Queues</li></ul></div>
+  <div class="list"><h3 data-ar="الواجهة">FRONT-END</h3><ul><li>Vue.js</li><li>JavaScript</li><li>Tailwind</li><li>Alpine</li><li>Vite</li></ul></div>
 </div></section>
 
 <section id="exp"><div class="wrap">
-  <div class="sec-head"><h2>EXPERIENCE</h2><span class="tag">2020 — NOW</span></div>
-  <div class="exp-row"><h3>JMSKEF</h3><span>BACKEND + APIS FOR HUOPS AND A MULTI-REGION SERVICES PLATFORM</span><span class="when">2024 — 2026</span></div>
-  <div class="exp-row"><h3>CODING-SITE</h3><span>TEAM LEADER — LED 6 DEVS, BUILT SMART-STUDENT BACKEND</span><span class="when">2023 — 2024</span></div>
-  <div class="exp-row"><h3>MULTIURUN</h3><span>COMPANY PLATFORM + ALAMIR NEWS PORTAL</span><span class="when">2023 — 2026</span></div>
-  <div class="exp-row"><h3>TAXI ALJWAB</h3><span>TECHNICAL MANAGER — TRANSPORT APP, DASHBOARD, DRIVER/CLIENT APPS</span><span class="when">2023 — 2026</span></div>
-  <div class="exp-row"><h3>ALALMIY-ALHURA</h3><span>CLIENT PROJECTS: REST APIS, DASHBOARDS, ORDERING SYSTEM</span><span class="when">2020 — 2023</span></div>
+  <div class="sec-head"><h2 data-ar="الخبرة">EXPERIENCE</h2><span class="tag" data-ar="2020 — الآن">2020 — NOW</span></div>
+  <div class="exp-row"><h3>JMSKEF</h3><span data-ar="باك إند وAPIs لمشروع HUOPS ومنصة خدمات متعددة المناطق">BACKEND + APIS FOR HUOPS AND A MULTI-REGION SERVICES PLATFORM</span><span class="when">2024 — 2026</span></div>
+  <div class="exp-row"><h3>CODING-SITE</h3><span data-ar="قائد فريق — قدت 6 مطورين وبنيت باك إند SMART-STUDENT">TEAM LEADER — LED 6 DEVS, BUILT SMART-STUDENT BACKEND</span><span class="when">2023 — 2024</span></div>
+  <div class="exp-row"><h3>MULTIURUN</h3><span data-ar="منصة الشركة + بوابة ALAMIR NEWS">COMPANY PLATFORM + ALAMIR NEWS PORTAL</span><span class="when">2023 — 2026</span></div>
+  <div class="exp-row"><h3>TAXI ALJWAB</h3><span data-ar="مدير تقني — تطبيق نقل، لوحة تحكم، تطبيقات سائق وعميل">TECHNICAL MANAGER — TRANSPORT APP, DASHBOARD, DRIVER/CLIENT APPS</span><span class="when">2023 — 2026</span></div>
+  <div class="exp-row"><h3>ALALMIY-ALHURA</h3><span data-ar="مشاريع عملاء: REST APIs، لوحات تحكم، نظام طلبات">CLIENT PROJECTS: REST APIS, DASHBOARDS, ORDERING SYSTEM</span><span class="when">2020 — 2023</span></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <span class="tag acid">CONTACT</span>
-  <h2 style="margin-top:20px">LET'S BUILD<br><span>SOMETHING THAT HOLDS.</span></h2>
+  <span class="tag acid" data-ar="تواصل">CONTACT</span>
+  <h2 style="margin-top:20px" data-ar="نبني حاجة<br><span>بتصمد.</span>">LET'S BUILD<br><span>SOMETHING THAT HOLDS.</span></h2>
   <div class="links">
-    <a href="https://wa.me/201225933893" target="_blank" rel="noopener">WHATSAPP</a>
-    <a href="mailto:Islamnasf19@gmail.com">EMAIL</a>
+    <a href="https://wa.me/201225933893" target="_blank" rel="noopener" data-ar="واتساب">WHATSAPP</a>
+    <a href="mailto:Islamnasf19@gmail.com" data-ar="إيميل">EMAIL</a>
     <a href="https://www.linkedin.com/in/islam-nasf-a65536272" target="_blank" rel="noopener">LINKEDIN</a>
     <a href="https://github.com/islamnasf" target="_blank" rel="noopener">GITHUB</a>
   </div>
 </div></section>
 
-<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px"><span>© <span id="yr">2026</span> ISLAM NASEF</span><span>CAIRO, EGYPT</span></div></footer>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px"><span>© <span id="yr">2026</span> ISLAM NASEF</span><span data-ar="القاهرة، مصر">CAIRO, EGYPT</span></div></footer>
 
 <script>
 (function(){
@@ -182,6 +198,28 @@ footer{padding:18px 0; font-size:10.5px; letter-spacing:.16em; text-transform:up
     });
   },{threshold:.5});
   document.querySelectorAll('[data-count]').forEach(function(el){ io2.observe(el); });
+})();
+</script>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  nodes.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
+  function applyLang(lang){
+    var ar = lang === 'ar';
+    doc.setAttribute('lang', ar ? 'ar' : 'en');
+    doc.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    nodes.forEach(function(el){ el.innerHTML = ar ? el.getAttribute('data-ar') : el.getAttribute('data-en'); });
+    var b = document.getElementById('lang');
+    if (b) b.textContent = ar ? 'EN' : '\u0627\u0644\u0639\u0631\u0628\u064a\u0629';
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var saved = 'en';
+  try { saved = localStorage.getItem('lang') || 'en'; } catch(e) {}
+  applyLang(saved);
+  var btn = document.getElementById('lang');
+  if (btn) btn.addEventListener('click', function(){ applyLang(doc.getAttribute('lang') === 'ar' ? 'en' : 'ar'); });
 })();
 </script>
 </body>
