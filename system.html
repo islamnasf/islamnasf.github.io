@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islam Nasef — Full-Stack Developer</title>
+<meta name="description" content="Islam Nasef — full-stack developer in Cairo. Laravel, PHP, Vue.js, MySQL. Multi-vendor marketplaces, booking engines, payment flows and the API layer apps run on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F0EA;
+  --ink:#0A0A0A;
+  --blue:#1B1BFF;
+  --muted:#6E6C66;
+  --rule:rgba(10,10,10,.14);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+h1,h2,h3,p{margin:0}
+::selection{background:var(--blue); color:#fff}
+
+.mono{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase}
+.wrap{max-width:1440px; margin:0 auto; padding:0 clamp(18px,4vw,54px)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed; inset:0 0 auto 0; z-index:60;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:14px clamp(18px,4vw,54px);
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  background:rgba(242,240,234,.82); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.topbar .brand{font-family:var(--sans); font-weight:800; letter-spacing:-.01em; font-size:13px; text-transform:none}
+.topbar nav{display:flex; gap:22px}
+.topbar nav a{position:relative; padding-bottom:2px}
+.topbar nav a::after{content:""; position:absolute; left:0; right:100%; bottom:0; height:1px; background:var(--blue); transition:right .35s cubic-bezier(.16,1,.3,1)}
+.topbar nav a:hover::after{right:0}
+.topbar .clock{display:flex; align-items:center; gap:8px; color:var(--muted)}
+.live{width:6px; height:6px; border-radius:50%; background:var(--blue); display:inline-block; animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- hero ---------- */
+.hero{position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding:120px 0 34px; overflow:hidden}
+#field{position:absolute; inset:0; width:100%; height:100%; display:block}
+.hero-inner{position:relative; z-index:2; width:100%}
+.hero-kicker{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; color:var(--muted); margin-bottom:clamp(14px,3vw,26px)}
+.hero-title{
+  font-weight:800; letter-spacing:-.045em; line-height:.82;
+  font-size:clamp(58px,15.5vw,232px); text-transform:uppercase;
+}
+.hero-title span{display:block; position:relative}
+.hero-title .line2{color:var(--blue)}
+/* white plate behind type so the field never fights the letters */
+.plate{background:var(--paper); display:inline-block; padding:0 .06em .04em; box-decoration-break:clone}
+.hero-meta{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-top:clamp(18px,3.4vw,34px)}
+.hero-lede{max-width:52ch; font-size:clamp(15px,1.35vw,19px); line-height:1.55}
+.hero-lede b{font-weight:600}
+.hero-pills{display:flex; gap:8px; flex-wrap:wrap}
+.pill{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  border:1px solid var(--ink); padding:7px 11px; border-radius:999px; background:transparent;
+  transition:background .25s, color .25s, border-color .25s;
+}
+.pill:hover{background:var(--blue); border-color:var(--blue); color:#fff}
+.pill.solid{background:var(--blue); border-color:var(--blue); color:#fff}
+.scrollcue{position:absolute; right:clamp(18px,4vw,54px); bottom:34px; z-index:3; display:flex; align-items:center; gap:10px; color:var(--muted)}
+.scrollcue i{display:block; width:1px; height:34px; background:var(--ink); animation:drop 1.9s ease-in-out infinite; transform-origin:top}
+@keyframes drop{0%{transform:scaleY(.2); opacity:.3}50%{transform:scaleY(1); opacity:1}100%{transform:scaleY(.2); opacity:.3}}
+
+/* ---------- ticker ---------- */
+.ticker{border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); background:var(--blue); color:#fff; overflow:hidden; padding:9px 0}
+.ticker-track{display:flex; gap:34px; width:max-content; animation:slide 26s linear infinite; font-family:var(--mono); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase}
+.ticker-track span{white-space:nowrap}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- chapters ---------- */
+section.chapter{padding:clamp(56px,9vw,128px) 0; border-bottom:1px solid var(--rule); position:relative}
+.chapter-head{display:grid; grid-template-columns:120px 1fr auto; gap:clamp(12px,3vw,40px); align-items:baseline; margin-bottom:clamp(28px,5vw,64px)}
+.chapter-num{font-family:var(--mono); font-size:12px; letter-spacing:.2em; color:var(--blue)}
+.chapter-title{font-size:clamp(30px,4.6vw,66px); font-weight:800; letter-spacing:-.035em; line-height:.94; text-transform:uppercase}
+.chapter-note{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-align:right; max-width:22ch}
+
+/* profile */
+.profile{display:grid; grid-template-columns:1.25fr .75fr; gap:clamp(24px,5vw,70px); align-items:start}
+.profile p.big{font-size:clamp(19px,2.5vw,34px); line-height:1.32; letter-spacing:-.015em}
+.profile p.big em{font-style:normal; color:var(--blue)}
+.profile .small{margin-top:clamp(18px,3vw,30px); display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; max-width:640px}
+.profile .small div{border-top:1px solid var(--ink); padding-top:9px}
+.profile .small dt{font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.profile .small dd{margin:5px 0 0; font-size:15px; font-weight:600}
+.portrait{position:relative}
+.portrait::before{content:""; position:absolute; inset:auto -14px -14px -14px; height:62%; background:var(--blue); z-index:0}
+.portrait img{position:relative; z-index:1; width:100%; aspect-ratio:4/5; object-fit:cover; filter:contrast(1.02)}
+.portrait figcaption{position:relative; z-index:2; margin-top:14px; display:flex; justify-content:space-between; gap:10px; color:var(--muted)}
+
+/* stack */
+.stack-list{border-top:1px solid var(--ink)}
+.stack-row{
+  display:grid; grid-template-columns:64px 1fr auto; gap:clamp(10px,3vw,34px); align-items:center;
+  padding:clamp(10px,1.6vw,18px) 0; border-bottom:1px solid var(--rule); position:relative;
+  transition:padding-left .4s cubic-bezier(.16,1,.3,1), color .3s;
+}
+.stack-row::before{content:""; position:absolute; inset:0; background:var(--blue); transform:scaleY(0); transform-origin:bottom; transition:transform .38s cubic-bezier(.16,1,.3,1); z-index:0}
+.stack-row:hover::before{transform:scaleY(1)}
+.stack-row:hover{color:#fff; padding-left:14px}
+.stack-row>*{position:relative; z-index:1}
+.stack-name{font-size:clamp(26px,4.6vw,62px); font-weight:800; letter-spacing:-.04em; text-transform:uppercase; line-height:1}
+.stack-idx,.stack-note{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.stack-row:hover .stack-idx,.stack-row:hover .stack-note{color:rgba(255,255,255,.85)}
+
+/* work */
+.work-list{border-top:1px solid var(--ink)}
+.work-row{
+  display:grid; grid-template-columns:56px 1fr auto 28px; gap:clamp(10px,2.4vw,30px); align-items:center;
+  padding:clamp(14px,2.2vw,26px) 0; border-bottom:1px solid var(--rule); position:relative;
+  transition:padding-left .4s cubic-bezier(.16,1,.3,1);
+}
+.work-row:hover{padding-left:16px}
+.work-idx{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.work-name{font-size:clamp(24px,4vw,54px); font-weight:800; letter-spacing:-.04em; line-height:1; text-transform:uppercase}
+.work-name small{display:block; margin-top:8px; font-family:var(--sans); font-weight:400; font-size:clamp(12.5px,1.15vw,15px); letter-spacing:0; line-height:1.45; text-transform:none; color:#2b2a27; max-width:60ch}
+.work-tags{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:right; max-width:20ch}
+.work-go{font-size:20px; color:var(--blue); transition:transform .35s}
+.work-row:hover .work-go{transform:translateX(6px)}
+.hovercard{
+  position:fixed; z-index:40; width:300px; pointer-events:none; opacity:0;
+  transform:translate(-50%,-50%) scale(.94); transition:opacity .3s, transform .3s;
+  border:1px solid var(--ink); background:var(--paper); padding:6px;
+}
+.hovercard.on{opacity:1; transform:translate(-50%,-50%) scale(1)}
+.hovercard img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top}
+
+/* numbers */
+.numbers{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(14px,2.4vw,34px)}
+.num{border-top:1px solid var(--ink); padding-top:14px}
+.num b{display:block; font-size:clamp(42px,7vw,104px); font-weight:800; letter-spacing:-.05em; line-height:.9; color:var(--blue)}
+.num span{display:block; margin-top:10px; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+
+/* experience */
+.exp-row{display:grid; grid-template-columns:150px 1fr 190px; gap:clamp(10px,2.6vw,34px); padding:clamp(16px,2.2vw,26px) 0; border-bottom:1px solid var(--rule); align-items:baseline}
+.exp-when{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--muted)}
+.exp-role{font-size:clamp(18px,2.2vw,28px); font-weight:800; letter-spacing:-.02em}
+.exp-role small{display:block; font-weight:400; font-size:14.5px; letter-spacing:0; margin-top:6px; color:#2b2a27; max-width:64ch}
+.exp-where{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; text-align:right; color:var(--muted)}
+
+/* contact */
+.contact{padding:clamp(64px,11vw,150px) 0 clamp(40px,6vw,70px); position:relative; overflow:hidden}
+.contact h2{font-size:clamp(44px,11vw,168px); font-weight:800; letter-spacing:-.05em; line-height:.86; text-transform:uppercase}
+.contact h2 em{font-style:normal; color:var(--blue)}
+.links{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,2.4vw,30px); margin-top:clamp(30px,5vw,64px); border-top:1px solid var(--ink); padding-top:16px}
+.link-col dt{font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.link-col dd{margin:8px 0 0; font-size:clamp(14px,1.35vw,19px); font-weight:600; word-break:break-word}
+.link-col a{border-bottom:1px solid var(--ink); padding-bottom:2px; transition:color .25s, border-color .25s}
+.link-col a:hover{color:var(--blue); border-color:var(--blue)}
+footer{border-top:1px solid var(--rule); padding:20px 0 30px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; color:var(--muted); font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0; transform:translateY(24px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1; transform:none}
+
+/* cursor */
+.cursor{position:fixed; z-index:70; width:10px; height:10px; border-radius:50%; background:var(--blue); pointer-events:none; transform:translate(-50%,-50%); transition:width .25s, height .25s, opacity .3s; mix-blend-mode:normal}
+.cursor.big{width:52px; height:52px; background:rgba(27,27,255,.12); border:1px solid var(--blue)}
+
+@media (max-width:900px){
+  .topbar nav{display:none}
+  .profile{grid-template-columns:1fr}
+  .portrait{max-width:440px}
+  .numbers{grid-template-columns:1fr 1fr}
+  .exp-row{grid-template-columns:1fr; gap:6px}
+  .exp-where{text-align:left}
+  .links{grid-template-columns:1fr 1fr}
+  .chapter-head{grid-template-columns:1fr auto; gap:8px 14px}
+  .chapter-num{grid-column:1/-1}
+  .work-tags{display:none}
+  .work-row{grid-template-columns:38px 1fr 20px}
+  .hovercard{display:none}
+  .cursor{display:none}
+  .hero{padding-top:96px}
+  .scrollcue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1; transform:none}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">ISLAM NASEF</div>
+  <nav class="mono">
+    <a href="#profile">Profile</a>
+    <a href="#stack">Stack</a>
+    <a href="#work">Work</a>
+    <a href="#exp">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="clock mono"><span class="live"></span><span id="clock">CAIRO 00:00</span></div>
+</div>
+
+<header class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-inner wrap">
+    <div class="hero-kicker mono">
+      <span>Full-stack developer — Cairo, Egypt</span>
+      <span>Portfolio / 2026 — index 001</span>
+    </div>
+    <h1 class="hero-title">
+      <span><span class="plate" data-split>Islam</span></span>
+      <span class="line2"><span class="plate" data-split>Nasef</span></span>
+    </h1>
+    <div class="hero-meta">
+      <p class="hero-lede">I build the part of the product that has to hold: <b>the data, the money, the API every app depends on.</b> Laravel, PHP, Vue.js, MySQL — seven years, seven shipped products.</p>
+      <div class="hero-pills mono">
+        <a class="pill solid" href="#work">See the work</a>
+        <a class="pill" href="#contact">Hire me</a>
+        <a class="pill" href="https://github.com/islamnasf" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue mono"><span>Scroll</span><i></i></div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Systems that hold</span><span>·</span><span>APIs that scale</span><span>·</span><span>Payments that reconcile</span><span>·</span><span>Dashboards people open every morning</span><span>·</span><span>Laravel / PHP / Vue.js / MySQL</span><span>·</span>
+    <span>Systems that hold</span><span>·</span><span>APIs that scale</span><span>·</span><span>Payments that reconcile</span><span>·</span><span>Dashboards people open every morning</span><span>·</span><span>Laravel / PHP / Vue.js / MySQL</span><span>·</span>
+  </div>
+</div>
+
+<section class="chapter" id="profile">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">01 / Profile</div>
+      <h2 class="chapter-title rv">Who's building it</h2>
+      <div class="chapter-note">Backend-first, product-minded</div>
+    </div>
+    <div class="profile">
+      <div>
+        <p class="big rv">Seven years writing the layer nobody sees until it breaks. Multi-vendor marketplaces, booking engines, payment flows and the <em>single API layer</em> three mobile apps run on — from database design to a dashboard the team opens every morning.</p>
+        <p class="big rv" style="margin-top:clamp(16px,2.6vw,28px); font-size:clamp(16px,1.7vw,23px); color:#2b2a27">I led six developers on a course platform, ran a transport product end to end, and I still prefer reading a slow query plan to reading a slide about one.</p>
+        <dl class="small rv">
+          <div><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
+          <div><dt>Experience</dt><dd>7+ years</dd></div>
+          <div><dt>Core stack</dt><dd>Laravel · PHP · Vue.js · MySQL</dd></div>
+          <div><dt>Now</dt><dd>Full-Stack Developer at JMSKEF</dd></div>
+        </dl>
+      </div>
+      <figure class="portrait rv">
+        <img src="photo.jpg" alt="Islam Nasef" width="760" height="950">
+        <figcaption class="mono"><span>Islam Nasef</span><span>Cairo / 2026</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="stack">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">02 / Stack</div>
+      <h2 class="chapter-title rv">What I ship with</h2>
+      <div class="chapter-note">Daily drivers, not a logo wall</div>
+    </div>
+    <div class="stack-list rv">
+      <div class="stack-row"><div class="stack-idx">01</div><div class="stack-name">Laravel</div><div class="stack-note">Queues · Policies · Sanctum</div></div>
+      <div class="stack-row"><div class="stack-idx">02</div><div class="stack-name">PHP 8</div><div class="stack-note">Domain logic · Payments</div></div>
+      <div class="stack-row"><div class="stack-idx">03</div><div class="stack-name">Vue.js</div><div class="stack-note">Dashboards · SPA admin</div></div>
+      <div class="stack-row"><div class="stack-idx">04</div><div class="stack-name">MySQL</div><div class="stack-note">Schema design · Query tuning</div></div>
+      <div class="stack-row"><div class="stack-idx">05</div><div class="stack-name">REST APIs</div><div class="stack-note">Versioned · Documented · Mobile-first</div></div>
+      <div class="stack-row"><div class="stack-idx">06</div><div class="stack-name">Redis</div><div class="stack-note">Cache · Sessions · Rate limits</div></div>
+      <div class="stack-row"><div class="stack-idx">07</div><div class="stack-name">Integrations</div><div class="stack-note">My Fatoorah · Payments · SMS · Maps</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="work">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">03 / Work</div>
+      <h2 class="chapter-title rv">Seven products, real users</h2>
+      <div class="chapter-note">2023 — 2026</div>
+    </div>
+    <div class="work-list">
+      <a class="work-row rv" href="https://huopsapp.it" target="_blank" rel="noopener" data-img="shot-huops.jpg">
+        <div class="work-idx">01</div>
+        <div class="work-name">HUOPS<small>Multi-vendor marketplace: a dashboard per vendor, one API layer serving three mobile apps, payments and order flows that survive real traffic.</small></div>
+        <div class="work-tags">Laravel · REST · Payments</div>
+        <div class="work-go">↗</div>
+      </a>
+      <a class="work-row rv" href="https://smartstudent.live" target="_blank" rel="noopener" data-img="shot-smart.jpg">
+        <div class="work-idx">02</div>
+        <div class="work-name">SMART-STUDENT<small>Recorded courses, notes commerce with delegate delivery, per-teacher accounting and My Fatoorah payments. I built the entire backend and led six developers.</small></div>
+        <div class="work-tags">Laravel · Livewire · My Fatoorah</div>
+        <div class="work-go">↗</div>
+      </a>
+      <a class="work-row rv" href="https://multiurun.com" target="_blank" rel="noopener" data-img="shot-multiurun.jpg">
+        <div class="work-idx">03</div>
+        <div class="work-name">MULTIURUN<small>Company platform and the ALAMIR NEWS portal with its publishing back office: models, REST APIs, site and dashboard.</small></div>
+        <div class="work-tags">Laravel · REST · Admin</div>
+        <div class="work-go">↗</div>
+      </a>
+      <a class="work-row rv" href="https://manara-hotel.onrender.com" target="_blank" rel="noopener" data-img="shot-manara.jpg">
+        <div class="work-idx">04</div>
+        <div class="work-name">MANARA<small>Hotel booking platform: rooms, availability, reservations and the admin side that runs the property day to day.</small></div>
+        <div class="work-tags">Laravel · Booking · MySQL</div>
+        <div class="work-go">↗</div>
+      </a>
+      <a class="work-row rv" href="https://bunyan-platform.onrender.com" target="_blank" rel="noopener" data-img="shot-bunyan.jpg">
+        <div class="work-idx">05</div>
+        <div class="work-name">BUNYAN<small>Multi-tenant services platform: many providers, many regions, one codebase — tenant isolation from the database up.</small></div>
+        <div class="work-tags">Laravel · Multi-tenant · REST</div>
+        <div class="work-go">↗</div>
+      </a>
+      <a class="work-row rv" href="https://cadence-booking.onrender.com" target="_blank" rel="noopener" data-img="shot-cadence.jpg">
+        <div class="work-idx">06</div>
+        <div class="work-name">CADENCE<small>Appointment booking with real-time availability, reminders and a calendar that never double-books.</small></div>
+        <div class="work-tags">Laravel · Booking · Queues</div>
+        <div class="work-go">↗</div>
+      </a>
+      <div class="work-row rv" style="cursor:default">
+        <div class="work-idx">07</div>
+        <div class="work-name">GADO STORE<small>E-commerce back office: catalog, stock, orders and the reporting a shop owner actually checks.</small></div>
+        <div class="work-tags">Laravel · MySQL · Admin</div>
+        <div class="work-go" style="color:var(--muted)">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">04 / Numbers</div>
+      <h2 class="chapter-title rv">The short version</h2>
+      <div class="chapter-note">Counted, not claimed</div>
+    </div>
+    <div class="numbers">
+      <div class="num rv"><b data-count="7">0</b><span>Years shipping</span></div>
+      <div class="num rv"><b data-count="7">0</b><span>Products live</span></div>
+      <div class="num rv"><b data-count="3">0</b><span>Apps on my APIs</span></div>
+      <div class="num rv"><b data-count="6">0</b><span>Developers led</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="exp">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">05 / Experience</div>
+      <h2 class="chapter-title rv">Where I built it</h2>
+      <div class="chapter-note">2020 — 2026</div>
+    </div>
+    <div class="exp-row rv">
+      <div class="exp-when">2024 — 2026</div>
+      <div class="exp-role">Full-Stack Developer<small>JMSKEF — backend and APIs for HUOPS and a multi-region services platform.</small></div>
+      <div class="exp-where">Egypt</div>
+    </div>
+    <div class="exp-row rv">
+      <div class="exp-when">2023 — 2024</div>
+      <div class="exp-role">Team Leader<small>Coding-Site — led six developers; built the whole SMART-STUDENT backend, plus GADO-EG and a cold-storage app.</small></div>
+      <div class="exp-where">Egypt</div>
+    </div>
+    <div class="exp-row rv">
+      <div class="exp-when">2023 — 2026</div>
+      <div class="exp-role">Full-Stack Developer<small>Multiurun — company platform and the ALAMIR NEWS portal with its publishing back office.</small></div>
+      <div class="exp-where">Egypt</div>
+    </div>
+    <div class="exp-row rv">
+      <div class="exp-when">2023 — 2026</div>
+      <div class="exp-role">Technical Manager<small>Taxi Aljawab — intercity transport app with a passenger manifest per trip, dashboard and driver/client apps.</small></div>
+      <div class="exp-where">Madinah, Saudi Arabia</div>
+    </div>
+    <div class="exp-row rv">
+      <div class="exp-when">2020 — 2023</div>
+      <div class="exp-role">Full-Stack Developer<small>Alalmiy-Alhura — client projects: REST APIs, dashboards, a two-app ordering system with JWT auth.</small></div>
+      <div class="exp-where">Egypt</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Let's build<br>something <em>that holds.</em></h2>
+    <div class="links rv">
+      <dl class="link-col"><dt>WhatsApp</dt><dd><a href="https://wa.me/201225933893" target="_blank" rel="noopener">+20 122 593 3893</a></dd></dl>
+      <dl class="link-col"><dt>Email</dt><dd><a href="mailto:Islamnasf19@gmail.com">Islamnasf19@gmail.com</a></dd></dl>
+      <dl class="link-col"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/islam-nasf-a65536272" target="_blank" rel="noopener">in/islam-nasf</a></dd></dl>
+      <dl class="link-col"><dt>GitHub</dt><dd><a href="https://github.com/islamnasf" target="_blank" rel="noopener">github.com/islamnasf</a></dd></dl>
+    </div>
+    <footer>
+      <span>© 2026 Islam Nasef — built in Cairo</span>
+      <span>One rule: if it doesn't hold, it doesn't ship.</span>
+    </footer>
+  </div>
+</section>
+
+<div class="cursor" id="cursor"></div>
+<div class="hovercard" id="hovercard"><img alt=""></div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- live Cairo clock ---- */
+  var clock = document.getElementById('clock');
+  function tick(){
+    try{
+      var s = new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'});
+      clock.textContent = 'CAIRO ' + s;
+    }catch(e){}
+  }
+  tick(); setInterval(tick, 15000);
+
+  /* ---- hero letter reveal ---- */
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var txt = el.textContent.trim();
+    el.textContent = '';
+    txt.split('').forEach(function(ch, i){
+      var s = document.createElement('span');
+      s.textContent = ch;
+      s.style.display = 'inline-block';
+      s.style.transform = 'translateY(115%) rotate(6deg)';
+      s.style.opacity = '0';
+      s.style.transition = 'transform .95s cubic-bezier(.16,1,.3,1) ' + (i*0.045+0.15) + 's, opacity .7s ease ' + (i*0.045+0.15) + 's';
+      el.appendChild(s);
+    });
+  });
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.querySelectorAll('[data-split] span').forEach(function(s){
+        s.style.transform = 'none'; s.style.opacity = '1';
+      });
+    });
+  });
+
+  /* ---- the rule: one binary field, drawn on canvas ---- */
+  var cv = document.getElementById('field'), ctx = cv.getContext('2d');
+  var W=0,H=0,cell=0,cols=0,rows=0,DPR=Math.min(2, window.devicePixelRatio||1);
+  var scrollYv = 0, dir = 1, ripple = null, mx = -999, my = -999;
+
+  function size(){
+    var host = cv.parentElement;
+    W = host.clientWidth; H = host.clientHeight;
+    cv.width = W*DPR; cv.height = H*DPR;
+    cv.style.width = W+'px'; cv.style.height = H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    cell = W < 760 ? 30 : 24;
+    cols = Math.ceil(W/cell)+1; rows = Math.ceil(H/cell)+1;
+  }
+  size();
+  addEventListener('resize', size);
+
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.font = (cell*0.62|0) + 'px "JetBrains Mono", monospace';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    var sy = scrollYv*0.0016;
+    for(var y=0;y<rows;y++){
+      for(var x=0;x<cols;x++){
+        /* one rule: value = sign(sin(a) * cos(b) + scroll) */
+        var a = x*0.34 + t*0.00035;
+        var b = y*0.42 - t*0.00022 + sy;
+        var v = Math.sin(a)*Math.cos(b) + sy*0.6;
+        var bit = v > 0 ? 1 : 0;
+        if(ripple){
+          var d = Math.hypot(x*cell-ripple.x, y*cell-ripple.y);
+          if(d < ripple.r && d > ripple.r-90){ bit = 1-bit; }
+        }
+        var px = x*cell, py = y*cell;
+        if(bit){
+          ctx.fillStyle = 'rgba(27,27,255,0.92)';
+          ctx.fillRect(px, py, cell*0.92, cell*0.92);
+          ctx.fillStyle = 'rgba(255,255,255,0.95)';
+          ctx.fillText('>', px+cell*0.46, py+cell*0.48);
+        } else {
+          ctx.fillStyle = 'rgba(27,27,255,0.42)';
+          ctx.fillText('<', px+cell*0.46, py+cell*0.48);
+        }
+      }
+    }
+  }
+
+  var last = 0, running = true;
+  function loop(t){
+    if(!running) return;
+    requestAnimationFrame(loop);
+    if(t - last < 33) return;
+    last = t;
+    draw(t);
+    if(ripple){
+      ripple.r += 26;
+      if(ripple.r > Math.max(W,H)*1.1) ripple = null;
+    }
+  }
+  if(!reduce) requestAnimationFrame(loop); else draw(0);
+
+  addEventListener('scroll', function(){
+    var y = scrollY;
+    dir = y > scrollYv ? 1 : -1;
+    scrollYv = y;
+  }, {passive:true});
+
+  addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; }, {passive:true});
+  addEventListener('pointerdown', function(e){
+    if(e.target.closest('a,button')) return;
+    var r = cv.getBoundingClientRect();
+    if(e.clientY > r.bottom) return;
+    ripple = {x:e.clientX - r.left, y:e.clientY - r.top, r:0};
+  }, {passive:true});
+
+  /* ---- reveal on scroll ---- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* ---- counters ---- */
+  var counted = new WeakSet();
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting || counted.has(e.target)) return;
+      counted.add(e.target);
+      var target = +e.target.dataset.count, start = performance.now();
+      (function step(now){
+        var p = Math.min(1,(now-start)/900);
+        e.target.textContent = Math.round(target * (1-Math.pow(1-p,3))) + (p===1?'':'');
+        if(p<1) requestAnimationFrame(step);
+      })(start);
+      io2.unobserve(e.target);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){ io2.observe(el); });
+
+  /* ---- work hover card ---- */
+  var card = document.getElementById('hovercard'), cardImg = card.querySelector('img');
+  document.querySelectorAll('.work-row[data-img]').forEach(function(row){
+    row.addEventListener('mouseenter', function(){
+      cardImg.src = row.dataset.img;
+      card.classList.add('on');
+    });
+    row.addEventListener('mouseleave', function(){ card.classList.remove('on'); });
+    row.addEventListener('mousemove', function(e){
+      card.style.left = e.clientX + 'px';
+      card.style.top = e.clientY + 'px';
+    });
+  });
+
+  /* ---- cursor ---- */
+  var cur = document.getElementById('cursor');
+  if(matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove', function(e){
+      cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px';
+      var hot = e.target.closest('a,button,.stack-row,.work-row');
+      cur.classList.toggle('big', !!hot);
+    }, {passive:true});
+  } else { cur.style.display='none'; }
+
+  document.addEventListener('visibilitychange', function(){
+    running = !document.hidden;
+    if(running && !reduce) requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
