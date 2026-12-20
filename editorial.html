@@ -7,7 +7,7 @@
 <meta name="description" content="Islam Nasef — full-stack developer. Laravel, PHP, Vue.js, MySQL. Marketplaces, booking engines, payments and APIs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Inter:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f4f1ea; --ink:#141310; --soft:#6b665c; --rule:#d9d3c7; --accent:#7a4b2a}
 *{box-sizing:border-box}
@@ -76,75 +76,87 @@ footer{border-top:1px solid var(--rule); padding:24px 0 40px; font-size:11px; le
   .top nav{display:none}
 }
 @media (prefers-reduced-motion:reduce){.reveal,.proj{opacity:1; transform:none}}
+
+/* ---------- arabic / rtl ---------- */
+.langbtn{font:inherit; font-size:12px; letter-spacing:.06em; background:none; color:inherit; border:1px solid currentColor;
+  border-radius:999px; padding:6px 13px; cursor:pointer; opacity:.75; margin-inline-start:14px}
+.langbtn:hover{opacity:1}
+html[dir='rtl'] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,-apple-system,sans-serif}
+html[lang='ar'] h1,html[lang='ar'] h2,html[lang='ar'] h3,html[lang='ar'] h4{font-family:'IBM Plex Sans Arabic','Inter',sans-serif;
+  letter-spacing:0!important; line-height:1.32; font-style:normal}
+html[lang='ar'] em,html[lang='ar'] .mono,html[lang='ar'] .eyebrow,html[lang='ar'] .tag,html[lang='ar'] .chapter-note{letter-spacing:0}
+html[lang='ar'] .mono{font-family:'IBM Plex Sans Arabic',ui-monospace,monospace}
+html[dir='rtl'] .exp-row .when{text-align:left}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <b>Islam Nasef</b>
-  <nav><a href="#work">Work</a><a href="#stack">Stack</a><a href="#exp">Experience</a><a href="#contact">Contact</a><a href="./">Cinematic version</a></nav>
+  <nav><a href="#work" data-ar="العمل">Work</a><a href="#stack" data-ar="التقنيات">Stack</a><a href="#exp" data-ar="الخبرة">Experience</a><a href="#contact" data-ar="تواصل">Contact</a><a href="./" data-ar="النسخة السينمائية">Cinematic version</a></nav>
+  <button id="lang" class="langbtn" type="button">العربية</button>
 </div></header>
 
 <div class="wrap hero">
   <div class="hero-grid">
     <div>
-      <p class="eyebrow">Full-Stack Developer — Cairo, Egypt</p>
-      <h1 style="margin-top:18px">Systems that<br><em>hold.</em></h1>
-      <p class="lede">Seven years building the part of the product that cannot break: the data, the money, the API every app depends on. Laravel, PHP, Vue.js, MySQL.</p>
+      <p class="eyebrow" data-ar="مطور ويب متكامل — القاهرة، مصر">Full-Stack Developer — Cairo, Egypt</p>
+      <h1 style="margin-top:18px" data-ar="أنظمة<br><em>تصمد.</em>">Systems that<br><em>hold.</em></h1>
+      <p class="lede" data-ar="سبع سنوات في بناء الجزء اللي مينفعش يغلط: البيانات، الفلوس، والـAPI اللي كل تطبيق متعتمد عليه. Laravel، PHP، Vue.js، MySQL.">Seven years building the part of the product that cannot break: the data, the money, the API every app depends on. Laravel, PHP, Vue.js, MySQL.</p>
     </div>
     <figure class="portrait reveal">
       <img src="photo.jpg" alt="Islam Nasef" width="760" height="950">
-      <figcaption>Islam Nasef — Cairo, 2026</figcaption>
+      <figcaption data-ar="إسلام ناصف — القاهرة، 2026">Islam Nasef — Cairo, 2026</figcaption>
     </figure>
   </div>
   <div class="meta-strip reveal">
-    <div>Based in<b>Cairo, Egypt</b></div>
-    <div>Experience<b>7+ years</b></div>
-    <div>Core stack<b>Laravel · PHP · Vue.js</b></div>
-    <div>Currently<b>Full-Stack Developer, JMSKEF</b></div>
-    <div>Focus<b>Marketplaces · bookings · payments</b></div>
+    <div data-ar="مقيم في">Based in<b data-ar="القاهرة، مصر">Cairo, Egypt</b></div>
+    <div data-ar="الخبرة">Experience<b data-ar="أكثر من 7 سنوات">7+ years</b></div>
+    <div data-ar="التقنيات الأساسية">Core stack<b>Laravel · PHP · Vue.js</b></div>
+    <div data-ar="حاليًا">Currently<b data-ar="مطور متكامل في JMSKEF">Full-Stack Developer, JMSKEF</b></div>
+    <div data-ar="التركيز">Focus<b data-ar="متاجر متعددة · حجوزات · مدفوعات">Marketplaces · bookings · payments</b></div>
   </div>
 </div>
 
 <section id="work"><div class="wrap">
-  <div class="sec-head reveal"><h2>Selected work</h2><span class="eyebrow">Seven products</span></div>
+  <div class="sec-head reveal"><h2 data-ar="أعمال مختارة">Selected work</h2><span class="eyebrow" data-ar="سبعة منتجات">Seven products</span></div>
 
-  <article class="proj"><div class="n">01</div><div><h3>HUOPS</h3><p>Multi-vendor marketplace: a dashboard per vendor, one API layer serving three mobile apps, payments and order flows that survive real traffic.</p><div class="tags">Laravel · MySQL · REST · Payments</div><a class="go" href="https://huopsapp.it" target="_blank" rel="noopener">Live site</a></div><div class="thumb"><img src="shot-huops.jpg" alt="HUOPS"></div></article>
+  <article class="proj"><div class="n">01</div><div><h3>HUOPS</h3><p data-ar="متجر متعدد البائعين: لوحة تحكم لكل بائع، طبقة API واحدة تخدم ثلاثة تطبيقات موبايل، ومدفوعات ومسارات طلبات بتستحمل الترافيك الحقيقي.">Multi-vendor marketplace: a dashboard per vendor, one API layer serving three mobile apps, payments and order flows that survive real traffic.</p><div class="tags">Laravel · MySQL · REST · Payments</div><a class="go" href="https://huopsapp.it" target="_blank" rel="noopener" data-ar="الموقع المباشر">Live site</a></div><div class="thumb"><img src="shot-huops.jpg" alt="HUOPS"></div></article>
 
-  <article class="proj"><div class="n">02</div><div><h3>SMART-STUDENT</h3><p>Recorded courses, notes commerce with delegate delivery, per-teacher accounting and My Fatoorah payments. Entire backend, six developers led.</p><div class="tags">Laravel · Livewire · My Fatoorah</div><a class="go" href="https://smartstudent.live" target="_blank" rel="noopener">Live site</a></div><div class="thumb"><img src="shot-smart.jpg" alt="SMART-STUDENT"></div></article>
+  <article class="proj"><div class="n">02</div><div><h3>SMART-STUDENT</h3><p data-ar="كورسات مسجلة، بيع ملازم مع توصيل بالمندوب، حساب مستقل لكل مدرس ومدفوعات My Fatoorah. الباك إند بالكامل، وقدت ستة مطورين.">Recorded courses, notes commerce with delegate delivery, per-teacher accounting and My Fatoorah payments. Entire backend, six developers led.</p><div class="tags">Laravel · Livewire · My Fatoorah</div><a class="go" href="https://smartstudent.live" target="_blank" rel="noopener" data-ar="الموقع المباشر">Live site</a></div><div class="thumb"><img src="shot-smart.jpg" alt="SMART-STUDENT"></div></article>
 
-  <article class="proj"><div class="n">03</div><div><h3>MULTIURUN</h3><p>Company platform and the ALAMIR NEWS portal with its publishing back office: models, REST APIs, site and dashboard.</p><div class="tags">Laravel · REST · Admin</div><a class="go" href="https://multiurun.com" target="_blank" rel="noopener">Live site</a></div><div class="thumb"><img src="shot-multiurun.jpg" alt="MULTIURUN"></div></article>
+  <article class="proj"><div class="n">03</div><div><h3>MULTIURUN</h3><p data-ar="منصة الشركة وبوابة ALAMIR NEWS مع لوحة النشر: الموديلات، REST APIs، الموقع واللوحة.">Company platform and the ALAMIR NEWS portal with its publishing back office: models, REST APIs, site and dashboard.</p><div class="tags">Laravel · REST · Admin</div><a class="go" href="https://multiurun.com" target="_blank" rel="noopener" data-ar="الموقع المباشر">Live site</a></div><div class="thumb"><img src="shot-multiurun.jpg" alt="MULTIURUN"></div></article>
 
-  <article class="proj"><div class="n">04</div><div><h3>MANARA</h3><p>Hotel booking platform: rooms, availability, reservations and the admin side that runs the property day to day.</p><div class="tags">Laravel · Booking · MySQL</div><a class="go" href="https://manara-hotel.onrender.com" target="_blank" rel="noopener">Live demo</a></div><div class="thumb"><img src="shot-manara.jpg" alt="MANARA"></div></article>
+  <article class="proj"><div class="n">04</div><div><h3>MANARA</h3><p data-ar="منصة حجز فندقي: الغرف، الإتاحة، الحجوزات، والجزء الإداري اللي بيدير الفندق يوم بيوم.">Hotel booking platform: rooms, availability, reservations and the admin side that runs the property day to day.</p><div class="tags">Laravel · Booking · MySQL</div><a class="go" href="https://manara-hotel.onrender.com" target="_blank" rel="noopener" data-ar="نسخة تجريبية">Live demo</a></div><div class="thumb"><img src="shot-manara.jpg" alt="MANARA"></div></article>
 
-  <article class="proj"><div class="n">05</div><div><h3>BUNYAN</h3><p>Multi-tenant services platform: many providers, many regions, one codebase — tenant isolation from the database up.</p><div class="tags">Laravel · Multi-tenant · REST</div><a class="go" href="https://bunyan-platform.onrender.com" target="_blank" rel="noopener">Live demo</a></div><div class="thumb"><img src="shot-bunyan.jpg" alt="BUNYAN"></div></article>
+  <article class="proj"><div class="n">05</div><div><h3>BUNYAN</h3><p data-ar="منصة خدمات متعددة المستأجرين: مزودون كتير، مناطق كتير، كود واحد — عزل كامل من قاعدة البيانات لفوق.">Multi-tenant services platform: many providers, many regions, one codebase — tenant isolation from the database up.</p><div class="tags">Laravel · Multi-tenant · REST</div><a class="go" href="https://bunyan-platform.onrender.com" target="_blank" rel="noopener" data-ar="نسخة تجريبية">Live demo</a></div><div class="thumb"><img src="shot-bunyan.jpg" alt="BUNYAN"></div></article>
 
-  <article class="proj"><div class="n">06</div><div><h3>CADENCE</h3><p>Appointment booking with real-time availability, reminders and a calendar that never double-books.</p><div class="tags">Laravel · Booking · Queues</div><a class="go" href="https://cadence-booking.onrender.com" target="_blank" rel="noopener">Live demo</a></div><div class="thumb"><img src="shot-cadence.jpg" alt="CADENCE"></div></article>
+  <article class="proj"><div class="n">06</div><div><h3>CADENCE</h3><p data-ar="حجز مواعيد بإتاحة لحظية، تنبيهات، وتقويم مابيحجزش نفس الميعاد مرتين.">Appointment booking with real-time availability, reminders and a calendar that never double-books.</p><div class="tags">Laravel · Booking · Queues</div><a class="go" href="https://cadence-booking.onrender.com" target="_blank" rel="noopener" data-ar="نسخة تجريبية">Live demo</a></div><div class="thumb"><img src="shot-cadence.jpg" alt="CADENCE"></div></article>
 
-  <article class="proj"><div class="n">07</div><div><h3>GADO STORE</h3><p>E-commerce back office: catalog, stock, orders and the reporting a shop owner actually checks.</p><div class="tags">Laravel · MySQL · Admin</div><span class="eyebrow">Internal build</span></div><div class="thumb"><img src="shot-gado.jpg" alt="GADO STORE"></div></article>
+  <article class="proj"><div class="n">07</div><div><h3>GADO STORE</h3><p data-ar="لوحة إدارة متجر إلكتروني: الكتالوج، المخزون، الطلبات، والتقارير اللي صاحب المتجر فعلًا بيتابعها.">E-commerce back office: catalog, stock, orders and the reporting a shop owner actually checks.</p><div class="tags">Laravel · MySQL · Admin</div><span class="eyebrow" data-ar="بناء داخلي">Internal build</span></div><div class="thumb"><img src="shot-gado.jpg" alt="GADO STORE"></div></article>
 </div></section>
 
 <section id="stack"><div class="wrap">
-  <div class="sec-head reveal"><h2>Stack</h2><span class="eyebrow">What I reach for</span></div>
+  <div class="sec-head reveal"><h2 data-ar="التقنيات">Stack</h2><span class="eyebrow" data-ar="اللي بشتغل بيه فعلًا">What I reach for</span></div>
   <div class="stack-grid reveal">
-    <div><h3>Backend</h3><ul><li>PHP</li><li>Laravel</li><li>Livewire</li><li>REST APIs</li><li>JWT</li><li>Queues</li></ul></div>
-    <div><h3>Front-end</h3><ul><li>Vue.js</li><li>JavaScript</li><li>Tailwind</li><li>Alpine</li><li>Vite</li></ul></div>
-    <div><h3>Data</h3><ul><li>MySQL</li><li>Schema design</li><li>Query tuning</li><li>Redis</li></ul></div>
-    <div><h3>Tools</h3><ul><li>My Fatoorah</li><li>WhatsApp API</li><li>Google Maps</li><li>Git</li><li>n8n</li></ul></div>
+    <div><h3 data-ar="الباك إند">Backend</h3><ul><li>PHP</li><li>Laravel</li><li>Livewire</li><li>REST APIs</li><li>JWT</li><li>Queues</li></ul></div>
+    <div><h3 data-ar="الواجهة">Front-end</h3><ul><li>Vue.js</li><li>JavaScript</li><li>Tailwind</li><li>Alpine</li><li>Vite</li></ul></div>
+    <div><h3 data-ar="البيانات">Data</h3><ul><li>MySQL</li><li data-ar="تصميم قواعد البيانات">Schema design</li><li data-ar="تحسين الاستعلامات">Query tuning</li><li>Redis</li></ul></div>
+    <div><h3 data-ar="أدوات">Tools</h3><ul><li>My Fatoorah</li><li>WhatsApp API</li><li>Google Maps</li><li>Git</li><li>n8n</li></ul></div>
   </div>
 </div></section>
 
 <section id="exp"><div class="wrap">
-  <div class="sec-head reveal"><h2>Experience</h2><span class="eyebrow">2020 — now</span></div>
-  <div class="exp-row reveal"><div class="role">Full-Stack Developer</div><div><h3>JMSKEF</h3><p>Backend and APIs for HUOPS and a multi-region services platform.</p></div><div class="when">2024 — 2026</div></div>
-  <div class="exp-row reveal"><div class="role">Team Leader</div><div><h3>Coding-Site</h3><p>Led six developers; built the whole SMART-STUDENT backend, GADO-EG and a cold-storage app.</p></div><div class="when">2023 — 2024</div></div>
-  <div class="exp-row reveal"><div class="role">Full-Stack Developer</div><div><h3>Multiurun</h3><p>Company platform and the ALAMIR NEWS portal with its publishing back office.</p></div><div class="when">2023 — 2026</div></div>
-  <div class="exp-row reveal"><div class="role">Technical Manager</div><div><h3>Taxi Aljawab</h3><p>Intercity transport app with a passenger manifest per trip, dashboard and driver/client apps. Madinah.</p></div><div class="when">2023 — 2026</div></div>
-  <div class="exp-row reveal"><div class="role">Full-Stack Developer</div><div><h3>Alalmiy-Alhura</h3><p>Client projects: REST APIs, dashboards, a two-app ordering system with JWT auth.</p></div><div class="when">2020 — 2023</div></div>
+  <div class="sec-head reveal"><h2 data-ar="الخبرة">Experience</h2><span class="eyebrow" data-ar="2020 — الآن">2020 — now</span></div>
+  <div class="exp-row reveal"><div class="role" data-ar="مطور متكامل">Full-Stack Developer</div><div><h3>JMSKEF</h3><p data-ar="الباك إند والـAPIs لمشروع HUOPS ومنصة خدمات متعددة المناطق.">Backend and APIs for HUOPS and a multi-region services platform.</p></div><div class="when">2024 — 2026</div></div>
+  <div class="exp-row reveal"><div class="role" data-ar="قائد فريق">Team Leader</div><div><h3>Coding-Site</h3><p data-ar="قدت ستة مطورين؛ بنيت باك إند SMART-STUDENT بالكامل، وGADO-EG، وتطبيق تخزين مبرد.">Led six developers; built the whole SMART-STUDENT backend, GADO-EG and a cold-storage app.</p></div><div class="when">2023 — 2024</div></div>
+  <div class="exp-row reveal"><div class="role" data-ar="مطور متكامل">Full-Stack Developer</div><div><h3>Multiurun</h3><p data-ar="منصة الشركة وبوابة ALAMIR NEWS مع لوحة النشر.">Company platform and the ALAMIR NEWS portal with its publishing back office.</p></div><div class="when">2023 — 2026</div></div>
+  <div class="exp-row reveal"><div class="role" data-ar="مدير تقني">Technical Manager</div><div><h3>Taxi Aljawab</h3><p data-ar="تطبيق نقل بين المدن بكشف ركاب لكل رحلة، لوحة تحكم، وتطبيقات للسائق والعميل. المدينة المنورة.">Intercity transport app with a passenger manifest per trip, dashboard and driver/client apps. Madinah.</p></div><div class="when">2023 — 2026</div></div>
+  <div class="exp-row reveal"><div class="role" data-ar="مطور متكامل">Full-Stack Developer</div><div><h3>Alalmiy-Alhura</h3><p data-ar="مشاريع عملاء: REST APIs، لوحات تحكم، ونظام طلبات بتطبيقين مع توثيق JWT.">Client projects: REST APIs, dashboards, a two-app ordering system with JWT auth.</p></div><div class="when">2020 — 2023</div></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <p class="eyebrow reveal">Contact</p>
-  <h2 class="reveal" style="margin-top:20px">Let's build something<br><em>that holds.</em></h2>
+  <p class="eyebrow reveal" data-ar="تواصل">Contact</p>
+  <h2 class="reveal" style="margin-top:20px" data-ar="نبني معًا شيئًا<br><em>يصمد.</em>">Let's build something<br><em>that holds.</em></h2>
   <div class="links reveal">
     <a href="https://wa.me/201225933893" target="_blank" rel="noopener">WhatsApp</a>
     <a href="mailto:Islamnasf19@gmail.com">Islamnasf19@gmail.com</a>
@@ -153,7 +165,7 @@ footer{border-top:1px solid var(--rule); padding:24px 0 40px; font-size:11px; le
   </div>
 </div></section>
 
-<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px"><span>© <span id="yr">2026</span> Islam Nasef</span><span>Cairo, Egypt</span></div></footer>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px"><span>© <span id="yr">2026</span> Islam Nasef</span><span data-ar="القاهرة، مصر">Cairo, Egypt</span></div></footer>
 
 <script>
 (function(){
@@ -162,6 +174,28 @@ footer{border-top:1px solid var(--rule); padding:24px 0 40px; font-size:11px; le
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   },{threshold:.16});
   document.querySelectorAll('.reveal, .proj').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  nodes.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
+  function applyLang(lang){
+    var ar = lang === 'ar';
+    doc.setAttribute('lang', ar ? 'ar' : 'en');
+    doc.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    nodes.forEach(function(el){ el.innerHTML = ar ? el.getAttribute('data-ar') : el.getAttribute('data-en'); });
+    var b = document.getElementById('lang');
+    if (b) b.textContent = ar ? 'EN' : '\u0627\u0644\u0639\u0631\u0628\u064a\u0629';
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+  var saved = 'en';
+  try { saved = localStorage.getItem('lang') || 'en'; } catch(e) {}
+  applyLang(saved);
+  var btn = document.getElementById('lang');
+  if (btn) btn.addEventListener('click', function(){ applyLang(doc.getAttribute('lang') === 'ar' ? 'en' : 'ar'); });
 })();
 </script>
 </body>
