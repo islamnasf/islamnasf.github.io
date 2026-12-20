@@ -255,6 +255,17 @@ html[lang='ar'] .fact span{letter-spacing:0; text-transform:none; font-size:12.5
   #gl{display:none}
   .veil{animation:none}
 }
+
+/* ---------- arabic / rtl ---------- */
+html[dir='rtl'] body{font-family:'IBM Plex Sans Arabic','Noto Kufi Arabic',system-ui,-apple-system,sans-serif}
+.hero-name .ln.ar{opacity:0; transform:translateY(46px); letter-spacing:0; font-weight:600;
+  transition:opacity 1s var(--ease),transform 1.15s var(--ease)}
+.hero-name.in .ln.ar{opacity:1; transform:none}
+html[dir='rtl'] .hero-name{line-height:1.08; letter-spacing:0}
+html[dir='rtl'] .prog{transform-origin:100% 50%}
+html[dir='rtl'] .scroll-cue i{animation-name:cueRTL; background:linear-gradient(-90deg,var(--teal),transparent)}
+@keyframes cueRTL{0%,100%{transform:translateX(0)}50%{transform:translateX(-9px)}}
+html[dir='rtl'] .hero-top .label,html[dir='rtl'] .hero-role{letter-spacing:0}
 </style>
 </head>
 <body>
@@ -284,7 +295,7 @@ html[lang='ar'] .fact span{letter-spacing:0; text-transform:none; font-size:12.5
         <p class="label hero-badge"><img class="avatar" src="photo.jpg" alt=""><span class="dot-live"></span><span data-en="Cairo, Egypt — open to work" data-ar="القاهرة، مصر — متاح للشغل">Cairo, Egypt — open to work</span></p>
         <p class="label" data-en="Portfolio / 2026" data-ar="بورتفوليو / ٢٠٢٦">Portfolio / 2026</p>
       </div>
-      <h1 class="hero-name" data-split>
+      <h1 class="hero-name" data-split data-en-name="ISLAM|NASEF" data-ar-name="إسلام|ناصف">
         <span class="ln">ISLAM</span>
         <span class="ln">NASEF</span>
       </h1>
@@ -503,6 +514,7 @@ html[lang='ar'] .fact span{letter-spacing:0; text-transform:none; font-size:12.5
       var v = el.getAttribute(ar ? 'data-ar' : 'data-en');
       if (v != null) el.innerHTML = v;
     });
+    buildName(ar);
     var b = document.getElementById('lang');
     if (b) b.textContent = ar ? 'EN' : 'العربية';
     try { localStorage.setItem('lang', lang); } catch (e) {}
@@ -514,17 +526,29 @@ html[lang='ar'] .fact span{letter-spacing:0; text-transform:none; font-size:12.5
     applyLang(doc.getAttribute('lang') === 'ar' ? 'en' : 'ar');
   });
 
-  /* ---- split hero name into letters ---- */
-  var name = document.querySelector('.hero-name');
-  if (name) {
-    name.querySelectorAll('.ln').forEach(function (ln, li) {
-      var txt = ln.textContent, out = '';
-      for (var i = 0; i < txt.length; i++) {
-        out += '<span class="ch" style="transition-delay:' + (0.06 * (li * 5 + i) + 0.15) + 's">' + (txt[i] === ' ' ? '&nbsp;' : txt[i]) + '</span>';
+  /* ---- hero name (language aware, RTL safe) ---- */
+  function buildName(ar) {
+    var name = document.querySelector('.hero-name');
+    if (!name) return;
+    var raw = (ar ? name.getAttribute('data-ar-name') : name.getAttribute('data-en-name')) || '';
+    name.classList.remove('in');
+    name.innerHTML = '';
+    raw.split('|').forEach(function (txt, li) {
+      var ln = document.createElement('span');
+      ln.className = ar ? 'ln ar' : 'ln';
+      if (ar) {
+        ln.textContent = txt;
+        ln.style.transitionDelay = (0.16 + li * 0.14) + 's';
+      } else {
+        var out = '';
+        for (var i = 0; i < txt.length; i++) {
+          out += '<span class="ch" style="transition-delay:' + (0.06 * (li * 5 + i) + 0.15) + 's">' + txt[i] + '</span>';
+        }
+        ln.innerHTML = out;
       }
-      ln.innerHTML = out;
+      name.appendChild(ln);
     });
-    requestAnimationFrame(function () { name.classList.add('in'); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { name.classList.add('in'); }); });
   }
 
   /* ---- smooth scroll ---- */
@@ -774,9 +798,12 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       }
       geo.attributes.position.needsUpdate = true;
 
-      points.rotation.y = t * 0.5 + mx * 0.35;
-      points.rotation.x = my * 0.22 + Math.sin(t * 0.4) * 0.08;
-      points.rotation.z = Math.sin(t * 0.24) * 0.1;
+      const rt = document.documentElement.dir === 'rtl';
+      points.position.x = mobile ? 0 : (rt ? -2.35 : 2.35);
+      points.position.y = (mobile ? -2.35 : 0.1) + Math.sin(t * 0.7) * 0.14;
+      points.rotation.y = t * 1.05 + mx * 0.35;
+      points.rotation.x = my * 0.22 + Math.sin(t * 0.55) * 0.16;
+      points.rotation.z = Math.sin(t * 0.33) * 0.14;
       camera.position.x = mx * 0.6;
       camera.position.y = -my * 0.4;
       camera.lookAt(0, 0, 0);
