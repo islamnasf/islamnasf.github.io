@@ -1096,10 +1096,7 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
   var canvas = document.getElementById('hero3d');
   if (!canvas) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || window.innerWidth < 900) { canvas.style.display = 'none'; return; }
-  var probe = document.createElement('canvas');
-  var ok = !!(window.WebGLRenderingContext && (probe.getContext('webgl2') || probe.getContext('webgl')));
-  if (!ok) { canvas.style.display = 'none'; return; }
+  if (reduce || window.innerWidth < 900) { return; }
 
   var hero = canvas.parentElement;
 
