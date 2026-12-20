@@ -1124,14 +1124,14 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
     /* floating project screenshots as real 3D planes */
     var loader = new THREE.TextureLoader();
     var SHOTS = [
-      ['shot-smart.jpg',      4.05,  1.75, -4.2, -0.36, 0.9],
-      ['shot-multiurun.jpg',  4.85, -1.55, -1.5, -0.24, 0.92],
-      ['shot-huops.jpg',     -4.65,  1.95, -7.4,  0.34, 0.4],
-      ['shot-manara.jpg',    -4.45, -2.45, -3.3,  0.3,  0.42],
-      ['shot-cadence.jpg',    0.95,  3.25, -8.6, -0.1,  0.55],
-      ['shot-gado.jpg',      -0.65, -3.45, -7.1,  0.16, 0.45]
+      ['shot-smart.jpg',      4.15,  1.85, -4.0, -0.38, 0.95],
+      ['shot-multiurun.jpg',  4.95, -1.45, -1.2, -0.26, 0.98],
+      ['shot-cadence.jpg',    1.15,  3.35, -8.2, -0.12, 0.7],
+      ['shot-huops.jpg',     -5.35,  2.35, -7.6,  0.36, 0.3],
+      ['shot-manara.jpg',    -5.15, -2.55, -3.0,  0.32, 0.32],
+      ['shot-gado.jpg',      -0.85, -3.55, -6.8,  0.18, 0.45]
     ];
-    var geo = new THREE.PlaneGeometry(2.9, 1.85);
+    var geo = new THREE.PlaneGeometry(3.1, 1.98);
     var planes = [];
     SHOTS.forEach(function (s) {
       var mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
@@ -1158,15 +1158,15 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
     scene.add(new THREE.AmbientLight(0x223044, 1.4));
 
     var crystal = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.55, 0),
-      new THREE.MeshStandardMaterial({ color: 0x0e1830, metalness: 0.9, roughness: 0.2, flatShading: true })
+      new THREE.IcosahedronGeometry(1.75, 0),
+      new THREE.MeshStandardMaterial({ color: 0x16233f, metalness: 0.95, roughness: 0.15, flatShading: true })
     );
-    crystal.position.set(-2.3, -2.3, -8.0);
+    crystal.position.set(3.35, -1.35, -6.6);
     crystal.castShadow = true;
     world.add(crystal);
     crystal.add(new THREE.LineSegments(
       new THREE.EdgesGeometry(crystal.geometry),
-      new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.55 })
+      new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.7 })
     ));
 
     var shadowPlane = new THREE.Mesh(
@@ -1178,8 +1178,8 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
     shadowPlane.receiveShadow = true;
     scene.add(shadowPlane);
 
-    var keyLight = new THREE.PointLight(0x5eead4, 90, 60, 2);
-    var fillLight = new THREE.PointLight(0xa78bfa, 70, 60, 2);
+    var keyLight = new THREE.PointLight(0x5eead4, 140, 70, 2);
+    var fillLight = new THREE.PointLight(0xa78bfa, 110, 70, 2);
     var rimLight = new THREE.DirectionalLight(0xbfe9ff, 1.6);
     rimLight.position.set(-3, 7, 5);
     rimLight.castShadow = true;
