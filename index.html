@@ -124,12 +124,12 @@ section{position:relative; z-index:2}
 .proj-img{position:absolute; inset:-14% 0; background-size:cover; background-position:center; will-change:transform; z-index:-2;
   filter:saturate(.85) contrast(1.05) brightness(.55)}
 .proj::after{content:''; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(180deg,rgba(4,5,10,.9),rgba(4,5,10,.48) 45%,rgba(4,5,10,.95))}
+  background:linear-gradient(180deg,rgba(4,5,10,.93),rgba(4,5,10,.62) 45%,rgba(4,5,10,.96))}
 .proj-inner{width:100%; padding:0 clamp(18px,4vw,52px) clamp(40px,7vh,80px); max-width:1320px; margin:0 auto}
 .proj-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:auto; padding-top:clamp(80px,12vh,140px)}
-.proj-num{font-family:'Sora'; font-size:13px; letter-spacing:.2em; color:var(--teal)}
+.proj-num{text-shadow:0 2px 16px rgba(0,0,0,.9); font-family:'Sora'; font-size:13px; letter-spacing:.2em; color:var(--teal)}
 .proj-year{font-size:12px; letter-spacing:.2em; color:var(--dim)}
-.proj-title{font-size:clamp(44px,9vw,148px); line-height:.9; letter-spacing:-.05em; text-transform:uppercase}
+.proj-title{text-shadow:0 6px 70px rgba(0,0,0,.95), 0 2px 14px rgba(0,0,0,.7); font-size:clamp(44px,9vw,148px); line-height:.9; letter-spacing:-.05em; text-transform:uppercase}
 .proj-title span{display:block}
 .proj-meta{display:flex; gap:clamp(20px,5vw,80px); align-items:flex-end; justify-content:space-between; flex-wrap:wrap; margin-top:26px}
 .proj-desc{max-width:52ch; color:#dbe4f0; text-shadow:0 1px 18px rgba(0,0,0,.6); font-size:clamp(14px,1.4vw,17px)}
