@@ -90,7 +90,6 @@ main{position:relative; z-index:3}
 html[lang="ar"] .eyebrow{letter-spacing:0; text-transform:none; font-size:13px}
 .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 rgba(94,234,212,.6); animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55)}70%{box-shadow:0 0 0 12px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
-@media(min-width:900px){.hero-title{font-size:clamp(72px,10.4vw,138px)}}
 .hero-title{font-size:clamp(58px,9vw,116px); margin:22px 0 0; display:flex; flex-direction:column}
 .hero-title .line{display:block}
 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
@@ -1129,8 +1128,8 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
       ['shot-multiurun.jpg',  6.05, -2.25,  -8.0, -0.32, 0.5],
       ['shot-cadence.jpg',   -6.35,  3.05, -11.0,  0.36, 0.4],
       ['shot-huops.jpg',     -6.45, -1.65,  -9.5,  0.4,  0.4],
-      ['shot-manara.jpg',     2.35,  3.75, -12.0, -0.16, 0.34],
-      ['shot-gado.jpg',      -1.85, -4.05, -11.5,  0.2,  0.34]
+      ['shot-manara.jpg',     5.60,  3.95, -12.0, -0.16, 0.3],
+      ['shot-gado.jpg',      -6.05, -4.15, -11.5,  0.2,  0.3]
     ];
     var geo = new THREE.PlaneGeometry(2.35, 1.5);
     var planes = [];
@@ -1159,10 +1158,10 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
     scene.add(new THREE.AmbientLight(0x223044, 1.4));
 
     var crystal = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.35, 0),
-      new THREE.MeshStandardMaterial({ color: 0x0d2036, emissive: 0x0a3b4a, emissiveIntensity: 1.15, metalness: 0.98, roughness: 0.1, flatShading: true })
+      new THREE.IcosahedronGeometry(2.15, 0),
+      new THREE.MeshStandardMaterial({ color: 0x1b4a5c, emissive: 0x0f5f74, emissiveIntensity: 2.0, metalness: 0.98, roughness: 0.1, flatShading: true })
     );
-    crystal.position.set(1.55, -0.35, -6.4);
+    crystal.position.set(3.15, 0.15, -7.2);
     crystal.castShadow = true;
     world.add(crystal);
     crystal.add(new THREE.LineSegments(
@@ -1181,6 +1180,10 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
 
     var keyLight = new THREE.PointLight(0x5eead4, 140, 70, 2);
     var fillLight = new THREE.PointLight(0xa78bfa, 110, 70, 2);
+    var innerGlow = new THREE.PointLight(0x5eead4, 160, 22, 2);
+    innerGlow.position.set(3.15, 0.15, -6.6);
+    scene.add(innerGlow);
+
     var rimLight = new THREE.DirectionalLight(0xa5f3ff, 3.2);
     rimLight.position.set(2.5, 3.5, -9);
     rimLight.castShadow = true;
