@@ -637,15 +637,17 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
 
     const mat = new THREE.PointsMaterial({
-      size: mobile ? 0.032 : 0.026,
+      size: mobile ? 0.03 : 0.023,
       vertexColors: true,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.8,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true
     });
     const points = new THREE.Points(geo, mat);
+    points.position.x = mobile ? 0 : 2.05;
+    points.position.y = 0.1;
     scene.add(points);
 
     function resize() {
