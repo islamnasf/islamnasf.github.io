@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islam Nasef — Senior Full-Stack Developer (Laravel / PHP)</title>
+<meta name="description" content="Islam Nasef — senior full-stack developer building backend-heavy platforms and APIs with Laravel, PHP and MySQL: marketplaces, booking engines, payments and dashboards.">
+<meta property="og:title" content="Islam Nasef — Senior Full-Stack Developer">
+<meta property="og:description" content="Laravel / PHP backend lead. Multi-vendor marketplaces, booking engines, payment flows and the APIs behind mobile apps.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="shot-huops.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%237dd3fc'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='26' font-weight='800' text-anchor='middle' fill='%2304121a'%3EIN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060a; --bg2:#080b12; --surface:rgba(255,255,255,.035); --surface-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --text:#eef2f8; --muted:#94a2b8; --dim:#6b788f;
+  --accent:#5eead4; --accent-2:#7dd3fc; --warm:#fbbf24;
+  --grad:linear-gradient(115deg,#5eead4 0%,#7dd3fc 45%,#a78bfa 100%);
+  --radius:22px; --max:1180px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+html[lang="ar"] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif; font-size:16.5px; line-height:1.85}
+h1,h2,h3,h4{font-family:'Sora','Inter',sans-serif; font-weight:700; letter-spacing:-.02em; line-height:1.1; margin:0}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:'IBM Plex Sans Arabic','Sora',sans-serif; letter-spacing:0; line-height:1.35}
+p{margin:0}
+a{color:inherit; text-decoration:none}
+img{max-width:100%; display:block}
+::selection{background:rgba(94,234,212,.25); color:#fff}
+
+/* ---------- background layers ---------- */
+.grain{position:fixed; inset:0; z-index:2; pointer-events:none; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");}
+.aurora{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; filter:blur(90px); opacity:.55}
+.aurora span{position:absolute; display:block; border-radius:50%; mix-blend-mode:screen}
+.aurora span:nth-child(1){width:52vw;height:52vw;left:-10vw;top:-14vw;background:radial-gradient(circle,rgba(94,234,212,.35),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.aurora span:nth-child(2){width:46vw;height:46vw;right:-8vw;top:6vh;background:radial-gradient(circle,rgba(125,211,252,.28),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.aurora span:nth-child(3){width:40vw;height:40vw;left:28vw;bottom:-18vw;background:radial-gradient(circle,rgba(167,139,250,.22),transparent 65%);animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate3d(8vw,6vh,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-6vw,10vh,0) scale(1.1)}}
+@keyframes drift3{to{transform:translate3d(5vw,-8vh,0) scale(1.2)}}
+.progress{position:fixed; top:0; left:0; height:2px; width:0; z-index:60; background:var(--grad); box-shadow:0 0 18px rgba(94,234,212,.6)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  gap:20px; padding:18px clamp(18px,4vw,44px); transition:background .4s var(--ease), padding .4s var(--ease), border-color .4s}
+.nav.scrolled{background:rgba(5,6,10,.72); backdrop-filter:blur(18px); border-bottom:1px solid var(--line); padding-top:12px; padding-bottom:12px}
+.brand{display:flex; align-items:center; gap:11px; font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-.01em}
+.brand-mark{display:grid; place-items:center; width:38px; height:38px; border-radius:12px; font-size:14px;
+  background:var(--grad); color:#04121a; font-weight:800; letter-spacing:.02em; box-shadow:0 8px 26px rgba(94,234,212,.28)}
+.nav-links{display:flex; gap:26px; font-size:14.5px; color:var(--muted)}
+.nav-links a{position:relative; transition:color .3s}
+.nav-links a::after{content:""; position:absolute; left:0; bottom:-6px; height:1px; width:0; background:var(--accent); transition:width .35s var(--ease)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex; align-items:center; gap:12px}
+.lang{background:transparent; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:8px 15px;
+  font-size:13.5px; cursor:pointer; font-family:inherit; transition:.3s var(--ease)}
+.lang:hover{border-color:var(--line-2); background:var(--surface)}
+.lang .lang-ar{display:none}
+html[lang="ar"] .lang .lang-en{display:none}
+html[lang="ar"] .lang .lang-ar{display:inline}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; gap:9px; border-radius:999px; padding:13px 24px; font-size:15px;
+  font-weight:600; font-family:inherit; border:1px solid transparent; cursor:pointer; transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s, border-color .3s}
+.btn svg{width:18px; height:18px; fill:currentColor}
+.btn-primary{background:var(--grad); color:#04121a; box-shadow:0 12px 34px -12px rgba(94,234,212,.75)}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 18px 44px -12px rgba(94,234,212,.9)}
+.btn-line{border-color:var(--line-2); color:var(--text); background:rgba(255,255,255,.02)}
+.btn-line:hover{background:var(--surface-2); transform:translateY(-2px)}
+.btn-ghost{padding:10px 20px; font-size:14px; border-color:var(--line); color:var(--text)}
+
+/* ---------- hero ---------- */
+main{position:relative; z-index:3}
+.hero{max-width:var(--max); margin:0 auto; padding:clamp(110px,14vh,168px) clamp(18px,4vw,28px) 40px;
+  display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(28px,5vw,64px); align-items:center}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:13.5px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:7px 16px; background:rgba(255,255,255,.02)}
+html[lang="ar"] .eyebrow{letter-spacing:0; text-transform:none; font-size:13px}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 rgba(94,234,212,.6); animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55)}70%{box-shadow:0 0 0 12px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+.hero-title{font-size:clamp(58px,9vw,116px); margin:22px 0 0; display:flex; flex-direction:column}
+.hero-title .line{display:block}
+.grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero-sub{font-family:'Sora',sans-serif; font-size:clamp(19px,2.4vw,26px); font-weight:600; margin-top:16px; color:#dfe7f3; max-width:26ch}
+html[lang="ar"] .hero-sub{font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.5}
+.hero-text{color:var(--muted); margin-top:18px; max-width:56ch}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:44px 0 0; padding-top:26px; border-top:1px solid var(--line)}
+.stats div{display:flex; flex-direction:column; gap:4px}
+.stats dt{font-family:'Sora',sans-serif; font-size:clamp(24px,3vw,32px); font-weight:700; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.stats dd{margin:0; font-size:12.5px; color:var(--dim); letter-spacing:.04em}
+html[lang="ar"] .stats dd{letter-spacing:0}
+
+/* hero card */
+.hero-card{position:relative; justify-self:center; width:min(100%,380px); aspect-ratio:4/5}
+.portrait{position:absolute; inset:0; border-radius:28px; overflow:hidden; border:1px solid var(--line-2);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.04); transform:rotate(-1.4deg)}
+.portrait img{width:100%; height:100%; object-fit:cover; object-position:50% 18%; filter:saturate(.92) contrast(1.03)}
+.portrait::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,6,10,0) 40%,rgba(5,6,10,.55) 100%)}
+.portrait-glow{position:absolute; inset:-30%; background:conic-gradient(from 0deg,rgba(94,234,212,.22),transparent 35%,rgba(125,211,252,.22) 60%,transparent 85%); animation:spin 14s linear infinite; opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card-ring{position:absolute; inset:-16px; border:1px dashed rgba(255,255,255,.1); border-radius:36px; pointer-events:none}
+.chip{position:absolute; z-index:4; display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px;
+  font-size:12.5px; font-weight:600; background:rgba(10,13,20,.82); border:1px solid var(--line-2); backdrop-filter:blur(14px);
+  box-shadow:0 14px 34px -16px rgba(0,0,0,.9); white-space:nowrap}
+.chip-a{top:9%; left:-9%; animation:float1 7s ease-in-out infinite}
+.chip-b{bottom:17%; right:-11%; animation:float2 8.5s ease-in-out infinite}
+.chip-c{bottom:-3%; left:6%; animation:float1 9.5s ease-in-out infinite}
+.chip-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+@keyframes float1{50%{transform:translateY(-10px)}}
+@keyframes float2{50%{transform:translateY(10px)}}
+
+/* marquee */
+.marquee{margin:26px 0 0; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex; gap:38px; width:max-content; animation:slide 34s linear infinite}
+.marquee-track span{font-family:'Sora',sans-serif; font-size:14px; color:var(--dim); letter-spacing:.12em; text-transform:uppercase; white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.section{max-width:var(--max); margin:0 auto; padding:clamp(70px,10vw,120px) clamp(18px,4vw,28px)}
+.section-head{max-width:760px; margin-bottom:clamp(32px,5vw,56px)}
+.kicker{display:inline-block; font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:16px}
+html[lang="ar"] .kicker{letter-spacing:0; text-transform:none; font-size:13px}
+.section-head h2{font-size:clamp(30px,4.6vw,52px)}
+.section-lead{color:var(--muted); margin-top:16px}
+
+/* about */
+.about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(28px,5vw,60px); align-items:start}
+.about-text p{color:var(--muted); font-size:17.5px}
+.about-text p+p{margin-top:18px}
+.about-cards{display:grid; gap:14px}
+.mini{padding:20px 22px; border:1px solid var(--line); border-radius:18px; background:var(--surface);
+  transition:transform .45s var(--ease), border-color .4s, background .4s}
+.mini:hover{transform:translateY(-4px); border-color:var(--line-2); background:var(--surface-2)}
+.mini h3{font-size:16px; margin-bottom:6px}
+.mini p{color:var(--muted); font-size:14.5px}
+
+/* projects */
+.projects{display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(18px,2.4vw,28px)}
+.card{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  position:relative; transition:transform .5s var(--ease), border-color .4s, box-shadow .5s var(--ease); will-change:transform}
+.card::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; background:var(--grad); opacity:0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+  transition:opacity .5s; pointer-events:none; z-index:3}
+.card:hover{border-color:transparent; box-shadow:0 34px 70px -40px rgba(94,234,212,.45)}
+.card:hover::before{opacity:.55}
+.shot{position:relative; aspect-ratio:16/10; overflow:hidden; background:#0a0d14; border-bottom:1px solid var(--line)}
+.shot img{width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .9s var(--ease), filter .6s; filter:saturate(.96)}
+.card:hover .shot img{transform:scale(1.06)}
+.shot::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,6,10,0) 55%,rgba(5,6,10,.6))}
+.shot-badge{position:absolute; top:14px; inset-inline-start:14px; z-index:2; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:6px 12px; border-radius:999px; background:rgba(5,6,10,.7); border:1px solid var(--line-2); backdrop-filter:blur(10px); color:#d8e3f0}
+html[lang="ar"] .shot-badge{letter-spacing:0; text-transform:none}
+.shot-text{display:grid; place-items:center; background:
+  radial-gradient(circle at 30% 20%,rgba(94,234,212,.16),transparent 55%),
+  radial-gradient(circle at 75% 80%,rgba(167,139,250,.18),transparent 55%),#0a0d14}
+.shot-fallback{display:flex; flex-direction:column; align-items:center; font-family:'Sora',sans-serif; letter-spacing:.28em}
+.shot-fallback span{font-size:13px; color:var(--muted)}
+.shot-fallback strong{font-size:clamp(26px,4vw,40px); background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.card-body{padding:clamp(20px,2.4vw,26px)}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+.card-head h3{font-size:21px}
+.tag{font-size:11.5px; padding:5px 11px; border-radius:999px; border:1px solid var(--line-2); color:var(--muted); white-space:nowrap}
+.card-body>p{color:var(--muted); font-size:15px}
+.tech{display:flex; flex-wrap:wrap; gap:7px; list-style:none; padding:0; margin:16px 0 0}
+.tech li{font-size:11.5px; padding:5px 10px; border-radius:7px; background:rgba(255,255,255,.05); color:#c8d4e4; border:1px solid rgba(255,255,255,.06)}
+.card-links{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:20px; padding-top:16px; border-top:1px solid var(--line)}
+.link-live{display:inline-flex; align-items:center; gap:7px; font-size:14.5px; font-weight:600; color:var(--accent)}
+.link-live .arr{transition:transform .35s var(--ease)}
+.link-live:hover .arr{transform:translate(3px,-3px)}
+.stores{display:flex; gap:8px}
+.store{font-size:12.5px; padding:8px 13px; border-radius:9px; border:1px solid var(--line-2); color:#dbe6f2; transition:.3s var(--ease)}
+.store:hover{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.3)}
+html.dev-android .store-ios{display:none}
+html.dev-ios .store-play{display:none}
+.work-note{margin-top:34px; color:var(--dim); font-size:14.5px; text-align:center}
+
+/* skills */
+.skills-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.skill{padding:24px; border:1px solid var(--line); border-radius:18px; background:var(--surface); transition:transform .45s var(--ease), border-color .4s}
+.skill:hover{transform:translateY(-4px); border-color:var(--line-2)}
+.skill h3{font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; font-family:'Inter',sans-serif}
+html[lang="ar"] .skill h3{letter-spacing:0; text-transform:none; font-family:'IBM Plex Sans Arabic',sans-serif}
+.skill ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; color:var(--muted); font-size:14.5px}
+
+/* timeline */
+.timeline{list-style:none; margin:0; padding:0 0 0 26px; position:relative}
+.timeline::before{content:""; position:absolute; inset-inline-start:5px; top:8px; bottom:8px; width:1px; background:linear-gradient(180deg,rgba(94,234,212,.5),rgba(255,255,255,.06))}
+.timeline li{position:relative; padding-bottom:34px}
+.tl-dot{position:absolute; inset-inline-start:-26px; top:9px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); box-shadow:0 0 0 4px rgba(94,234,212,.1)}
+.tl-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+.tl-head h3{font-size:19px}
+.tl-role{font-size:14px; color:var(--accent-2)}
+.tl-date{font-size:13px; color:var(--dim); margin-inline-start:auto}
+.tl-body p{color:var(--muted); font-size:15.5px; margin-top:9px; max-width:78ch}
+.edu{display:grid; grid-template-columns:1.1fr .9fr; gap:26px; margin-top:30px; padding-top:34px; border-top:1px solid var(--line)}
+.edu h3{font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; font-family:'Inter',sans-serif}
+html[lang="ar"] .edu h3{letter-spacing:0; text-transform:none; font-family:'IBM Plex Sans Arabic',sans-serif}
+.edu p{color:var(--muted); font-size:15.5px}
+.edu p strong{color:var(--text); font-weight:600}
+.edu .muted{color:var(--dim); margin-top:8px; font-size:14px}
+.plain{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; color:var(--muted); font-size:15px}
+
+/* contact */
+.contact{position:relative; margin:clamp(40px,7vw,90px) auto 0; max-width:var(--max); padding:0 clamp(18px,4vw,28px)}
+.contact-inner{position:relative; overflow:hidden; border:1px solid var(--line-2); border-radius:32px; padding:clamp(36px,6vw,76px);
+  background:radial-gradient(circle at 15% 10%,rgba(94,234,212,.14),transparent 45%),radial-gradient(circle at 85% 90%,rgba(167,139,250,.16),transparent 45%),rgba(255,255,255,.025); text-align:center}
+.contact-inner h2{font-size:clamp(28px,4.4vw,46px); max-width:22ch; margin:0 auto}
+.contact-inner p{color:var(--muted); margin:18px auto 0; max-width:52ch}
+.contact-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:32px}
+.social{list-style:none; display:flex; gap:26px; justify-content:center; margin:34px 0 0; padding:0; font-size:14.5px; color:var(--muted)}
+.social a{position:relative; transition:color .3s}
+.social a:hover{color:var(--accent)}
+.foot{max-width:var(--max); margin:0 auto; padding:34px clamp(18px,4vw,28px) 46px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; color:var(--dim); font-size:13px}
+
+/* reveal */
+.reveal{opacity:0; transform:translateY(30px); filter:blur(6px); transition:opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease)}
+.reveal.in{opacity:1; transform:none; filter:none}
+
+/* rtl touches */
+html[lang="ar"] .marquee-track{animation-direction:reverse}
+html[lang="ar"] .link-live .arr{transform:scaleX(-1)}
+html[lang="ar"] .link-live:hover .arr{transform:scaleX(-1) translate(3px,-3px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{gap:18px; font-size:13.5px}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr; padding-top:110px; text-align:center}
+  .hero-copy{order:1}
+  .hero-card{order:0; width:min(78%,320px); margin-bottom:8px}
+  .eyebrow{margin-inline:auto}
+  .hero-cta,.stats{justify-content:center}
+  .hero-sub,.hero-text{margin-inline:auto}
+  .hero-title{align-items:center}
+  .about-grid,.edu{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .chip-a{left:-4%}
+  .chip-b{right:-4%}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .stats{grid-template-columns:repeat(2,1fr); gap:20px; text-align:center}
+  .skills-grid{grid-template-columns:1fr}
+  .timeline{padding-inline-start:20px}
+  .tl-dot{inset-inline-start:-20px}
+  .card-links{flex-direction:column; align-items:flex-start; gap:14px}
+  .foot{justify-content:center; text-align:center}
+  .contact-actions .btn{width:100%; justify-content:center}
+  .brand-name{display:none}
+  .hero-card{width:min(86%,290px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition-duration:.01ms!important}
+  .reveal{opacity:1; transform:none; filter:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- v2 additions ---------- */
+.aurora span:nth-child(4){width:34vw;height:34vw;right:22vw;top:52vh;background:radial-gradient(circle,rgba(251,191,36,.16),transparent 65%);animation:drift2 30s ease-in-out infinite alternate}
+.cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:1px solid rgba(94,234,212,.55);border-radius:50%;pointer-events:none;z-index:70;transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease),background .25s,border-color .25s;mix-blend-mode:screen}
+.cursor.hot{width:60px;height:60px;background:rgba(94,234,212,.1);border-color:rgba(94,234,212,.9)}
+.cursor-dot{position:fixed;top:0;left:0;width:5px;height:5px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:71;transform:translate(-50%,-50%)}
+@media (hover:none){.cursor,.cursor-dot{display:none}}
+
+/* hero title split */
+.hero-title .line{display:block;opacity:0;transform:translateY(46px) rotate(1.5deg);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.hero-title.in .line{opacity:1;transform:none;filter:none}
+.hero-title.in .line:nth-child(2){transition-delay:.14s}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{position:relative;padding:28px 24px 26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.svc::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(94,234,212,.13),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.svc:hover{transform:translateY(-6px);border-color:var(--line-2);box-shadow:0 30px 60px -40px rgba(94,234,212,.6)}
+.svc:hover::after{opacity:1}
+.svc-num{font-family:'Sora',sans-serif;font-size:12px;letter-spacing:.18em;color:var(--accent);opacity:.8}
+.svc h3{font-size:19px;margin:14px 0 10px}
+.svc p{color:var(--muted);font-size:14.5px}
+
+/* numbers band */
+.numbers{padding:clamp(40px,6vw,64px) clamp(18px,4vw,28px)}
+.numbers-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:clamp(24px,4vw,40px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(120deg,rgba(94,234,212,.07),rgba(167,139,250,.07));text-align:center}
+.numbers-inner strong{display:block;font-family:'Sora',sans-serif;font-size:clamp(28px,4vw,42px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.numbers-inner span{font-size:13px;color:var(--muted)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.step{position:relative;padding:26px 22px;border:1px solid var(--line);border-radius:20px;background:var(--surface);transition:transform .5s var(--ease),border-color .4s}
+.step:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.step-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-bottom:16px;box-shadow:0 0 0 5px rgba(94,234,212,.12)}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:14px}
+
+/* project card additions */
+.card-lead{color:#cdd8e6 !important;font-size:15px !important;margin-bottom:10px}
+.card-points{list-style:none;padding:0;margin:0 0 4px;display:flex;flex-direction:column;gap:7px}
+.card-points li{position:relative;padding-inline-start:18px;color:var(--muted);font-size:14px}
+.card-points li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:6px;height:6px;border-radius:50%;background:rgba(94,234,212,.65)}
+
+/* more archive */
+.more{margin-top:clamp(34px,5vw,56px)}
+.more h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+html[lang="ar"] .more h3{letter-spacing:0;text-transform:none}
+.more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.more-card{display:block;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:transform .45s var(--ease),border-color .4s,background .4s}
+.more-card:hover{transform:translateY(-4px);border-color:var(--line-2);background:var(--surface-2)}
+.more-card h4{font-size:16px;margin-bottom:6px}
+.more-card p{color:var(--muted);font-size:13.5px}
+
+/* stack */
+.stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stack{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.stack h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-family:'Inter',sans-serif}
+html[lang="ar"] .stack h3{letter-spacing:0;text-transform:none;font-family:'IBM Plex Sans Arabic',sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;padding:7px 12px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:#cfdae8;transition:.3s}
+.chips span:hover{background:rgba(94,234,212,.12);border-color:rgba(94,234,212,.35);color:#fff}
+
+/* responsive v2 */
+@media (max-width:1080px){
+  .services{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .more-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .numbers-inner{grid-template-columns:repeat(2,1fr)}
+  .stack-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .services,.steps,.more-grid{grid-template-columns:1fr}
+  .numbers-inner{grid-template-columns:repeat(2,1fr);gap:24px}
+}
+
+/* ---------- v3: signature motion ---------- */
+.section-head h2,.contact-inner h2{
+  clip-path:inset(0 0 100% 0);
+  transform:translateY(14px);
+  transition:clip-path 1.1s var(--ease) .12s,transform 1.1s var(--ease) .12s;
+}
+.section-head.in h2,.contact-inner.in h2{clip-path:inset(-6% 0 -6% 0);transform:none}
+.hero-title .line{
+  background:linear-gradient(100deg,#eef2f8 30%,#cfe4ff 44%,#eef2f8 58%);
+  background-size:240% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:sweep 11s linear infinite;
+}
+.hero-title .line.grad{background:linear-gradient(100deg,#5eead4 8%,#7dd3fc 34%,#a78bfa 56%,#5eead4 84%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text}
+@keyframes sweep{0%{background-position:200% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){
+  .section-head h2,.contact-inner h2{clip-path:none;transform:none;transition:none}
+  .hero-title .line{animation:none;background:none;color:inherit}
+  .hero-title .line.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+@media (max-width:760px){.hero-title .line{animation-duration:16s}}
+
+/* ---------- v4: scroll-linked work motion + desktop grid ---------- */
+.card .shot img{transform:translate3d(0,var(--iy,0px),0) scale(1.12);transition:transform .22s linear, filter .6s}
+.card:hover .shot img{transform:translate3d(0,var(--iy,0px),0) scale(1.17)}
+.grid-bg{display:none}
+@media (min-width:900px){
+  .grid-bg{display:block; position:fixed; inset:-25%; z-index:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(circle at 50% 32%,#000 0%,rgba(0,0,0,.55) 42%,transparent 72%);
+    mask-image:radial-gradient(circle at 50% 32%,#000 0%,rgba(0,0,0,.55) 42%,transparent 72%);
+    animation:gridDrift 26s linear infinite}
+}
+@keyframes gridDrift{to{transform:translate3d(64px,64px,0)}}
+@media (prefers-reduced-motion:reduce){
+  .grid-bg{animation:none}
+  .card .shot img,.card:hover .shot img{transform:none}
+}
+
+/* ---------- v5: horizontal project rail ---------- */
+.projects{
+  display:flex; gap:clamp(16px,2vw,22px);
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+  padding:4px 4px 18px; margin-inline:-4px;
+  scrollbar-width:none; cursor:grab;
+}
+.projects::-webkit-scrollbar{display:none}
+.projects.dragging{cursor:grabbing; scroll-snap-type:none}
+.projects > .card{flex:0 0 min(560px,62%); scroll-snap-align:start}
+.rail-end{
+  flex:0 0 min(300px,58%); scroll-snap-align:start;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  padding:clamp(24px,4vw,36px); text-align:center; text-decoration:none;
+  border:1px dashed var(--line-2); border-radius:var(--radius); background:var(--surface);
+  color:var(--text); transition:border-color .4s var(--ease), background .4s var(--ease), transform .4s var(--ease);
+}
+.rail-end:hover{border-color:rgba(94,234,212,.5); background:rgba(94,234,212,.06); transform:translateY(-4px)}
+.rail-end-k{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13px}
+.rail-end strong{font-family:'Sora',sans-serif; font-size:clamp(20px,2.4vw,26px); background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.rail-end-a{font-size:22px; color:var(--accent)}
+@media (max-width:900px){ .projects > .card{flex:0 0 86%} .rail-end{flex:0 0 78%} }
+@media (prefers-reduced-motion:reduce){ .projects{scroll-snap-type:none} }
+
+/* hero spotlight (desktop) */
+.hero{position:relative}
+.hero-copy,.hero-card{position:relative; z-index:1}
+.hero::after{
+  content:""; position:absolute; inset:-40px -10px; z-index:0; pointer-events:none;
+  background:radial-gradient(360px circle at var(--hx,72%) var(--hy,28%), rgba(94,234,212,.11), transparent 68%);
+  opacity:0; transition:opacity .6s var(--ease);
+}
+@media (hover:hover) and (pointer:fine){ .hero:hover::after{opacity:1} }
+
+/* ---------- v6: hero entrance + portrait tilt ---------- */
+.hero-title .line{
+  clip-path:inset(0 0 112% 0);
+  transform:translateY(54px) scale(.985);
+  opacity:0; filter:blur(10px);
+  transition:clip-path 1.15s var(--ease),transform 1.15s var(--ease),opacity .85s var(--ease),filter 1.05s var(--ease);
+}
+.hero-title.in .line{clip-path:inset(-12% 0 -12% 0);transform:none;opacity:1;filter:none}
+.hero-title.in .line:nth-child(2){transition-delay:.16s}
+.portrait{transition:transform .4s var(--ease),box-shadow .5s var(--ease)}
+.portrait::before{
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.16) 46%,transparent 58%);
+  transform:translateX(-130%); animation:shine 1.7s var(--ease) .55s 1 both;
+}
+@keyframes shine{to{transform:translateX(130%)}}
+.hero-card .chip{opacity:0; filter:blur(7px); transition:opacity .8s var(--ease),filter .8s var(--ease)}
+.hero-card.in .chip{opacity:1; filter:none}
+.hero-card.in .chip-a{transition-delay:.5s}
+.hero-card.in .chip-b{transition-delay:.66s}
+.hero-card.in .chip-c{transition-delay:.82s}
+.aurora{animation:auroraIn 1.7s var(--ease) both}
+@keyframes auroraIn{from{opacity:0}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){
+  .hero-title .line{clip-path:none; transform:none; opacity:1; filter:none}
+  .portrait::before{animation:none; display:none}
+  .hero-card .chip{opacity:1; filter:none}
+  .aurora{opacity:.55; transition:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="grain"></div>
+<div class="aurora"><span></span><span></span><span></span><span></span></div>
+<div class="grid-bg" aria-hidden="true"></div>
+
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="brand-mark">IN</span><span class="brand-name" data-en="Islam Nasef" data-ar="إسلام ناصف">Islam Nasef</span></a>
+  <nav class="nav-links">
+    <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+    <a href="#work" data-en="Work" data-ar="المشاريع">Work</a>
+    <a href="#process" data-en="Process" data-ar="طريقة الشغل">Process</a>
+    <a href="#experience" data-en="Experience" data-ar="الخبرة">Experience</a>
+    <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="lang" id="langToggle" type="button" aria-label="Switch language"><span class="lang-en">العربية</span><span class="lang-ar">EN</span></button>
+    <a class="btn btn-ghost nav-cta" href="#contact" data-en="Hire me" data-ar="كلّمني">Hire me</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow reveal"><span class="dot"></span><span data-en="Senior Full-Stack Developer · Cairo, Egypt" data-ar="مطوّر ويب شامل سينيور · القاهرة، مصر">Senior Full-Stack Developer · Cairo, Egypt</span></p>
+    <h1 class="hero-title" data-split>
+      <span class="line" data-en="Islam" data-ar="إسلام">Islam</span>
+      <span class="line grad" data-en="Nasef" data-ar="ناصف">Nasef</span>
+    </h1>
+    <p class="hero-sub reveal" data-en="I build the backend a product stands on." data-ar="أبني الجزء الخلفي اللي المنتج كله واقف عليه.">I build the backend a product stands on.</p>
+    <p class="hero-text reveal" data-en="Seven years of Laravel and PHP: multi-vendor marketplaces, booking engines, payment flows, and the single API layer three mobile apps run on. From database design to a dashboard the team actually uses every day." data-ar="سبع سنين لارافيل وPHP: منصات متعددة البائعين، أنظمة حجز، بوابات دفع، وطبقة API واحدة بيشتغل عليها تلات تطبيقات موبايل. من تصميم قاعدة البيانات لحد داشبورد الفريق بيستخدمه كل يوم.">Seven years of Laravel and PHP: multi-vendor marketplaces, booking engines, payment flows, and the single API layer three mobile apps run on. From database design to a dashboard the team actually uses every day.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-primary magnetic" href="https://wa.me/201225933893" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4.6-3.1c-1-1.2-1.7-2.6-1.8-3.1-.1-.5 0-1 .2-1.4.2-.4.5-.7.8-.9.2-.1.5-.2.7 0l.9 1.4c.1.2.1.4 0 .6l-.4.6c-.1.2-.1.3 0 .5.3.5.7 1 1.2 1.4.5.4 1 .7 1.5.9.2.1.4 0 .5-.1l.6-.6c.2-.2.4-.2.6-.1l1.4.7c.2.1.3.4.2.7Z"/></svg>
+        <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span>
+      </a>
+      <a class="btn btn-line magnetic" href="mailto:Islamnasf19@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.6 2L12 12l6.4-5H5.6ZM19 8.9l-6.4 5a1 1 0 0 1-1.2 0L5 8.9V17h14V8.9Z"/></svg><span data-en="Email me" data-ar="ابعت إيميل">Email me</span></a>
+    </div>
+    <dl class="stats reveal">
+      <div><dt data-count="7" data-suffix="+">0</dt><dd data-en="Years building" data-ar="سنين خبرة">Years building</dd></div>
+      <div><dt data-count="20" data-suffix="+">0</dt><dd data-en="Projects delivered" data-ar="مشروع اتسلّم">Projects delivered</dd></div>
+      <div><dt data-count="4" data-suffix="">0</dt><dd data-en="Platforms live" data-ar="منصات شغالة">Platforms live</dd></div>
+      <div><dt data-count="6" data-suffix="">0</dt><dd data-en="Apps in stores" data-ar="تطبيقات على المتاجر">Apps in stores</dd></div>
+    </dl>
+  </div>
+  <div class="hero-card reveal" data-parallax="0.12">
+    <div class="portrait">
+      <img src="photo.jpg" alt="Islam Nasef" width="480" height="600">
+      <div class="portrait-glow"></div>
+    </div>
+    <div class="chip chip-a"><span class="chip-dot"></span>Laravel · PHP</div>
+    <div class="chip chip-b">MySQL · REST API</div>
+    <div class="chip chip-c" data-en="Livewire · Payments" data-ar="Livewire · مدفوعات">Livewire · Payments</div>
+    <div class="card-ring"></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Laravel</span><span>PHP</span><span>MySQL</span><span>Livewire</span><span>REST APIs</span><span>JWT</span><span>MyFatoorah</span><span>Tailwind</span><span>JavaScript</span><span>jQuery</span><span>Bootstrap 5</span><span>Git</span><span>Vite</span><span>n8n</span>
+    <span>Laravel</span><span>PHP</span><span>MySQL</span><span>Livewire</span><span>REST APIs</span><span>JWT</span><span>MyFatoorah</span><span>Tailwind</span><span>JavaScript</span><span>jQuery</span><span>Bootstrap 5</span><span>Git</span><span>Vite</span><span>n8n</span>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="section-head reveal">
+    <span class="kicker" data-en="01 — Services" data-ar="٠١ — الخدمات">01 — Services</span>
+    <h2 data-en="What I take off your plate." data-ar="اللي بشيله من على طبقك.">What I take off your plate.</h2>
+    <p class="section-lead" data-en="Six things I do for products that have to work every day, not just demo well." data-ar="ستة حاجات بعملها لمنتجات لازم تشتغل كل يوم، مش بس تبان حلوة في العرض.">Six things I do for products that have to work every day, not just demo well.</p>
+  </div>
+  <div class="services">
+    <article class="svc reveal">
+      <span class="svc-num">01</span>
+      <h3 data-en="Backend & APIs" data-ar="باك إند وواجهات API">Backend & APIs</h3>
+      <p data-en="Laravel services and REST APIs with real authentication: JWT for apps, sessions for dashboards, roles and permissions for every screen." data-ar="خدمات Laravel وواجهات REST بتوثيق حقيقي: JWT للتطبيقات، وجلسات للداشبوردات، وصلاحيات لكل شاشة.">Laravel services and REST APIs with real authentication: JWT for apps, sessions for dashboards, roles and permissions for every screen.</p>
+    </article>
+    <article class="svc reveal">
+      <span class="svc-num">02</span>
+      <h3 data-en="Admin dashboards" data-ar="داشبوردات إدارة">Admin dashboards</h3>
+      <p data-en="Livewire panels that people use eight hours a day: filters that make sense, bulk actions, exports, and a layout that survives a slow connection." data-ar="لوحات Livewire ناس بتستخدمها ٨ ساعات في اليوم: فلاتر منطقية، عمليات جماعية، تصدير، وتصميم بيصمد على نت ضعيف.">Livewire panels that people use eight hours a day: filters that make sense, bulk actions, exports, and a layout that survives a slow connection.</p>
+    </article>
+    <article class="svc reveal">
+      <span class="svc-num">03</span>
+      <h3 data-en="Payments & billing" data-ar="مدفوعات وفواتير">Payments & billing</h3>
+      <p data-en="My Fatoorah and multi-gateway checkout, invoices, refunds, and the part most projects get wrong: accounting per vendor, per teacher, per order." data-ar="دفع بـMy Fatoorah وأكتر من بوابة، فواتير، استرداد، والجزء اللي معظم المشاريع بتغلط فيه: حساب كل بائع وكل مدرّس وكل أوردر.">My Fatoorah and multi-gateway checkout, invoices, refunds, and the part most projects get wrong: accounting per vendor, per teacher, per order.</p>
+    </article>
+    <article class="svc reveal">
+      <span class="svc-num">04</span>
+      <h3 data-en="Mobile API layer" data-ar="طبقة API للموبايل">Mobile API layer</h3>
+      <p data-en="One API serving several apps at once — client, vendor, driver, delegate — versioned and documented, so the apps never fork the business logic." data-ar="API واحدة بتخدم كذا تطبيق في نفس الوقت — عميل، بائع، طيار، مندوب — بنسخ موثّقة، فالتطبيقات ما بتكررش منطق الشغل.">One API serving several apps at once — client, vendor, driver, delegate — versioned and documented, so the apps never fork the business logic.</p>
+    </article>
+    <article class="svc reveal">
+      <span class="svc-num">05</span>
+      <h3 data-en="Booking & scheduling" data-ar="حجز ومواعيد">Booking & scheduling</h3>
+      <p data-en="Availability that tells the truth: seasonal rates, durations that fit the slot, and a lock at confirmation so two people can never book the same night." data-ar="إتاحة بتقول الحقيقة: أسعار موسمية، مدة الخدمة بتحسب صح، وقفل لحظة التأكيد فمستحيل اتنين يحجزوا نفس الليلة.">Availability that tells the truth: seasonal rates, durations that fit the slot, and a lock at confirmation so two people can never book the same night.</p>
+    </article>
+    <article class="svc reveal">
+      <span class="svc-num">06</span>
+      <h3 data-en="Automation & integrations" data-ar="أتمتة وتكاملات">Automation & integrations</h3>
+      <p data-en="n8n workflows, WhatsApp bots and third-party APIs wired into your own system — so the repetitive work happens without a human." data-ar="وركفلو n8n وبوتات واتساب وواجهات خارجية متوصلة بنظامك — فال شغل المتكرر بيحصل من غير بشر.">n8n workflows, WhatsApp bots and third-party APIs wired into your own system — so the repetitive work happens without a human.</p>
+    </article>
+  </div>
+</section>
+
+<section class="numbers">
+  <div class="numbers-inner reveal">
+    <div><strong data-count="7" data-suffix="+">0</strong><span data-en="Years in production code" data-ar="سنين كود في الإنتاج">Years in production code</span></div>
+    <div><strong data-count="20" data-suffix="+">0</strong><span data-en="Projects delivered" data-ar="مشروع اتسلّم">Projects delivered</span></div>
+    <div><strong data-count="3" data-suffix="">0</strong><span data-en="Countries shipped to" data-ar="دول اشتغلت فيها">Countries shipped to</span></div>
+    <div><strong data-count="6" data-suffix="">0</strong><span data-en="Apps on Play & App Store" data-ar="تطبيقات على المتاجر">Apps on Play & App Store</span></div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-head reveal">
+    <span class="kicker" data-en="02 — How I work" data-ar="٠٢ — طريقة الشغل">02 — How I work</span>
+    <h2 data-en="Four steps, no surprises." data-ar="أربع خطوات، من غير مفاجآت.">Four steps, no surprises.</h2>
+  </div>
+  <div class="steps">
+    <article class="step reveal"><span class="step-dot"></span><h3 data-en="Understand" data-ar="أفهم">Understand</h3><p data-en="I map the business before the code: who signs up, who approves, where the money moves, what happens when something fails." data-ar="برسم خريطة البيزنس قبل الكود: مين بيسجّل، مين بيوافق، الفلوس بتتحرك فين، وبيحصل إيه لو حاجة وقعت.">I map the business before the code: who signs up, who approves, where the money moves, what happens when something fails.</p></article>
+    <article class="step reveal"><span class="step-dot"></span><h3 data-en="Model" data-ar="أصمّم">Model</h3><p data-en="Schema first. Tables, relations and states, because a wrong data model costs more than any refactor later." data-ar="نموذج البيانات الأول. جداول وعلاقات وحالات، لأن غلطة الداتا بتكلف أكتر من أي إعادة كتابة بعدين.">Schema first. Tables, relations and states, because a wrong data model costs more than any refactor later.</p></article>
+    <article class="step reveal"><span class="step-dot"></span><h3 data-en="Build" data-ar="أبني">Build</h3><p data-en="Weekly slices you can open and click — API plus dashboard together, never a backend nobody can see." data-ar="أجزاء أسبوعية تفتحها وتجرّبها — الـAPI والداشبورد مع بعض، مش باك إند محدش شايفه.">Weekly slices you can open and click — API plus dashboard together, never a backend nobody can see.</p></article>
+    <article class="step reveal"><span class="step-dot"></span><h3 data-en="Ship" data-ar="أسلّم">Ship</h3><p data-en="Deploy, seed data, documentation and a handover call. Then support while the team gets comfortable." data-ar="نشر وداتا تجريبية وتوثيق ومكالمة تسليم. وبعدها دعم لحد ما الفريق يبقى مرتاح.">Deploy, seed data, documentation and a handover call. Then support while the team gets comfortable.</p></article>
+  </div>
+</section>
+
+<section class="section work" id="work">
+  <div class="section-head reveal">
+    <span class="kicker" data-en="03 — Selected work" data-ar="٠٣ — مختارات من الشغل">03 — Selected work</span>
+    <h2 data-en="Platforms people run their business on." data-ar="منصات ناس بتشغّل شغلها عليها.">Platforms people run their business on.</h2>
+    <p class="section-lead" data-en="Every screenshot is the live product, captured from the real site." data-ar="كل صورة دي من الموقع الشغال نفسه.">Every screenshot is the live product, captured from the real site.</p>
+  </div>
+
+  <div class="projects" id="projectsRail">
+
+    <article class="card reveal" data-tilt>
+      <div class="shot"><img src="shot-huops.jpg" alt="HUOPS" loading="lazy" width="1200" height="739"><span class="shot-badge" data-en="Live" data-ar="شغال">Live</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3>HUOPS</h3><span class="tag" data-en="Multi-vendor marketplace" data-ar="منصة متعددة البائعين">Multi-vendor marketplace</span></div>
+        <p class="card-lead" data-en="A delivery marketplace where every vendor needs their own shop, and every order needs a driver." data-ar="منصة توصيل كل بائع محتاج متجره، وكل أوردر محتاج طيار.">A delivery marketplace where every vendor needs their own shop, and every order needs a driver.</p>
+        <ul class="card-points">
+          <li data-en="Built the backend and the API layer three apps run on — client, vendor, driver." data-ar="بنيت الباك إند وطبقة الـAPI اللي تلات تطبيقات بتشتغل عليها — عميل وبائع وطيار.">Built the backend and the API layer three apps run on — client, vendor, driver.</li>
+          <li data-en="Vendor dashboard, order lifecycle, payments and payouts in one panel." data-ar="داشبورد البائع، دورة الأوردر، المدفوعات والحسابات في لوحة واحدة.">Vendor dashboard, order lifecycle, payments and payouts in one panel.</li>
+        </ul>
+        <ul class="tech"><li>Laravel</li><li>Livewire</li><li>MySQL</li><li>REST API</li></ul>
+        <div class="card-links">
+          <a class="link-live" href="https://huopsapp.it" target="_blank" rel="noopener"><span data-en="Visit platform" data-ar="افتح المنصة">Visit platform</span> <span class="arr">↗</span></a>
+          <div class="stores">
+            <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.huopsapp.driver" target="_blank" rel="noopener">Google Play</a>
+            <a class="store store-ios" href="https://apps.apple.com/app/id6497568012" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card reveal" data-tilt>
+      <div class="shot"><img src="shot-smart.jpg" alt="SMART-STUDENT" loading="lazy" width="1200" height="739"><span class="shot-badge" data-en="Live" data-ar="شغال">Live</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3>SMART-STUDENT</h3><span class="tag" data-en="Education platform" data-ar="منصة تعليمية">Education platform</span></div>
+        <p class="card-lead" data-en="Teachers selling recorded courses and printed notes, with delegates delivering and each teacher owed a different amount." data-ar="مدرسين بيبيعوا كورسات ومذكرات مطبوعة، مندوبين بيوصّلوا، وكل مدرّس ليه مستحقات مختلفة.">Teachers selling recorded courses and printed notes, with delegates delivering and each teacher owed a different amount.</p>
+        <ul class="card-points">
+          <li data-en="Built the whole backend alone: courses, notes sales, delegate delivery and per-teacher accounting." data-ar="بنيت الباك إند بالكامل لوحدي: كورسات، بيع مذكرات، توصيل مندوبين، وحسابات لكل مدرّس.">Built the whole backend alone: courses, notes sales, delegate delivery and per-teacher accounting.</li>
+          <li data-en="My Fatoorah payments, Vimeo-hosted lessons, student and delegate apps on one API." data-ar="مدفوعات My Fatoorah، دروس على Vimeo، وتطبيق الطالب والمندوب على API واحدة.">My Fatoorah payments, Vimeo-hosted lessons, student and delegate apps on one API.</li>
+        </ul>
+        <ul class="tech"><li>Laravel</li><li>MySQL</li><li>My Fatoorah</li><li>Vimeo</li></ul>
+        <div class="card-links">
+          <a class="link-live" href="https://www.smartstudent.live" target="_blank" rel="noopener"><span data-en="Visit platform" data-ar="افتح المنصة">Visit platform</span> <span class="arr">↗</span></a>
+          <div class="stores">
+            <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.smart.smartstudent" target="_blank" rel="noopener">Google Play</a>
+            <a class="store store-ios" href="https://apps.apple.com/app/id6478601684" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card reveal" data-tilt>
+      <div class="shot"><img src="shot-manara.jpg" alt="Al Manara Golden Hotel" loading="lazy" width="1200" height="739"><span class="shot-badge" data-en="Demo" data-ar="ديمو">Demo</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3>Al Manara Golden Hotel</h3><span class="tag" data-en="Booking engine" data-ar="محرك حجز">Booking engine</span></div>
+        <p class="card-lead" data-en="A hotel that prices by season, and a booking flow that must never sell the same night twice." data-ar="فندق بيسعّر بالموسم، وحجز مستحيل يبيع نفس الليلة مرتين.">A hotel that prices by season, and a booking flow that must never sell the same night twice.</p>
+        <ul class="card-points">
+          <li data-en="Live quote recalculated on every date change, with seasonal rate periods applied per night." data-ar="سعر حي بيتحسب مع كل تغيير تاريخ، بأسعار المواسم لكل ليلة.">Live quote recalculated on every date change, with seasonal rate periods applied per night.</li>
+          <li data-en="Rooms only offered when free on every night, plus a dashboard the owner edits with no code." data-ar="الغرف بتتعرض بس لو فاضية كل الليالي، وداشبورد صاحب الفندق بيعدّل منها من غير كود.">Rooms only offered when free on every night, plus a dashboard the owner edits with no code.</li>
+        </ul>
+        <ul class="tech"><li>Laravel 13</li><li>Livewire 4</li><li>Tailwind 4</li><li>Bilingual</li></ul>
+        <div class="card-links"><a class="link-live" href="https://manara-hotel.onrender.com" target="_blank" rel="noopener"><span data-en="Open demo" data-ar="افتح الديمو">Open demo</span> <span class="arr">↗</span></a></div>
+      </div>
+    </article>
+
+    <article class="card reveal" data-tilt>
+      <div class="shot"><img src="shot-gado.jpg" alt="GADO-EG" loading="lazy" width="1200" height="739"><span class="shot-badge" data-en="Live" data-ar="شغال">Live</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3>GADO-EG</h3><span class="tag" data-en="E-commerce" data-ar="متجر إلكتروني">E-commerce</span></div>
+        <p class="card-lead" data-en="An appliances and tools retailer moving from a phone number to a real store." data-ar="تاجر عدد وأجهزة بينتقل من رقم تليفون لمتجر حقيقي.">An appliances and tools retailer moving from a phone number to a real store.</p>
+        <ul class="card-points">
+          <li data-en="Catalogue, categories, cart and checkout, order management behind it." data-ar="كتالوج وأقسام وسلة ودفع، وإدارة أوردرات وراهم.">Catalogue, categories, cart and checkout, order management behind it.</li>
+          <li data-en="Store app for customers on top of the same API." data-ar="تطبيق للمتجر للعملاء فوق نفس الـAPI.">Store app for customers on top of the same API.</li>
+        </ul>
+        <ul class="tech"><li>Laravel</li><li>MySQL</li><li>REST API</li></ul>
+        <div class="card-links"><a class="link-live" href="https://gadoeg.com" target="_blank" rel="noopener"><span data-en="Visit store" data-ar="افتح المتجر">Visit store</span> <span class="arr">↗</span></a></div>
+      </div>
+    </article>
+
+    <article class="card reveal" data-tilt>
+      <div class="shot"><img src="shot-bunyan.jpg" alt="Bunyan platform" loading="lazy" width="1200" height="739"><span class="shot-badge" data-en="Demo" data-ar="ديمو">Demo</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3>Bunyan Platform</h3><span class="tag" data-en="Website builder" data-ar="منشئ مواقع">Website builder</span></div>
+        <p class="card-lead" data-en="Small companies need a site, not a developer. So the product is a site that builds sites." data-ar="الشركات الصغيرة محتاجة موقع، مش مبرمج. فالمنتج نفسه موقع بيبني مواقع.">Small companies need a site, not a developer. So the product is a site that builds sites.</p>
+        <ul class="card-points">
+          <li data-en="Multi-tenant: every user builds a bilingual company site with a live preview and its own link." data-ar="متعدد المستأجرين: كل مستخدم بيبني موقع شركة بلغتين بمعاينة حية ولينك خاص.">Multi-tenant: every user builds a bilingual company site with a live preview and its own link.</li>
+          <li data-en="Templates, custom domain support, and a super-admin over every published site." data-ar="قوالب، دعم دومين مخصص، وسوبر أدمن على كل المواقع المنشورة.">Templates, custom domain support, and a super-admin over every published site.</li>
+        </ul>
+        <ul class="tech"><li>Laravel</li><li>Livewire</li><li>Multi-tenant</li></ul>
+        <div class="card-links"><a class="link-live" href="https://bunyan-platform.onrender.com/u/nile-development?lang=ar" target="_blank" rel="noopener"><span data-en="Open demo site" data-ar="افتح الموقع الديمو">Open demo site</span> <span class="arr">↗</span></a></div>
+      </div>
+    </article>
+
+    <article class="card reveal" data-tilt>
+      <div class="shot"><img src="shot-cadence.jpg" alt="Cadence booking" loading="lazy" width="1200" height="739"><span class="shot-badge" data-en="Demo" data-ar="ديمو">Demo</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3>Cadence</h3><span class="tag" data-en="Appointment booking" data-ar="نظام مواعيد">Appointment booking</span></div>
+        <p class="card-lead" data-en="Service businesses lose money on double bookings and no-shows." data-ar="شركات الخدمات بتخسر فلوس من الحجز المكرر والغياب.">Service businesses lose money on double bookings and no-shows.</p>
+        <ul class="card-points">
+          <li data-en="Only slots that fit the service duration are offered; the slot locks inside a transaction at confirm." data-ar="بتتعرض بس المواعيد اللي بتناسب مدة الخدمة، والميعاد بيتقفل داخل transaction لحظة التأكيد.">Only slots that fit the service duration are offered; the slot locks inside a transaction at confirm.</li>
+          <li data-en="Staff get a week calendar, filterable list and email confirmations with the reference." data-ar="الفريق عنده تقويم أسبوع وقايمة قابلة للفلترة وإيميل تأكيد بالرقم المرجعي.">Staff get a week calendar, filterable list and email confirmations with the reference.</li>
+        </ul>
+        <ul class="tech"><li>Laravel 13</li><li>Livewire 4</li><li>MySQL</li></ul>
+        <div class="card-links"><a class="link-live" href="https://cadence-booking.onrender.com" target="_blank" rel="noopener"><span data-en="Open demo" data-ar="افتح الديمو">Open demo</span> <span class="arr">↗</span></a></div>
+      </div>
+    </article>
+
+    <article class="card reveal" data-tilt>
+      <div class="shot"><img src="shot-multiurun.jpg" alt="Multiurun" loading="lazy" width="1200" height="739"><span class="shot-badge" data-en="Live" data-ar="شغال">Live</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3>MULTIURUN</h3><span class="tag" data-en="Company website" data-ar="موقع شركة">Company website</span></div>
+        <p class="card-lead" data-en="A Saudi digital-solutions company whose site had to sell the work, not just list it." data-ar="شركة حلول رقمية سعودية محتاجة موقع يبيع شغلها، مش يعرضه بس.">A Saudi digital-solutions company whose site had to sell the work, not just list it.</p>
+        <ul class="card-points">
+          <li data-en="Services, articles and contact through phone, WhatsApp and email — all editable from a dashboard." data-ar="خدمات ومقالات وتواصل بالتليفون والواتساب والإيميل — كلها بتتعدل من داشبورد.">Services, articles and contact through phone, WhatsApp and email — all editable from a dashboard.</li>
+          <li data-en="Built the data model, the API and the publishing panel behind it." data-ar="بنيت نموذج البيانات والـAPI ولوحة النشر وراها.">Built the data model, the API and the publishing panel behind it.</li>
+        </ul>
+        <ul class="tech"><li>Laravel</li><li>MySQL</li><li>JavaScript</li></ul>
+        <div class="card-links"><a class="link-live" href="https://multiurun.com" target="_blank" rel="noopener"><span data-en="Visit site" data-ar="افتح الموقع">Visit site</span> <span class="arr">&#8599;</span></a></div>
+      </div>
+    </article>
+
+    <article class="card reveal" data-tilt>
+      <div class="shot shot-text"><div class="shot-fallback"><span>ALAMIR</span><strong>NEWS</strong></div></div>
+      <div class="card-body">
+        <div class="card-head"><h3>ALAMIR NEWS</h3><span class="tag" data-en="News portal" data-ar="بوابة أخبار">News portal</span></div>
+        <p class="card-lead" data-en="A newsroom publishing breaking stories all day, with editors who are not developers." data-ar="غرفة أخبار بتنشر طول اليوم، ومحررين مش مبرمجين.">A newsroom publishing breaking stories all day, with editors who are not developers.</p>
+        <ul class="card-points">
+          <li data-en="Back office that publishes stories with images or video without breaking the layout." data-ar="باك أوفيس بينشر الأخبار بصور أو فيديو من غير ما يبوّظ التنسيق.">Back office that publishes stories with images or video without breaking the layout.</li>
+          <li data-en="Sections for breaking news and life, with the data model and APIs behind them." data-ar="أقسام للعاجل والفن والحياة، مع نموذج البيانات والـAPIs.">Sections for breaking news and life, with the data model and APIs behind them.</li>
+        </ul>
+        <ul class="tech"><li>Laravel</li><li>MySQL</li><li>Back office</li></ul>
+      </div>
+    </article>
+      <a class="rail-end reveal" href="https://github.com/islamnasf?tab=repositories" target="_blank" rel="noopener">
+      <span class="rail-end-k" data-en="There is more" data-ar="فيه أكتر">There is more</span>
+      <strong data-en="See all projects" data-ar="شوف كل المشاريع">See all projects</strong>
+      <span class="rail-end-a" aria-hidden="true">→</span>
+    </a>
+</div>
+
+  <div class="more">
+    <h3 class="reveal" data-en="More from the GitHub archive" data-ar="أكتر من أرشيف جيت هاب">More from the GitHub archive</h3>
+    <div class="more-grid">
+      <a class="more-card reveal" href="https://github.com/islamnasf/tocaan" target="_blank" rel="noopener"><h4>tocaan</h4><p data-en="Order and payment REST API: JWT auth, payment gateways behind a strategy interface, feature tests." data-ar="API للأوردرات والمدفوعات: توثيق JWT، بوابات دفع خلف interface، واختبارات.">Order and payment REST API: JWT auth, payment gateways behind a strategy interface, feature tests.</p></a>
+      <a class="more-card reveal" href="https://github.com/islamnasf/fasterLink" target="_blank" rel="noopener"><h4>fasterLink</h4><p data-en="Links and stores platform: subscriptions, wallets, loyalty points and invoices." data-ar="منصة لينكات ومتاجر: اشتراكات، محافظ، نقاط ولاء، وفواتير.">Links and stores platform: subscriptions, wallets, loyalty points and invoices.</p></a>
+      <a class="more-card reveal" href="https://github.com/islamnasf/ajnaht" target="_blank" rel="noopener"><h4>ajnaht</h4><p data-en="Services marketplace with hotel reservations: vendors, OTP login, admin dashboard and mobile API." data-ar="منصة خدمات بحجوزات فنادق: بائعين، دخول OTP، داشبورد، وAPI موبايل.">Services marketplace with hotel reservations: vendors, OTP login, admin dashboard and mobile API.</p></a>
+      <a class="more-card reveal" href="https://github.com/islamnasf/newSmart" target="_blank" rel="noopener"><h4>newSmart</h4><p data-en="Learning platform and book store: courses, exams, orders, delivery agents and MyFatoorah." data-ar="منصة تعلم ومتجر كتب: كورسات، امتحانات، أوردرات، مندوبين، وMyFatoorah.">Learning platform and book store: courses, exams, orders, delivery agents and MyFatoorah.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stack">
+  <div class="section-head reveal">
+    <span class="kicker" data-en="04 — Stack" data-ar="٠٤ — الستاك">04 — Stack</span>
+    <h2 data-en="Tools I know down to the bug reports." data-ar="أدوات عارفها لحد تقارير الباجز.">Tools I know down to the bug reports.</h2>
+  </div>
+  <div class="stack-grid">
+    <div class="stack reveal"><h3 data-en="Backend" data-ar="الباك إند">Backend</h3><div class="chips"><span>PHP</span><span>Laravel</span><span>Livewire</span><span>MySQL</span><span>OOP</span><span>REST APIs</span><span>JWT</span><span>Queues</span></div></div>
+    <div class="stack reveal"><h3 data-en="Front-end" data-ar="الفرونت إند">Front-end</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>jQuery</span><span>Bootstrap 5</span><span>Tailwind</span><span>Ajax</span><span>Vite</span></div></div>
+    <div class="stack reveal"><h3 data-en="Integrations" data-ar="التكاملات">Integrations</h3><div class="chips"><span>My Fatoorah</span><span data-en="Payment gateways" data-ar="بوابات دفع">Payment gateways</span><span>WhatsApp API</span><span>Vimeo</span><span>Google Maps</span><span>n8n</span></div></div>
+    <div class="stack reveal"><h3 data-en="Also" data-ar="كمان">Also</h3><div class="chips"><span>Git</span><span>PhpStorm</span><span>VS Code</span><span>C++</span><span>Python</span><span data-en="Wireframing" data-ar="رسم واجهات">Wireframing</span><span data-en="Team leading" data-ar="قيادة فريق">Team leading</span></div></div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="section-head reveal">
+    <span class="kicker" data-en="05 — Experience" data-ar="٠٥ — الخبرة">05 — Experience</span>
+    <h2 data-en="Seven years, one direction." data-ar="سبع سنين في اتجاه واحد.">Seven years, one direction.</h2>
+  </div>
+  <ol class="timeline">
+    <li class="reveal"><div class="tl-dot"></div><div class="tl-body"><div class="tl-head"><h3>JMSKEF Company</h3><span class="tl-role" data-en="Full-Stack Developer" data-ar="مطوّر ويب شامل">Full-Stack Developer</span><span class="tl-date" data-en="Present" data-ar="حاليًا">Present</span></div><p data-en="Backend and APIs for HUOPS — a multi-vendor marketplace with a dashboard per vendor and three apps sharing one API layer — and the dashboard and API layer for a services platform covering many providers and regions." data-ar="الباك إند وواجهات API لمنصة HUOPS — منصة متعددة البائعين بداشبورد لكل بائع وتلات تطبيقات على طبقة API واحدة — وكمان الداشبورد وطبقة الـAPI لمنصة خدمات بتغطي مزودين ومناطق كتير.">Backend and APIs for HUOPS — a multi-vendor marketplace with a dashboard per vendor and three apps sharing one API layer — and the dashboard and API layer for a services platform covering many providers and regions.</p></div></li>
+    <li class="reveal"><div class="tl-dot"></div><div class="tl-body"><div class="tl-head"><h3>Coding-Site Company</h3><span class="tl-role" data-en="Team Leader (Software Engineer)" data-ar="قائد فريق (مهندس برمجيات)">Team Leader (Software Engineer)</span><span class="tl-date">2023 – 2024</span></div><p data-en="Led six developers and built the whole backend of SMART-STUDENT myself: recorded courses, notes sales with delegate delivery, per-teacher accounting, My Fatoorah payments. Also shipped GADO-EG and a cold-storage management app." data-ar="قُدت ٦ مطورين وبنيت الباك إند بالكامل لمنصة SMART-STUDENT بنفسي: كورسات مسجّلة، بيع مذكرات بتوصيل مندوبين، حسابات لكل مدرّس، ومدفوعات My Fatoorah. وسلّمت كمان GADO-EG وتطبيق إدارة مخازن تبريد.">Led six developers and built the whole backend of SMART-STUDENT myself: recorded courses, notes sales with delegate delivery, per-teacher accounting, My Fatoorah payments. Also shipped GADO-EG and a cold-storage management app.</p></div></li>
+    <li class="reveal"><div class="tl-dot"></div><div class="tl-body"><div class="tl-head"><h3>Alalmiy-Alhura Company</h3><span class="tl-role" data-en="Full-Stack Developer" data-ar="مطوّر ويب شامل">Full-Stack Developer</span><span class="tl-date">2020 – 2023</span></div><p data-en="Database models, RESTful APIs, websites and dashboards for client projects — including a two-app ordering system with JWT auth where every order reaches the driver in a separate app, and an Islamic-content social app." data-ar="نماذج بيانات وواجهات REST ومواقع وداشبوردات لمشاريع العملاء — منها نظام طلبات بتطبيقين بتوثيق JWT وكل أوردر بيوصل للطيار في تطبيق منفصل، وتطبيق تواصل لمحتوى إسلامي.">Database models, RESTful APIs, websites and dashboards for client projects — including a two-app ordering system with JWT auth where every order reaches the driver in a separate app, and an Islamic-content social app.</p></div></li>
+    <li class="reveal"><div class="tl-dot"></div><div class="tl-body"><div class="tl-head"><h3>Multiurun Company</h3><span class="tl-role" data-en="Full-Stack Developer" data-ar="مطوّر ويب شامل">Full-Stack Developer</span><span class="tl-date">2023 – 2026</span></div><p data-en="Designed database models and built RESTful APIs, websites and dashboards — the company website, and the ALAMIR NEWS portal with its publishing back office." data-ar="صممت نماذج بيانات وبنيت واجهات REST ومواقع وداشبوردات — موقع الشركة، وبوابة ALAMIR NEWS بالباك أوفيس بتاع النشر.">Designed database models and built RESTful APIs, websites and dashboards — the company website, and the ALAMIR NEWS portal with its publishing back office.</p></div></li>
+    <li class="reveal"><div class="tl-dot"></div><div class="tl-body"><div class="tl-head"><h3>Taxi Aljawab Company</h3><span class="tl-role" data-en="Technical Manager & Full-Stack Developer" data-ar="مدير تقني ومطوّر شامل">Technical Manager & Full-Stack Developer</span><span class="tl-date">2023 – 2026</span></div><p data-en="Al-Madinah Al-Munawwarah, Saudi Arabia. An intercity transport app that generates a passenger manifest for every trip, with a four-section dashboard running the company's services, plus the website and the driver and client apps." data-ar="المدينة المنورة، السعودية. تطبيق نقل بين المدن بيعمل كشف ركاب لكل رحلة، مع داشبورد بأربع أقسام بيدير خدمات الشركة، وكمان الموقع وتطبيقات الطيار والعميل.">Al-Madinah Al-Munawwarah, Saudi Arabia. An intercity transport app that generates a passenger manifest for every trip, with a four-section dashboard running the company's services, plus the website and the driver and client apps.</p></div></li>
+    <li class="reveal"><div class="tl-dot"></div><div class="tl-body"><div class="tl-head"><h3>Romance Hotels</h3><span class="tl-role" data-en="Reservations Officer & Full-Stack Developer" data-ar="مسؤول حجوزات ومطوّر شامل">Reservations Officer & Full-Stack Developer</span><span class="tl-date">2023 – 2026</span></div><p data-en="Makkah Al-Mukarramah, Saudi Arabia. Managed hotel reservations while developing and maintaining the company website and its admin dashboard." data-ar="مكة المكرمة، السعودية. إدارة حجوزات الفندق مع تطوير وصيانة موقع الشركة والداشبورد بتاعه.">Makkah Al-Mukarramah, Saudi Arabia. Managed hotel reservations while developing and maintaining the company website and its admin dashboard.</p></div></li>
+  </ol>
+  <div class="edu reveal">
+    <div><h3 data-en="Education" data-ar="التعليم">Education</h3><p><strong data-en="BSc, Computer Engineering and Automatic Control" data-ar="بكالوريوس هندسة الحسابات والتحكم الآلي">BSc, Computer Engineering and Automatic Control</strong><br><span data-en="Faculty of Engineering, Tanta University · 2015 – 2020" data-ar="كلية الهندسة، جامعة طنطا · ٢٠١٥ – ٢٠٢٠">Faculty of Engineering, Tanta University · 2015 – 2020</span></p><p class="muted" data-en="Graduation project: car agency website — grade Excellent." data-ar="مشروع التخرج: موقع وكالة سيارات — بتقدير امتياز.">Graduation project: car agency website — grade Excellent.</p></div>
+    <div><h3 data-en="Courses" data-ar="دورات">Courses</h3><ul class="plain"><li data-en="YAT Diploma in Web Development · 2019 – 2020" data-ar="دبلومة YAT في تطوير الويب · ٢٠١٩ – ٢٠٢٠">YAT Diploma in Web Development · 2019 – 2020</li><li data-en="YAT Diploma in Web Design" data-ar="دبلومة YAT في تصميم الويب">YAT Diploma in Web Design</li><li data-en="Training at Alalmiy-Alhura Company · 2020 – 2021" data-ar="تدريب في شركة العالمي الحرة · ٢٠٢٠ – ٢٠٢١">Training at Alalmiy-Alhura Company · 2020 – 2021</li></ul></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner reveal">
+    <span class="kicker" data-en="06 — Contact" data-ar="٠٦ — تواصل">06 — Contact</span>
+    <h2 data-en="Got a product that needs a backend that holds?" data-ar="عندك منتج محتاج باك إند يمسكه صح؟">Got a product that needs a backend that holds?</h2>
+    <p data-en="Open to senior backend and full-stack roles, and to freelance projects. Fastest way to reach me is WhatsApp." data-ar="متاح لوظايف سينيور باك إند أو فول ستاك، ولشغل فري لانس. أسرع طريقة للوصول ليّا هي الواتساب.">Open to senior backend and full-stack roles, and to freelance projects. Fastest way to reach me is WhatsApp.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary magnetic" href="https://wa.me/201225933893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4.6-3.1c-1-1.2-1.7-2.6-1.8-3.1-.1-.5 0-1 .2-1.4.2-.4.5-.7.8-.9.2-.1.5-.2.7 0l.9 1.4c.1.2.1.4 0 .6l-.4.6c-.1.2-.1.3 0 .5.3.5.7 1 1.2 1.4.5.4 1 .7 1.5.9.2.1.4 0 .5-.1l.6-.6c.2-.2.4-.2.6-.1l1.4.7c.2.1.3.4.2.7Z"/></svg><span>0122 593 3893</span></a>
+      <a class="btn btn-line magnetic" href="mailto:Islamnasf19@gmail.com">Islamnasf19@gmail.com</a>
+    </div>
+    <ul class="social">
+      <li><a href="https://www.linkedin.com/in/islam-nasf-a65536272" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/islamnasf" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://mostaql.com/u/islamnasef" target="_blank" rel="noopener">Mostaql</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> <span data-en="Islam Nasef" data-ar="إسلام ناصف">Islam Nasef</span></span>
+  <span data-en="Built and maintained by me — Laravel by day, plain HTML by night." data-ar="مبني ومُدار بمعرفتي — لارافيل بالنهار وHTML خالص بالليل.">Built and maintained by me — Laravel by day, plain HTML by night.</span>
+</footer>
+</main>
+<script>
+(function () {
+  var doc = document.documentElement;
+  var STORE = 'in-lang';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function applyLang(lang) {
+    var isAr = lang === 'ar';
+    doc.setAttribute('lang', isAr ? 'ar' : 'en');
+    doc.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+    document.title = isAr ? 'إسلام ناصف — مطوّر ويب شامل سينيور (Laravel / PHP)'
+      : 'Islam Nasef — Senior Full-Stack Developer (Laravel / PHP)';
+    document.querySelectorAll('[data-en][data-ar]').forEach(function (el) {
+      var v = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+      if (v != null) el.innerHTML = v;
+    });
+    try { localStorage.setItem(STORE, lang); } catch (e) {}
+  }
+  var saved = 'en';
+  try { saved = localStorage.getItem(STORE) || 'en'; } catch (e) {}
+  applyLang(saved);
+  var toggle = document.getElementById('langToggle');
+  if (toggle) toggle.addEventListener('click', function () {
+    applyLang(doc.getAttribute('lang') === 'ar' ? 'en' : 'ar');
+  });
+
+  var ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) doc.classList.add('dev-android');
+  else if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) doc.classList.add('dev-ios');
+
+  /* nav + reading progress */
+  var nav = document.getElementById('nav'), bar = document.getElementById('progress');
+  function onScroll() {
+    var y = window.scrollY || doc.scrollTop;
+    if (nav) nav.classList.toggle('scrolled', y > 30);
+    if (bar) {
+      var h = doc.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    }
+    parallax(y);
+    shotParallax();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* reveal on scroll */
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  var title = document.querySelector('.hero-title');
+  if (title) setTimeout(function () { title.classList.add('in'); }, 120);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var sibs = [].slice.call(el.parentNode.children).filter(function (n) { return n.classList.contains('reveal'); });
+        var i = Math.max(0, sibs.indexOf(el));
+        el.style.transitionDelay = Math.min(i * 70, 300) + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* counters */
+  function runCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    var start = null, dur = 1500;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  if ('IntersectionObserver' in window) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { runCounter(en.target); co.unobserve(en.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { co.observe(el); });
+  } else { counters.forEach(runCounter); }
+
+  /* parallax */
+  var px = [].slice.call(document.querySelectorAll('[data-parallax]'));
+  function parallax(y) {
+    if (reduce) return;
+    px.forEach(function (el) {
+      var speed = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+      var rect = el.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > window.innerHeight + 200) return;
+      var off = (rect.top + rect.height / 2 - window.innerHeight / 2) * speed;
+      el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+    });
+  }
+  onScroll();
+  shotParallax();
+
+  /* tilt + spotlight on cards */
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
+    document.querySelectorAll('[data-tilt]').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -3.4;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 3.4;
+        card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-6px)';
+      });
+      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+    });
+    document.querySelectorAll('.svc').forEach(function (s) {
+      s.addEventListener('mousemove', function (e) {
+        var r = s.getBoundingClientRect();
+        s.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        s.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    /* magnetic buttons */
+    document.querySelectorAll('.magnetic').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) * 0.18;
+        var y = (e.clientY - r.top - r.height / 2) * 0.28;
+        btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
+    });
+    /* custom cursor */
+    var cur = document.getElementById('cursor'), dot = document.getElementById('cursorDot');
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2, tx = cx, ty = cy;
+    document.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (dot) dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translate(-50%,-50%)';
+    });
+    (function loop() {
+      cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16;
+      if (cur) cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a,button,.card,.svc,.more-card').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { if (cur) cur.classList.add('hot'); });
+      el.addEventListener('mouseleave', function () { if (cur) cur.classList.remove('hot'); });
+    });
+  }
+
+
+  /* v4: project screenshot parallax (desktop only, cheap) */
+  var shots = [].slice.call(document.querySelectorAll('.card .shot img'));
+  var lastShot = 0;
+  function shotParallax() {
+    if (reduce || window.innerWidth < 900 || !shots.length) return;
+    var now = Date.now();
+    if (now - lastShot < 16) return;
+    lastShot = now;
+    var vh = window.innerHeight;
+    for (var i = 0; i < shots.length; i++) {
+      var r = shots[i].getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      var p = (r.top + r.height / 2 - vh / 2) / vh;
+      shots[i].style.setProperty('--iy', (p * -28).toFixed(1) + 'px');
+    }
+  }
+
+
+  /* v5: draggable project rail */
+  var rail = document.querySelector('.projects');
+  if (rail) {
+    var railDown = false, railStartX = 0, railStartL = 0, railMoved = false;
+    rail.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      railDown = true; railMoved = false; railStartX = e.clientX; railStartL = rail.scrollLeft;
+      rail.classList.add('dragging');
+      try { rail.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    rail.addEventListener('pointermove', function (e) {
+      if (!railDown) return;
+      var dx = e.clientX - railStartX;
+      if (Math.abs(dx) > 6) railMoved = true;
+      rail.scrollLeft = railStartL - dx;
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      rail.addEventListener(ev, function () { railDown = false; rail.classList.remove('dragging'); });
+    });
+    rail.addEventListener('click', function (e) {
+      if (railMoved) { e.preventDefault(); e.stopPropagation(); railMoved = false; }
+    }, true);
+  }
+
+  /* v5: hero spotlight follows the pointer (desktop only) */
+  var hero = document.querySelector('.hero');
+  if (hero && !reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--hx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      hero.style.setProperty('--hy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+
+
+  /* v6: hero portrait tilt + staged entrance */
+  try { (function () {
+    var hc = document.querySelector('.hero-card');
+    var pc = hc && hc.querySelector('.portrait');
+    if (!hc || !pc || reduce) return;
+    if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    hc.addEventListener('mousemove', function (e) {
+      var r = hc.getBoundingClientRect();
+      var rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+      var ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      pc.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotate(-1.4deg) scale(1.02)';
+    });
+    hc.addEventListener('mouseleave', function () { pc.style.transform = ''; });
+  })(); } catch (e) {}
+
+  /* smooth anchor offset */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      var top = t.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+
+</script>
+</body>
+</html>
