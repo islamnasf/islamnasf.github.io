@@ -490,9 +490,27 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
   .reveal.reveal-3d:not(.in){transform:none}
 }
 
+/* ---------- v8: real WebGL 3D hero (three.js) ---------- */
+.hero{position:relative}
+#hero3d{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:0; transition:opacity 1.4s var(--ease); display:block}
+#hero3d.on{opacity:1}
+.hero-copy,.hero-card{position:relative; z-index:2}
+@media (max-width:899px){#hero3d{display:none}}
+@media (prefers-reduced-motion:reduce){#hero3d{display:none}}
+
+/* ---------- v9: boot screen ---------- */
+#boot{position:fixed; inset:0; z-index:9999; background:#05060a; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; animation:bootOut .7s var(--ease) 1.05s forwards}
+#boot .boot-mark{font-family:'Sora',sans-serif; font-weight:800; font-size:34px; letter-spacing:.02em; background:linear-gradient(120deg,#5eead4,#7dd3fc 55%,#a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent}
+#boot .boot-bar{width:120px; height:2px; background:rgba(255,255,255,.12); overflow:hidden; border-radius:2px}
+#boot .boot-bar i{display:block; width:40%; height:100%; background:linear-gradient(90deg,#5eead4,#a78bfa); animation:bootBar 1.05s var(--ease) forwards}
+@keyframes bootBar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@keyframes bootOut{to{opacity:0; visibility:hidden}}
+
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><span class="boot-mark">IN</span><span class="boot-bar"><i></i></span></div>
+
 <div class="progress" id="progress"></div>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-dot" id="cursorDot"></div>
@@ -518,6 +536,7 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
 
 <main id="top">
 <section class="hero">
+  <canvas id="hero3d" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <p class="eyebrow reveal"><span class="dot"></span><span data-en="Senior Full-Stack Developer · Cairo, Egypt" data-ar="مطوّر ويب شامل سينيور · القاهرة، مصر">Senior Full-Stack Developer · Cairo, Egypt</span></p>
     <h1 class="hero-title" data-split>
@@ -1062,6 +1081,184 @@ html[lang="ar"] .rail-end-k{letter-spacing:0; text-transform:none; font-size:13p
 
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+})();
+
+
+/* ---------- v8: real WebGL 3D scene in the hero (three.js, lazy, desktop only) ---------- */
+(function () {
+  var canvas = document.getElementById('hero3d');
+  if (!canvas) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || window.innerWidth < 900) { canvas.style.display = 'none'; return; }
+  var probe = document.createElement('canvas');
+  var ok = !!(window.WebGLRenderingContext && (probe.getContext('webgl2') || probe.getContext('webgl')));
+  if (!ok) { canvas.style.display = 'none'; return; }
+
+  var hero = canvas.parentElement;
+
+  import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.min.js').then(function (THREE) {
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) { canvas.style.display = 'none'; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x05060a, 0.045);
+    var camera = new THREE.PerspectiveCamera(46, 1, 0.1, 60);
+    camera.position.set(0, 0, 9);
+
+    var world = new THREE.Group();
+    scene.add(world);
+
+    /* floating project screenshots as real 3D planes */
+    var loader = new THREE.TextureLoader();
+    var SHOTS = [
+      ['shot-smart.jpg',      4.05,  1.75, -4.2, -0.36, 0.9],
+      ['shot-multiurun.jpg',  4.85, -1.55, -1.5, -0.24, 0.92],
+      ['shot-huops.jpg',     -4.65,  1.95, -7.4,  0.34, 0.4],
+      ['shot-manara.jpg',    -4.45, -2.45, -3.3,  0.3,  0.42],
+      ['shot-cadence.jpg',    0.95,  3.25, -8.6, -0.1,  0.55],
+      ['shot-gado.jpg',      -0.65, -3.45, -7.1,  0.16, 0.45]
+    ];
+    var geo = new THREE.PlaneGeometry(2.9, 1.85);
+    var planes = [];
+    SHOTS.forEach(function (s) {
+      var mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(s[1], s[2], s[3]);
+      mesh.rotation.y = s[4];
+      mesh.userData = { b: { x: s[1], y: s[2], z: s[3], ry: s[4], op: s[5], ph: Math.random() * 6.283 }, fadeTo: 0 };
+      world.add(mesh);
+      planes.push(mesh);
+      loader.load(s[0], function (tex) {
+        if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        mat.map = tex;
+        mat.needsUpdate = true;
+        mesh.userData.fadeTo = s[5];
+        canvas.classList.add('on');
+      }, undefined, function () { world.remove(mesh); });
+    });
+
+    /* lit 3D crystal with real shadows */
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    scene.add(new THREE.AmbientLight(0x223044, 1.4));
+
+    var crystal = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.55, 0),
+      new THREE.MeshStandardMaterial({ color: 0x0e1830, metalness: 0.9, roughness: 0.2, flatShading: true })
+    );
+    crystal.position.set(-2.3, -2.3, -8.0);
+    crystal.castShadow = true;
+    world.add(crystal);
+    crystal.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(crystal.geometry),
+      new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.55 })
+    ));
+
+    var shadowPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(40, 40),
+      new THREE.ShadowMaterial({ opacity: 0.42 })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = -4.6;
+    shadowPlane.receiveShadow = true;
+    scene.add(shadowPlane);
+
+    var keyLight = new THREE.PointLight(0x5eead4, 90, 60, 2);
+    var fillLight = new THREE.PointLight(0xa78bfa, 70, 60, 2);
+    var rimLight = new THREE.DirectionalLight(0xbfe9ff, 1.6);
+    rimLight.position.set(-3, 7, 5);
+    rimLight.castShadow = true;
+    rimLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight, fillLight, rimLight);
+
+    var dotGeo = new THREE.BufferGeometry();
+    var N = 240, arr = new Float32Array(N * 3);
+    for (var i = 0; i < N; i++) {
+      arr[i * 3] = (Math.random() - 0.5) * 18;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 11;
+      arr[i * 3 + 2] = -Math.random() * 14 - 1;
+    }
+    dotGeo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    var dust = new THREE.Points(dotGeo, new THREE.PointsMaterial({
+      color: 0x9fd8ff, size: 0.035, transparent: true, opacity: 0.55, sizeAttenuation: true
+    }));
+    world.add(dust);
+
+    var tgt = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+    window.addEventListener('pointermove', function (e) {
+      tgt.x = (e.clientX / window.innerWidth) * 2 - 1;
+      tgt.y = (e.clientY / window.innerHeight) * 2 - 1;
+    }, { passive: true });
+
+    function resize() {
+      var w = hero.clientWidth || window.innerWidth;
+      var h = hero.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    setTimeout(resize, 400);
+
+    var scrollP = 0;
+    function onScroll() {
+      var r = hero.getBoundingClientRect();
+      var h = r.height || 1;
+      scrollP = Math.min(1, Math.max(0, -r.top / h));
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    var running = false, t = 0;
+    function frame() {
+      if (!running) return;
+      requestAnimationFrame(frame);
+      t += 0.016;
+      cur.x += (tgt.x - cur.x) * 0.05;
+      cur.y += (tgt.y - cur.y) * 0.05;
+
+      world.rotation.y = cur.x * 0.17 + scrollP * 0.3;
+      world.rotation.x = -cur.y * 0.11;
+      camera.position.z = 9 - scrollP * 3.8;
+      camera.position.x = cur.x * 0.4;
+      camera.position.y = -cur.y * 0.25;
+      camera.lookAt(0, 0, -2);
+
+      for (var i = 0; i < planes.length; i++) {
+        var m = planes[i], b = m.userData.b;
+        m.position.x = b.x + Math.cos(t * 0.4 + b.ph) * 0.1;
+        m.position.y = b.y + Math.sin(t * 0.55 + b.ph) * 0.17;
+        m.rotation.y = b.ry + Math.sin(t * 0.38 + b.ph) * 0.05;
+        m.rotation.z = Math.sin(t * 0.3 + b.ph) * 0.02;
+        var f = m.userData.fadeTo;
+        if (f && m.material.opacity < f) m.material.opacity = Math.min(f, m.material.opacity + 0.01);
+      }
+      crystal.rotation.y = t * 0.22;
+      crystal.rotation.x = t * 0.11;
+      keyLight.position.set(Math.cos(t * 0.7) * 6, 3 + Math.sin(t * 0.5) * 2, 3);
+      fillLight.position.set(Math.cos(t * 0.5 + 2.2) * 7, -2 + Math.cos(t * 0.6) * 2, 2);
+      dust.rotation.y = t * 0.02;
+      renderer.render(scene, camera);
+    }
+
+    function start() { if (!running) { running = true; frame(); } }
+    function stop() { running = false; }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.isIntersecting ? start() : stop(); });
+      }, { threshold: 0.02 }).observe(hero);
+    } else { start(); }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  }).catch(function () { canvas.style.display = 'none'; });
 })();
 
 </script>
